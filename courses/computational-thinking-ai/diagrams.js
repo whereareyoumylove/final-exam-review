@@ -123,7 +123,46 @@ function loss() {
     text(445,82,'验证','#b95031') + text(445,174,'训练',green);
 }
 
+function logicGates() {
+  const gate = (x, y, symbol) => rect(x,y,86,78,pale,green,3) + text(x+43,y+39,symbol,green,29);
+  return join(['A','B','C'], (name,i) => {
+    const y = [38,78,179][i];
+    return text(30,y,name,ink,23) + line(52,y,110,y,green,3);
+  }) +
+    gate(110,19,'≥1') + gate(110,140,'1') +
+    '<path d="M196 58 H259 V99 H317 M212 179 H259 V139 H317" fill="none" stroke="' + green + '" stroke-width="3"/>' +
+    dot(204,179,9,green) + dot(204,179,6,'white') +
+    gate(317,80,'&amp;') + arrow(403,119,456,119) + text(474,119,'F',ink,23);
+}
+
+function forwardNetwork() {
+  const layers = [56,250,444], rows = [83,196];
+  const headings = ['输入层','隐含层','输出层'];
+  const edges = join(layers.slice(0,2), (x,col) => join(rows, y => join(rows, target => {
+    // Keep the eight arrowheads outside the node outlines, including diagonals.
+    const angle = Math.atan2(target-y, layers[col+1]-x);
+    const dx = 30*Math.cos(angle), dy = 30*Math.sin(angle);
+    return arrow(x,y,layers[col+1]-dx,target-dy,col ? blue : green);
+  })));
+  const nodes = join(layers, (x,col) => text(x,22,headings[col],ink,20) + join(rows, (y,i) => {
+    const shape = col === 0 ? rect(x-26,y-26,52,52,pale,green,4) : dot(x,y,27,col === 1 ? green : blue);
+    return shape + text(x,y,2*col+i+1,col ? 'white' : green,24);
+  }));
+  const weights = [
+    ['w13 = -2', 'w23 = 3', 'w14 = 4', 'w24 = -1'],
+    ['w35 = 1', 'w45 = -1', 'w36 = -1', 'w46 = 1'],
+  ];
+  const legend = join(weights, (pairs,col) => {
+    const x = 7+col*248;
+    return rect(x,244,238,86,col ? '#e5eef9' : pale) +
+      join(pairs, (s,i) => text(x+59+120*(i%2),269+35*Math.floor(i/2),s,col ? blue : green,21));
+  });
+  return edges + nodes + legend;
+}
+
 const figures = {
+  logic_gate_circuit: ['逻辑门电路', logicGates, 238],
+  mlp_forward_graph: ['全连接前馈网络与连接权重', forwardNetwork, 340],
   dfs_bfs_tree: ['搜索树', tree, 190, 260],
   astar_graph: ['A* 有向图与边权', astar, 200],
   forward_chaining: ['前向链接与变量替换', chain, 216],
