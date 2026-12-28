@@ -81,22 +81,23 @@
 ```json
 {
   "courseId": "computational-thinking-ai",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "questions": [
     {
       "id": "q-1-1",
       "chapterId": 1,
       "knowledgePointId": "kp-1-2",
-      "type": "single_choice | true_false | fill_blank | short_answer",
-      "source": "pdf_exercise | pdf_selftest | past_exam | expanded",
-      "sourceLabel": "PDF原题 题1-1 | PDF考前自测 #1 | 2026秋深圳真题 | 考点扩展",
+      "type": "single_choice | multi_choice | true_false | fill_blank | short_answer",
+      "examCategory": "choice | short | coding | comprehensive",
+      "source": "official_sample | class_quiz | pdf_exercise | pdf_selftest | past_exam | expanded",
+      "sourceLabel": "官方样卷 · 选择#1 | 课堂原题 第5讲 | PDF原题 题1-1 | 2026秋深圳真题 | 考点扩展",
       "difficulty": 1,
       "tags": ["进制转换", "小数二进制"],
       "prompt": "题干文本（支持换行与行内 `代码` 渲染）",
-      "codeSnippet": "可选：题干内嵌代码块（如程序补全题）",
+      "codeSnippet": "可选：题干内嵌代码块（如程序阅读/补全题）",
       "diagramId": "可选：与题目配套的 SVG 图解 ID",
       "options": [{ "key": "A", "text": "..." }],
-      "answer": "A | true | false | 标准答案文本",
+      "answer": "A | ['A','B'] (multi_choice) | true/false (true_false) | 标准答案文本",
       "acceptedAnswers": ["fill_blank 用于规范化判分的等价答案列表"],
       "explanation": "清晰的分步手算/推导解析",
       "pitfall": "可选：本题最容易踩的坑",
@@ -128,27 +129,32 @@
 
 #### 视图 A：刷题（默认视图，核心功能）
 1. **筛选与模式栏**：
-   - 按章筛选（全部章节 / 第 1～9 章）、按来源/题型筛选（全部 / 单选 / 判断 / 填空 / 手算简答 / PDF原题 / 2026深圳真题 / 含Python教程）、`仅未掌握` 开关、`乱序` 按钮。
-   - 支持从知识点卡片一键带入 `knowledgePointId` 过滤（显示当前筛选标签并可一键清除）。
+   - 按章筛选（全部章节 / 第 1～14 章）；
+   - 按考试板块/来源/题型筛选，**必须包含正式考试四大题型与高频来源**：
+     - 考试板块（`examCategory`）：`选择题 (30分)`、`简答题 (20分)`、`编程题 (30分)`、`综合/AI大题 (20分)`
+     - 来源：`官方样卷（必刷）`、`课堂原题`、`PDF 原题`、`2026 深圳真题`、`含 Python 教程`
+     - 细分子题型：`单选`、`多选`、`判断`、`填空`、`手算简答`
+   - `仅未掌握` 开关、`乱序` 按钮；支持从知识点卡片一键带入 `knowledgePointId` 过滤。
 2. **题型交互**：
-   - `single_choice`：点击选项立即判分，高亮对错；答错自动加入错题本并记录错误次数；同时展开答案解析。
-   - `true_false`：点击「正确 / 错误」立即判分；答错自动加入错题本。
-   - `fill_blank`：输入框 +「检查答案」按钮（忽略首尾空格、全角/半角差异、大小写不敏感匹配 `acceptedAnswers`）+「直接看答案」按钮；答错自动入错题本。
-   - `short_answer`（PDF 原题手算/简答）：默认遮住答案，点击「显示答案与解析」后出现自评按钮：`✅ 我会了（标为掌握）` / `❌ 不会或算错了（加入错题本）`。
+   - `single_choice`：点击选项立即判分，高亮对错；下方保留「直接看答案」按钮；答错自动加入错题本并展开解析。
+   - `multi_choice`（V2 新增）：选项为可多选切换按钮（选中高亮 + 显示勾号），下方提供「提交答案」和「直接看答案」按钮；提交后按集合完全一致判分（标绿所有正确项、标红误选项），错答自动加入错题本并展开解析；支持「再练一次」重置。
+   - `true_false`：点击「正确 / 错误」立即判分；下方保留「直接看答案」按钮；答错自动加入错题本。
+   - `fill_blank`：输入框 +「检查答案」（忽略首尾空格、全角/半角差异、大小写不敏感匹配 `acceptedAnswers`）+「直接看答案」。
+   - `short_answer`（含简答题、30 分编程大题、20 分 AI/综合大题）：默认遮住答案，提供草稿框与「显示答案与解析」，展开后出现 `✓ 我会了` / `× 不会或算错了` / `再练一次`。
 3. **答案解析区 & Python 教程（关键需求）**：
    - 展示标准答案、分步解析、易错提醒（`pitfall`）。
-   - **当题目包含 `pythonTutorial` 时，必须在答案区内渲染「🐍 Python 编程教程（手算步骤对照）」模块**：包含目标说明、等宽语法高亮/清晰排版的代码块（带「复制代码」按钮）、手算对照步骤 `trace` 与考试要点 `keyTakeaway`。
+   - **当题目包含 `pythonTutorial` 时，必须在答案区内渲染「🐍 Python 编程教程（手算步骤对照）」模块**：包含目标说明、高亮代码块（带「复制代码」按钮）、手算对照步骤 `trace` 与考试要点 `keyTakeaway`。
    - 提供「查看对应知识点」快捷链接，点击跳转到 `知识点` 视图并定位高亮对应卡片。
 4. **切题体验**：
-   - 底部固定「上一题 / 题号进度 / 下一题」大触控按钮；支持桌面键盘快捷键（`←` / `→` 切题，`1-4` 选选项，`Space` 展开答案）。
+   - 底部固定「上一题 / 题号进度 / 下一题」大触控按钮；支持桌面键盘快捷键（`←` / `→` 切题，`1-6` 选/切换选项，`Enter` 提交多选，`Space` 展开答案）。
 
 #### 视图 B：知识点速览（关键需求：知识点上方挂多道关联题目）
-1. 顶部横向可滚动章节切换栏（第 1～9 章）+ 章节复习目标提示。
+1. 顶部横向可滚动章节切换栏（第 1～14 章）+ 章节复习目标提示。
 2. **每个知识点卡片（`point`）的布局顺序必须严格满足**：
    - **卡片头部**：节号 + 知识点标题 + 本考点掌握进度徽章（如 `已掌握 2/4 题`）。
    - **【上方优先区】关联练习题区（位于知识点讲解正文上方！）**：
      - 展示 `relatedQuestionIds` 对应的全部关联题目列表（每条显示题型徽章、来源标签、简短题干预览、当前状态圆点：未做/已掌握/错题）。
-     - 支持**点击任意一道题直接原地展开作答（或弹出轻量刷题抽屉）**，答完立即更新状态与错题本；
+     - 支持**点击任意一道题直接原地展开作答**，答完立即更新状态与错题本；
      - 提供一个**「▶ 专刷本考点全部 N 题」**按钮，直接切换到刷题视图并锁定该知识点。
    - **【下方讲解区】知识点速览正文**：
      - 直观理解高亮块（`intuition`）、核心要点列表（`summary`）、公式块（`formulas`）、结构化表格（`table`）、SVG 算法图解（`diagramId`）、手算示例（`example`）与避坑提示（`pitfalls`）。
@@ -156,20 +162,22 @@
 #### 视图 C：错题本
 - 展示所有错题（支持按章筛选、查看错误次数），提供**「▶ 一键重刷全部错题」**。
 - 每条错题可原地展开原题、答案解析与 Python 教程，支持手动点击**「✓ 已掌握，移出错题本」**。
-- 错题为空时展示友好的鼓励空状态。
 
 #### 视图 D：考前速查
-- **10.1 公式与口诀速查表**（支持关键词过滤，点击条目可跳转对应章节）。
-- **10.2 八道快速自测**（支持点击翻开/遮住答案 +「进入刷题模式刷这 8 题」按钮）。
-- **10.3 最后检查这八个小坑**（可勾选的考前自查清单，勾选状态存入 `localStorage`）。
+- **公式与口诀速查表**（覆盖全 14 章，支持关键词过滤与点击跳转对应章节）。
+- **官方样卷 + 八道快速自测**（支持点击翻开/遮住答案 +「进入刷题模式刷这批题」按钮，另增「▶ 刷全套官方样卷」快捷按钮）。
+- **考前避坑自查清单**（勾选状态存入 `localStorage`）。
 - **复习路线建议**（来自 `roadmap`）。
 
 #### 全局功能
 - **全局搜索弹窗（🔍）**：同时搜索知识点标题/要点与题干/解析，点击结果直达。
-- **进度存储与备份弹窗（⚙️）**：全部学习记录（`masteredIds`、`wrongMap`、`todayCount`、`checkedPitfalls`、`lastView`）按 `storageKey` 存入 `localStorage`，支持 JSON 导出下载、JSON 导入恢复与一键清空。
-- **SVG 图解模块（`diagrams.js`）**：纯前端内联 SVG 渲染以下 10 个图解 ID：
-  `dfs_bfs_tree`, `astar_graph`, `forward_chaining`, `knn_1d`, `kmeans_1d`, `von_neumann`, `greedy_intervals`, `conv_2x2`, `lenet_arch`, `overfitting_curve`。
-- **PWA（`manifest.webmanifest`, `sw.js`）**：可安装到手机桌面，离线可刷题与看知识点。
+- **进度存储与备份弹窗（⚙️）**：全部学习记录按 `storageKey` 存入 `localStorage`，**V2 必须无缝兼容 V1 已保存的 `localStorage` 进度**（所有 V1 原 91 题 ID 与 8 个 pitfall ID 均已保留）。
+- **SVG 图解模块（`diagrams.js`）**：纯前端内联 SVG 渲染以下 **12 个**图解 ID：
+  - V1 原有 10 个：`dfs_bfs_tree`, `astar_graph`, `forward_chaining`, `knn_1d`, `kmeans_1d`, `von_neumann`, `greedy_intervals`, `conv_2x2`, `lenet_arch`, `overfitting_curve`
+  - V2 新增 2 个（直接对应官方样卷大题）：
+    - `logic_gate_circuit`：官方样卷简答 #3 逻辑门电路图（A、B 进或门 `≥1`，C 进非门 `1○`，两输出汇入与门 `&` 得到输出 F）
+    - `mlp_forward_graph`：官方样卷 AI 综合 #1 全连接前馈神经网络图（输入节点 1、2 → 隐含节点 3、4 → 输出节点 5、6，标注权重 $w_{13}=-2, w_{23}=3, w_{14}=4, w_{24}=-1, w_{35}=1, w_{45}=-1, w_{36}=-1, w_{46}=1$）
+- **PWA（`manifest.webmanifest`, `sw.js`）**：`sw.js` 缓存版本号升级到 **`v4`**。
 
 ---
 
@@ -179,7 +187,7 @@
 1. `courses.json`、`knowledge.json`、`questions.json` 均为合法 JSON。
 2. 所有题目 `id` 唯一、所有知识点 `id` 唯一。
 3. 每个知识点的 `relatedQuestionIds` 至少包含 2 道题，且每个 ID 均存在于 `questions.json`。
-4. 每道题的 `knowledgePointId` 均存在于 `knowledge.json`，且 `chapterId` 一致。
-5. `single_choice` 必有 `options` 且 `answer` 在选项 key 中；`fill_blank` 必有非空 `acceptedAnswers`；`true_false` 的 `answer` 为布尔值。
-6. 所有 `diagramId` 均在允许的 10 个图解 ID 集合内。
-7. 统计并打印总题数、各来源分布（PDF 原题 40 道、2026 深圳真题 3 道、扩展题数）、含 Python 教程的题数，发现任何异常以非零退出码报错。
+4. 每道题的 `knowledgePointId` 均存在于 `knowledge.json`，且 `chapterId` 一致；每道题均有合法的 `examCategory`（`choice` | `short` | `coding` | `comprehensive`）和 `source`（`official_sample` | `class_quiz` | `pdf_exercise` | `pdf_selftest` | `past_exam` | `expanded`）。
+5. 题型合法性：`single_choice` 必有 `options` 且 `answer` 在选项 key 中；`multi_choice` 必有 `options` 且 `answer` 为非空字符串数组（至少 1 项且每项唯一、均在选项 key 中）；`fill_blank` 必有非空 `acceptedAnswers`；`true_false` 的 `answer` 为布尔值；`short_answer` 的 `answer` 非空。
+6. 所有 `diagramId` 均在允许的 **12 个**图解 ID 集合内。
+7. 统计并打印总题数、各来源分布（含官方样卷、课堂原题、PDF 原题 40 道、2026 深圳真题 3 道、扩展题）、各 `examCategory` 分布及含 Python 教程的题数，发现任何异常以非零退出码报错。

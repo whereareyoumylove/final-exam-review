@@ -7,10 +7,10 @@
       "title": "计算思维与人工智能",
       "shortTitle": "计思与AI",
       "term": "2026 秋",
-      "description": "9 大核心章节 + 考前速查：进制转换、原反补码、逻辑运算、DFS/BFS/A*、谓词逻辑与前向链接、KNN、K均值、冯诺依曼与机器程序、贪心算法、CNN/LeNet 与过拟合。含 40 道复习原题、3 道 2026 深圳重合真题、扩展客观题与答案内嵌 Python 教程。",
+      "description": "14 章全考点 + 孟老师官方样卷（选择30/简答20/编程30/综合20）+ 课堂原题 + Python 编程与 AI 进阶：覆盖计算思维、进制补码逻辑、递归、CPU、操作系统、TCP/IP网络、Python 4讲、机器学习/深度学习/大模型。",
       "path": "./courses/computational-thinking-ai/",
       "accent": "#0f6a56",
-      "tags": ["9章考点", "刷题+错题本", "Python教程内嵌", "PWA离线"],
+      "tags": ["14章全考点", "官方样卷+课堂原题", "30分编程专项", "PWA离线"],
       "status": "active",
       "storageKey": "fer_v1_computational-thinking-ai"
     }
