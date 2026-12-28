@@ -1,0 +1,42 @@
+* { box-sizing:border-box }
+body { margin:0; background:#f6f8f7; color:#173c34; font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif }
+.wrap { width:min(1060px,91%); margin:auto }
+header { background:white; border-bottom:1px solid #dfe7e3 }
+header .wrap, strong, .section, .intro, .stats { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header .wrap { height:68px }
+strong { font-size:19px }
+strong svg { width:36px; background:#0f6a56; fill:none; stroke:white; padding:4px; border-radius:10px; stroke-width:2 }
+small, p, footer, #count, .stats { color:#59716b }
+small:before { content:""; display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#279c6c }
+.intro { padding:44px 0 38px }
+.books { width:26%; margin-right:3% }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(26px,3.6vw,40px); line-height:1.35; letter-spacing:-.03em }
+p { margin-top:12px; font-size:15px }
+.section { margin:10px 0 16px; justify-content:start }
+h2 { font-size:20px }
+#count { font-size:13px; background:#e5eee9; padding:1px 10px; border-radius:20px }
+a { --accent:#0f6a56; color:inherit; text-decoration:none; background:white; border:1px solid #dbe6e0; border-radius:20px; padding:32px; display:grid; grid-template-columns:1fr 280px; gap:40px; align-items:center; margin-bottom:18px; box-shadow:0 5px 18px #173c3406 }
+a:hover,a:focus-visible { border-color:var(--accent); box-shadow:0 6px 24px #173c3412 }
+.term { color:var(--accent); font-weight:650; font-size:14px; border-left:3px solid; padding-left:10px }
+h3 { font-size:24px; margin-top:8px }
+.tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px }
+.tags span { background:#eff6f3; color:var(--accent); border-radius:6px; padding:3px 9px; font-size:13px }
+.progress { padding-left:30px; border-left:1px solid #e2ebe6 }
+.stats { font-size:13px; gap:6px }
+b { font-size:22px; color:var(--accent); display:block }
+.stats span:last-child b { color:#c63b2d }
+progress { display:block; width:100%; height:8px; border:0; border-radius:6px; background:#e7efeb; overflow:hidden; margin:16px 0 24px; accent-color:var(--accent) }
+progress::-webkit-progress-bar { background:#e7efeb }
+progress::-webkit-progress-value { background:var(--accent) }
+.go { background:var(--accent); color:white; text-align:center; font-weight:600; padding:10px; border-radius:10px }
+footer { font-size:13px; padding:12px 0 36px }
+@media(max-width:800px) {
+  a { grid-template-columns:1fr; gap:20px; padding:22px }
+  .progress { border:0; padding:0 }
+  .intro { padding:32px 0 18px }
+  .books { display:none }
+  header small { font-size:12px }
+  h3 { font-size:22px }
+  p { font-size:14px }
+}

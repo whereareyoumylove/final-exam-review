@@ -26,7 +26,7 @@
 - [x] Extracted and structured 9 chapters (25 knowledge points) + Chapter 10 cheatsheet into `courses/computational-thinking-ai/data/knowledge.json` (Antigravity).
 - [x] Authored 91 validated questions (32 PDF exercises + 8 PDF self-test + 3 2026 Shenzhen overlapping real exam + 48 expanded questions + 16 executed-and-verified Python tutorials) into `courses/computational-thinking-ai/data/questions.json` (Antigravity).
 - [x] **Codex Task 1**: Implement data validation script `scripts/validate_data.mjs` per `docs/SPEC.md` §4 and verify `node scripts/validate_data.mjs` exits 0.
-- [ ] **Codex Task 2**: Implement multi-course root portal (`index.html`, `portal.css`, `portal.js`) reading `courses.json` + localStorage progress preview.
+- [x] **Codex Task 2**: Implement multi-course root portal (`index.html`, `portal.css`, `portal.js`) reading `courses.json` + localStorage progress preview.
 - [ ] **Codex Task 3**: Implement 《计算思维与人工智能》 PWA frontend (`courses/computational-thinking-ai/index.html`, `styles.css`, `app.js`, `diagrams.js`, `manifest.webmanifest`, `sw.js`, `assets/icon.svg`) strictly following `docs/SPEC.md` §1–§3.
 - [ ] **Antigravity Review & Deploy**: Review Codex PR(s), test locally in browser (desktop + mobile viewport), merge to `main`, and enable GitHub Pages.
 

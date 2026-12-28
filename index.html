@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f6a56">
+  <title>期末复习</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./portal.css">
+  <script type="module" src="./portal.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7Q10 6 16 10Q22 6 28 7V24Q22 23 16 27Q10 23 4 24Z M16 10V27"/></svg>期末复习</strong>
+    <small>进度保存在本机浏览器</small>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1></h1><p id="subtitle"></p></div>
+      <svg class="books" viewBox="0 0 300 154" fill="none" aria-hidden="true">
+        <g stroke="#79aa98" stroke-dasharray="3 5">
+          <ellipse cx="151" cy="84" rx="146" ry="43" transform="rotate(-13 151 84)"/>
+          <path d="M62 13V140M244 14V139M23 113H282"/></g>
+        <g stroke="#0f6a56" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="#0f6a56" d="M55 92L158 60L241 91V108L141 144L55 110Z"/>
+          <path fill="#fff" d="M141 128L237 94V105L141 139Z"/>
+          <path fill="#b3e2c6" d="M55 89L156 56L241 90L141 126Z"/>
+          <path fill="#fff" d="M69 70L162 38L229 64V85L137 116L69 91Z"/>
+          <path fill="#259171" d="M69 70V91L137 116V95Z"/>
+          <path fill="#d9f0e4" d="M69 70L162 38L229 64L137 96Z"/>
+          <path fill="#fff" d="M60 49Q106 39 137 77Q170 50 231 49L169 18Q131 13 113 33Q95 18 61 26Z"/>
+          <path fill="#e3f6eb" d="M60 49L60 30Q102 26 137 67Q179 39 231 43V50Q186 46 137 78Q108 44 60 49Z"/>
+          <path d="M113 33L137 67M80 63L126 80M147 106L216 82"/>
+          <path fill="#f9c667" d="M173 88L192 81V110L182 106L173 116Z"/>
+          <path d="M256 35H276M266 25V45M23 65H37M30 58V72"/>
+          <circle cx="45" cy="119" r="5" fill="#f9c667"/><circle cx="241" cy="18" r="4" fill="#259171"/>
+        </g>
+      </svg>
+    </div>
+    <div class="section"><h2>我的课程</h2><span id="count"></span></div>
+    <div id="cards" aria-live="polite">正在加载课程…</div>
+    <footer>添加下一门课时，在 <code>courses/</code> 下准备课程页面和数据，再将课程信息写入 <code>courses.json</code> 即可。</footer>
+  </main>
+</body>
+</html>
