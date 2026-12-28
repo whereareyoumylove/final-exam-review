@@ -3,8 +3,10 @@ import { readFileSync } from 'node:fs';
 const diagrams = new Set([
   'dfs_bfs_tree', 'astar_graph', 'forward_chaining', 'knn_1d', 'kmeans_1d',
   'von_neumann', 'greedy_intervals', 'conv_2x2', 'lenet_arch', 'overfitting_curve',
+  'logic_gate_circuit', 'mlp_forward_graph',
 ]);
-const sources = ['pdf_exercise', 'pdf_selftest', 'past_exam', 'expanded'];
+const sources = ['official_sample', 'class_quiz', 'pdf_exercise', 'pdf_selftest', 'past_exam', 'expanded'];
+const categories = ['choice', 'short', 'coding', 'comprehensive'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const errors = [];
 function check(condition, context) {
@@ -28,6 +30,23 @@ function index(items, label) {
 }
 function checkDiagram(item) {
   if ('diagramId' in item) check(diagrams.has(item.diagramId), item.id + ' 未知图解 ' + item.diagramId);
+}
+
+function validateChoices(q) {
+  if (!Array.isArray(q.options) || q.options.length < 2 ||
+      !q.options.every(o => nonempty(o?.key) && nonempty(o.text))) {
+    errors.push(q.id + ' 选项缺失或格式错误');
+    return;
+  }
+  const keys = new Set(q.options.map(o => o.key));
+  check(keys.size === q.options.length, q.id + ' 选项 key 重复');
+  if (q.type === 'single_choice') {
+    check(keys.has(q.answer), q.id + ' 单选答案不在选项中');
+  } else {
+    check(Array.isArray(q.answer) && q.answer.length > 0 &&
+      new Set(q.answer).size === q.answer.length &&
+      q.answer.every(key => nonempty(key) && keys.has(key)), q.id + ' 多选答案须为非空、不重复的选项 key 数组');
+  }
 }
 
 function validate(course) {
@@ -55,6 +74,7 @@ function validate(course) {
   for (const id of knowledge.cheatsheet.selfTestIds) check(questions.has(id), '未知自测题 ' + id);
 
   const counts = Object.fromEntries(sources.map(source => [source, 0]));
+  const sections = Object.fromEntries(categories.map(name => [name, 0]));
   let tutorials = 0;
   for (const q of questions.values()) {
     checkDiagram(q);
@@ -64,12 +84,12 @@ function validate(course) {
     check(nonempty(q.prompt) && nonempty(q.explanation), q.id + ' 缺少题干或解析');
     if (sources.includes(q.source)) counts[q.source]++;
     else errors.push(q.id + ' 未知来源 ' + q.source);
+    if (categories.includes(q.examCategory)) sections[q.examCategory]++;
+    else errors.push(q.id + ' 未知考试板块 examCategory ' + q.examCategory);
     switch (q.type) {
       case 'single_choice':
-        check(Array.isArray(q.options) && q.options.length >= 2 &&
-          q.options.every(o => nonempty(o.key) && nonempty(o.text)) &&
-          new Set(q.options.map(o => o.key)).size === q.options.length &&
-          q.options.some(o => o.key === q.answer), q.id + ' 选项或答案错误');
+      case 'multi_choice':
+        validateChoices(q);
         break;
       case 'true_false':
         check(typeof q.answer === 'boolean', q.id + ' 判断答案应为布尔值');
@@ -92,11 +112,17 @@ function validate(course) {
     }
   }
   const pdf = counts.pdf_exercise + counts.pdf_selftest;
-  console.log(course.title + ' · ' + points.size + ' 个知识点 · 总题数 ' + questions.size);
+  console.log(course.title + ' · ' + chapters.size + ' 章 · ' + points.size + ' 个知识点 · 总题数 ' + questions.size);
+  console.log('官方样卷 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz);
   console.log('PDF 原题 ' + pdf + '（练习 ' + counts.pdf_exercise + '，自测 ' + counts.pdf_selftest +
     '）· 2026 深圳真题 ' + counts.past_exam + ' · 扩展题 ' + counts.expanded + ' · Python 教程 ' + tutorials);
+  console.log('选择题 ' + sections.choice + ' · 简答题 ' + sections.short +
+    ' · 编程题 ' + sections.coding + ' · 综合/AI ' + sections.comprehensive);
   if (course.id === 'computational-thinking-ai') {
-    check(pdf === 40 && counts.past_exam === 3, '首课 PDF 原题或深圳真题数量与规范不符');
+    check(chapters.size === 14 && [...chapters].every(id => id >= 1 && id <= 14), 'V2 应包含第 1–14 章');
+    check(points.size === 41 && questions.size === 176, 'V2 应有 41 个知识点和 176 道题');
+    check(counts.official_sample === 23 && counts.class_quiz === 39 && pdf === 40 &&
+      counts.past_exam === 3 && counts.expanded === 71, 'V2 各来源题量与规范不符');
   }
 }
 
