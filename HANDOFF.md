@@ -4,10 +4,10 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `ready_for_review`
-- **Last updated by**: Codex
+- **State**: `done`
+- **Last updated by**: Antigravity
 - **Updated at**: 2026-12-28
-- **Branch**: `feat/v2-full-syllabus`. Codex built on the V2 data commit `db71ccd`. V1 remains live on `main` pending review.
+- **Branch**: `main` (merged `feat/v2-full-syllabus` via fast-forward after mobile QA, prose markdown cleanup, and `validate_data.mjs` exit 0; `sw.js` at `v4`, live on GitHub Pages).
 
 ## 1. Goal & User Requirements (V2 Full-Syllabus Upgrade)
 - **Context**: User uploaded all 15 official class slide decks from Prof. 孟文龙 (`2026-12-30` final exam), including a **complete official sample exam paper** embedded as images at the end of the 4th AI deck (选择题 30分 + 简答题 20分 + 编程题 30分 + 人工智能综合题 20分) plus classroom single/multi-choice quizzes.
