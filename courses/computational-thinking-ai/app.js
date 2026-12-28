@@ -4,7 +4,14 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const content = $('#content');
 const modal = $('#modal');
-const types = { single_choice: '单选', true_false: '判断', fill_blank: '填空', short_answer: '手算简答' };
+const types = { single_choice: '单选', multi_choice: '多选', true_false: '判断', fill_blank: '填空', short_answer: '手算简答' };
+const categories = {
+  choice: '选择题 (30分)', short: '简答题 (20分)', coding: '编程题 (30分)', comprehensive: '综合/AI大题 (20分)',
+};
+const sources = {
+  official_sample: '官方样卷（必刷）', class_quiz: '课堂原题', pdf: 'PDF 原题',
+  past_exam: '2026 深圳真题', python: '含 Python 教程', expanded: '考点扩展',
+};
 const views = ['quiz', 'learn', 'wrong', 'quick'];
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const rich = s => escape(s).replace(/\x60([^\x60\n]+)\x60/g, '<code>$1</code>')
@@ -37,6 +44,7 @@ function restore(data) {
     throw new Error('请选择本课程导出的有效进度文件。');
   }
   const { masteredIds, wrongMap, checkedPitfalls, lastView, todayCount, date } = data;
+  // V1 and V2 share stable IDs. Keep all records and derive the new total from the bank.
   return { ...initial(), masteredIds, wrongMap, checkedPitfalls, lastView, todayCount, date };
 }
 
@@ -87,6 +95,8 @@ function statusLabel(id) {
 function answer(q) {
   if (q.type === 'true_false') return q.answer ? '正确' : '错误';
   if (q.type === 'single_choice') return q.answer + ' · ' + q.options.find(o => o.key === q.answer).text;
+  if (q.type === 'multi_choice') return q.options.filter(o => q.answer.includes(o.key))
+    .map(o => o.key + ' · ' + o.text).join('\n');
   return q.answer;
 }
 
@@ -139,9 +149,15 @@ function controls(q) {
     <input required autocomplete="off" aria-label="填写答案" placeholder="填写答案">
     <button class="primary">检查答案</button>
     <button type="button" data-action="reveal">直接看答案</button></form>`;
-  const options = choices(q).map((o, i) => `<button class="option" data-action="select" data-index="${i}">
+  const multi = q.type === 'multi_choice';
+  const options = choices(q).map((o, i) => `<button class="option" data-action="select" data-index="${i}"${multi ? ' aria-pressed="false"' : ''}>
     <b>${q.options ? escape(o.key) : i + 1}</b><span>${rich(o.text)}</span></button>`).join('');
-  return `${options}<button type="button" class="reveal choice-reveal" data-action="reveal">直接看答案</button>`;
+  const reveal = '<button type="button" class="reveal choice-reveal" data-action="reveal">直接看答案</button>';
+  if (!multi) return options + reveal;
+  return `<small>可选多项，全部选对才得分</small>${options}
+    <div class="actions multi-actions">
+      <button type="button" class="primary" data-action="submit" disabled>提交答案</button>${reveal}
+    </div>`;
 }
 
 function exercise(q) {
@@ -157,6 +173,10 @@ function exercise(q) {
   </div>`;
 }
 
+function selectedKeys(box, q) {
+  return new Set($$('.option[aria-pressed="true"]', box).map(el => q.options[el.dataset.index].key));
+}
+
 function showResult(box, correct, selected) {
   if (box.dataset.graded) return;
   const q = byId.get(box.dataset.id);
@@ -164,9 +184,20 @@ function showResult(box, correct, selected) {
   if (reveal && $('.solution', box)) return;
   $$('button,input,textarea', $('.controls', box)).forEach(el => { el.disabled = true; });
   $$('[data-action="reveal"]', box).forEach(el => { el.hidden = true; });
+  const multi = q.type === 'multi_choice';
+  const answers = new Set(multi ? q.answer : [q.answer]);
+  const submit = $('[data-action="submit"]', box);
+  if (submit) submit.hidden = true;
   $$('.option', box).forEach((el, i) => {
-    if (choices(q)[i].key === q.answer) el.classList.add('right');
-    else if (i === selected) el.classList.add('incorrect');
+    const right = answers.has(choices(q)[i].key);
+    const picked = multi ? el.getAttribute('aria-pressed') === 'true' : i === selected;
+    if (right) el.classList.add('right');
+    else if (picked) el.classList.add('incorrect');
+    if (multi && (right || picked)) {
+      const label = document.createElement('strong');
+      label.textContent = !right ? '误选' : picked ? '✓' : reveal ? '正确' : '漏选';
+      el.append(label);
+    }
   });
   if (!$('.solution', box)) $('.detail', box).innerHTML = solution(q, reveal);
   if (reveal) {
@@ -228,7 +259,19 @@ content.addEventListener('click', async event => {
         button.textContent = '已选中，请手动复制';
       }
       break;
-    case 'select': showResult(box, choices(q)[index].key === q.answer, index); break;
+    case 'select':
+      if (q.type === 'multi_choice') {
+        button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+        $('[data-action="submit"]', box).disabled = !selectedKeys(box, q).size;
+      } else {
+        showResult(box, choices(q)[index].key === q.answer, index);
+      }
+      break;
+    case 'submit': {
+      const picked = selectedKeys(box, q);
+      if (picked.size) showResult(box, picked.size === q.answer.length && q.answer.every(key => picked.has(key)));
+      break;
+    }
     case 'reveal': showResult(box); break;
     case 'yes': showResult(box, true); break;
     case 'no': showResult(box, false); break;
@@ -249,16 +292,24 @@ function chapterSelect(id, selected) {
     `<option value="${ch.id}" ${selected == ch.id ? 'selected' : ''}>${escape(ch.shortTitle)}</option>`).join('')}</select>`;
 }
 
-const conditions = {
-  ...Object.fromEntries(Object.keys(types).map(type => [type, q => q.type === type])),
-  pdf: q => q.source.startsWith('pdf_'), past: q => q.source === 'past_exam',
-  python: q => q.pythonTutorial, expanded: q => q.source === 'expanded',
-};
+function filterSelect(id, label, options) {
+  return `<select id="${id}" aria-label="按${label}筛选"><option value="">全部${label}</option>
+    ${Object.entries(options).map(([key, name]) =>
+      `<option value="${key}" ${key === filter[id] ? 'selected' : ''}>${name}</option>`).join('')}
+  </select>`;
+}
+
+function matchesSource(q, source) {
+  if (source === 'pdf') return q.source === 'pdf_exercise' || q.source === 'pdf_selftest';
+  if (source === 'python') return !!q.pythonTutorial;
+  return !source || q.source === source;
+}
 
 function buildDeck() {
   const pool = filter.ids ? filter.ids.map(id => byId.get(id)) : questions;
   deck = pool.filter(q => (!filter.chapter || filter.chapter == q.chapterId) &&
-    (!filter.kind || conditions[filter.kind](q)) && (!filter.pending || !mastered(q.id)));
+    (!filter.category || q.examCategory === filter.category) && matchesSource(q, filter.source) &&
+    (!filter.kind || q.type === filter.kind) && (!filter.pending || !mastered(q.id)));
   position = 0;
 }
 
@@ -272,18 +323,19 @@ function start(filterOptions = {}, target) {
 function renderQuiz() {
   content.innerHTML = `<div class="filters">
     ${chapterSelect('chapter', filter.chapter)}
-    <select id="kind" aria-label="按来源或题型筛选"><option value="">全部题型与来源</option>
-      ${Object.entries({ ...types, pdf:'PDF 原题', past:'2026 深圳真题', python:'含 Python 教程', expanded:'考点扩展' })
-        .map(([key, name]) => `<option value="${key}">${name}</option>`).join('')}
-    </select>
+    ${filterSelect('category', '考试板块', categories)}
+    ${filterSelect('source', '来源', sources)}
+    ${filterSelect('kind', '题型', types)}
     <label><input id="pending" type="checkbox">仅未掌握</label>
     <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>乱序</button>
     ${filter.label ? `<button id="remove" class="chip">${escape(filter.label)}　×</button>` : ''}
     </div><div class="layout"><div id="task" class="card"></div><aside class="card"></aside></div>`;
-  $('#kind').value = filter.kind || '';
   $('#pending').checked = !!filter.pending;
   $('.filters').onchange = () => {
-    Object.assign(filter, { chapter: $('#chapter').value, kind: $('#kind').value, pending: $('#pending').checked });
+    Object.assign(filter, {
+      chapter: $('#chapter').value, category: $('#category').value, source: $('#source').value,
+      kind: $('#kind').value, pending: $('#pending').checked,
+    });
     buildDeck();
     showQuestion();
   };
@@ -323,7 +375,7 @@ function showQuestion(index = 0) {
   }
   $('#task').innerHTML = `<div class="topic">第 ${q.chapterId} 章　/　${escape(points.get(q.knowledgePointId).title)}</div>
     <div>${exercise(q)}</div>
-    <div class="keys">← → 切题　 ·　1–4 选择　 ·　空格显示答案</div>`;
+    <div class="keys">← → 切题　 ·　1–6 选择${q.type === 'multi_choice' ? '　 ·　Enter 提交' : ''}　 ·　空格显示答案</div>`;
   refreshGrid();
   $('#prev').disabled = index === 0;
   $('#next').disabled = index === deck.length - 1;
@@ -338,14 +390,25 @@ $('#position').onclick = () => {
   $('#panel [aria-current="true"]').scrollIntoView({ block:'center' });
 };
 document.addEventListener('keydown', event => {
-  if (modal.open || !state || state.lastView !== 'quiz' || !current() || event.altKey || event.ctrlKey ||
+  if (modal.open || !state || event.altKey || event.ctrlKey ||
       event.metaKey || event.target.closest('input,select,textarea,[contenteditable]')) return;
-  if (event.key === 'ArrowRight') $('#next').click();
-  else if (event.key === 'ArrowLeft') $('#prev').click();
-  else if (/^[1-4]$/.test(event.key)) $$('.option')[Number(event.key)-1]?.click();
-  else if (event.code === 'Space' && !event.repeat && !event.target.closest('button:not(#prev,#next)')) {
+  const quiz = state.lastView === 'quiz';
+  const box = quiz ? $('#task .exercise') : event.target.closest('.exercise');
+  if (!box) return;
+  if (quiz && event.key === 'ArrowRight') $('#next').click();
+  else if (quiz && event.key === 'ArrowLeft') $('#prev').click();
+  else if (/^[1-6]$/.test(event.key) && !event.repeat) {
+    const option = $$('.option', box)[Number(event.key)-1];
+    // Move focus off the pager so Enter submits the selection after a mouse-driven question change.
+    option?.focus();
+    option?.click();
+  } else if (event.key === 'Enter' && !event.target.closest('button:not(.option)') &&
+      $('[data-action="submit"]:not([hidden])', box)) {
     event.preventDefault();
-    showResult($('.exercise'));
+    if (!event.repeat) $('[data-action="submit"]', box).click();
+  } else if (event.code === 'Space' && !event.repeat && !event.target.closest('button:not(#prev,#next,.option)')) {
+    event.preventDefault();
+    showResult(box);
   }
 });
 
@@ -420,11 +483,13 @@ function renderWrong() {
 }
 
 function renderQuick() {
-  content.innerHTML = `<div class="section"><h2>第 10 章　考前速查</h2></div>
-    <section class="card"><h2>10.1　公式与口诀速查表</h2>
+  const sampleCount = questions.filter(q => q.source === 'official_sample').length;
+  content.innerHTML = `<div class="heading section"><h2>考前速查</h2>
+      <button class="primary" id="sample">▶ 刷全套官方样卷（${sampleCount}题）</button></div>
+    <section class="card"><h2>公式与口诀速查表</h2>
       <input type="search" id="keyword" aria-label="过滤公式" placeholder="按关键词过滤公式与口诀">
       <div id="rules"></div></section>
-    <section class="card"><div class="heading"><h2>10.2　八道快速自测</h2>
+    <section class="card"><div class="heading"><h2>八道快速自测</h2>
       <button class="primary" id="test">进入刷题模式刷这 ${cheatsheet.selfTestIds.length} 题</button></div>
       ${cheatsheet.selfTestIds.map(id => {
         const q = byId.get(id);
@@ -432,11 +497,12 @@ function renderQuick() {
           ${q.options ? list(q.options.map(o => o.key + '. ' + o.text)) : ''}</summary>
           <div>${solution(q)}</div></details>`;
       }).join('')}</section>
-    <section class="card"><h2>10.3　最后检查这八个小坑</h2>
+    <section class="card"><h2>考前避坑自查清单</h2>
       ${cheatsheet.pitfalls.map(p => `<label class="check"><input type="checkbox" value="${p.id}"
         ${state.checkedPitfalls.includes(p.id) ? 'checked' : ''}><span><b>${rich(p.title)}</b><br>${rich(p.detail)}</span></label>`).join('')}</section>
     <section class="card"><h2>复习路线建议</h2>
       ${roadmap.map(s => `<h4>${s.step}. ${rich(s.title)}</h4><p>${rich(s.tip)}</p>`).join('')}</section>`;
+  $('#sample').onclick = () => start({ source:'official_sample' });
   $('#test').onclick = () => start({ ids:cheatsheet.selfTestIds, label:'考前自测' });
   $('#keyword').oninput = event => {
     const key = normalize(event.target.value);

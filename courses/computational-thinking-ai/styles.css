@@ -66,7 +66,10 @@ main { padding:calc(var(--header) + 24px) 0 calc(106px + env(safe-area-inset-bot
 #mistakes:hover { color:white; border-color:white }
 .filters, .section, .chapters { margin:22px 0 }
 .filters, .heading, .meta, .actions { flex-wrap:wrap }
-.filters select { width:185px }
+.filters select { flex:1 1 0; min-width:0 }
+.filters #chapter { flex-grow:1.25 }
+.filters #category { flex-grow:1.15 }
+.filters #kind { flex-grow:.8 }
 .filters label { margin-left:auto; font-size:15px; gap:6px; margin-right:8px }
 input[type=checkbox] { margin:0; width:17px; height:17px; flex:none }
 #shuffle { gap:6px }
@@ -105,6 +108,12 @@ textarea:disabled { color:var(--muted) }
 .option b { display:grid; place-items:center; height:30px; width:30px; flex:none; border-radius:8px; background:#eef3f1; font-size:15px }
 .option:hover:not(:disabled) { background:#f7fcf9 }
 .option:disabled { opacity:1 }
+.option[aria-pressed="true"]:enabled { color:var(--green); border-color:var(--green); background:var(--mint) }
+.option[aria-pressed="true"]:enabled b { background:var(--green); color:white }
+.option[aria-pressed]:enabled::after, .option strong { flex:none; margin-left:auto; font-size:14px }
+.option[aria-pressed]:enabled::after { content:''; width:20px; height:20px; border:1px solid #aabdb5; border-radius:5px; text-align:center }
+.option[aria-pressed="true"]:enabled::after { content:'✓'; color:white; background:var(--green); border-color:var(--green) }
+.multi-actions button { width:auto; flex:1 1 0; margin:0; min-height:48px; font-size:16px }
 .right, .right b { color:var(--green); border-color:#65b292; background:var(--mint) }
 .incorrect, .incorrect b { color:var(--red); border-color:#e59487; background:#fff1ee }
 .actions input { min-width:0; flex:1 1 180px }
@@ -175,13 +184,16 @@ dialog::backdrop { background:#102c2670 }
 body:has(dialog[open]) { overflow:hidden }
 .modalHead { position:sticky; top:0; background:white; padding:14px 0 5px; z-index:1 }
 #close { font-size:24px }
+@media(max-width:1000px) {
+  .filters select { flex-basis:calc(25% - 8px); padding:8px; font-size:14px }
+  .filters label { margin:0 auto 0 3px }
+}
 @media(max-width:900px) {
   .layout { display:block }
   aside, .keys { display:none }
   nav { gap:2px }
   nav button { padding:0 10px }
   .bar { gap:4px }
-  .filters select { width:158px }
   .preview { flex-basis:100%; order:1 }
 }
 @media(max-width:700px) {
@@ -205,7 +217,10 @@ body:has(dialog[open]) { overflow:hidden }
   #wave { opacity:.4 }
   .filters, .section, .chapters { margin:14px 0 }
   .filters { gap:8px }
-  .filters select { width:calc(50% - 4px); padding:8px; font-size:14px }
+  .filters select { flex-basis:calc(50% - 4px) }
+  .multi-actions button { padding-inline:6px; font-size:15px }
+  .option[aria-pressed] { padding:11px; gap:10px; margin:9px 0 }
+  #sample { font-size:14px; padding-inline:10px }
   .filters label { margin:0 auto 0 3px; min-height:42px }
   #shuffle { padding:6px 12px; min-height:39px }
   h2, .prompt { font-size:19px }
