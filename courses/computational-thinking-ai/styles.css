@@ -97,6 +97,9 @@ aside small { font-weight:400 }
 textarea { display:block; width:100%; resize:vertical; font-size:16px; padding:16px; background:#fafcfb; margin-bottom:18px }
 textarea:disabled { color:var(--muted) }
 .reveal { width:100%; min-height:48px; font-size:16px }
+.choice-reveal { color:var(--green); background:var(--mint); border-color:#c1dfd1; margin-top:4px }
+.choice-reveal:hover { background:#ddf1e7 }
+#task .exercise button { scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom)) }
 .keys { text-align:center; font-size:13px; margin-top:20px }
 .option { width:100%; text-align:left; display:flex; align-items:center; gap:14px; padding:14px; margin:12px 0; font-size:16px; font-weight:400 }
 .option b { display:grid; place-items:center; height:30px; width:30px; flex:none; border-radius:8px; background:#eef3f1; font-size:15px }
@@ -106,6 +109,8 @@ textarea:disabled { color:var(--muted) }
 .incorrect, .incorrect b { color:var(--red); border-color:#e59487; background:#fff1ee }
 .actions input { min-width:0; flex:1 1 180px }
 .feedback:not(:empty), .self { margin:14px 0 }
+.self .link { margin-left:auto }
+.feedback .link { flex-shrink:0 }
 .solution { border-top:1px solid var(--border); margin-top:20px }
 .answer { font-size:18px; font-weight:650; color:var(--green) }
 .note, .caution, .formula { padding:14px 17px; margin:16px 0; border-radius:10px; background:#eaf6f0; color:#135943 }
@@ -215,6 +220,7 @@ body:has(dialog[open]) { overflow:hidden }
   .heading { gap:6px }
   figure { padding:6px; margin-inline:-8px }
   .self button { padding:9px; font-size:14px }
+  .self .link { flex-basis:100% }
   .grid { grid-template-columns:repeat(6,1fr); gap:6px; max-height:58dvh }
   .grid button { min-height:39px }
   #pager .wrap { gap:4px }

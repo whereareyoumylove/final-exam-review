@@ -113,11 +113,13 @@ function tutorial(t) {
     <p class="note"><b>考试要点</b>　${rich(t.keyTakeaway)}</p></section>`;
 }
 
+const retryButton = '<button type="button" data-action="retry" class="link">再练一次</button>';
+
 function solution(q, self = false) {
   return `<section class="solution">
     <h4>参考答案</h4><div class="answer">${rich(answer(q))}</div>
     ${self ? `<div class="actions self"><button data-action="yes" class="primary">✓ 我会了</button>
-      <button data-action="no" class="danger">× 不会或算错了</button></div>` : ''}
+      <button data-action="no" class="danger">× 不会或算错了</button>${retryButton}</div>` : ''}
     <h4>答案解析</h4><p>${rich(q.explanation)}</p>
     ${q.pitfall ? `<p class="caution"><b>易错提醒</b>　${rich(q.pitfall)}</p>` : ''}
     ${tutorial(q.pythonTutorial)}
@@ -137,8 +139,9 @@ function controls(q) {
     <input required autocomplete="off" aria-label="填写答案" placeholder="填写答案">
     <button class="primary">检查答案</button>
     <button type="button" data-action="reveal">直接看答案</button></form>`;
-  return choices(q).map((o, i) => `<button class="option" data-action="select" data-index="${i}">
+  const options = choices(q).map((o, i) => `<button class="option" data-action="select" data-index="${i}">
     <b>${q.options ? escape(o.key) : i + 1}</b><span>${rich(o.text)}</span></button>`).join('');
+  return `${options}<button type="button" class="reveal choice-reveal" data-action="reveal">直接看答案</button>`;
 }
 
 function exercise(q) {
@@ -177,8 +180,7 @@ function showResult(box, correct, selected) {
   $('.mark', box).innerHTML = statusLabel(q.id);
   $('.feedback', box).innerHTML = (correct
     ? '<b class="ok">回答正确，已掌握</b>'
-    : `<b class="bad">已加入错题本 · 累计错 ${state.wrongMap[q.id]} 次</b>`) +
-    '<button data-action="retry" class="link">再练一次</button>';
+    : `<b class="bad">已加入错题本 · 累计错 ${state.wrongMap[q.id]} 次</b>`) + retryButton;
   const row = box.closest('.row');
   if (row) {
     $('.rowStatus', row).innerHTML = statusLabel(q.id);
@@ -230,9 +232,15 @@ content.addEventListener('click', async event => {
     case 'reveal': showResult(box); break;
     case 'yes': showResult(box, true); break;
     case 'no': showResult(box, false); break;
-    case 'retry':
-      box.parentElement.innerHTML = exercise(q);
+    case 'retry': {
+      const container = box.parentElement;
+      container.innerHTML = exercise(q);
+      const prompt = $('.prompt', container);
+      if (prompt.getBoundingClientRect().top < $('header').getBoundingClientRect().bottom) {
+        prompt.scrollIntoView({ block:'start' });
+      }
       break;
+    }
   }
 });
 
@@ -357,13 +365,7 @@ content.addEventListener('toggle', event => {
   const el = event.target;
   if (!el.matches('.row[open]')) return;
   const box = $('.inline', el);
-  if (!box.children.length) {
-    const q = byId.get(el.dataset.question);
-    box.innerHTML = exercise(q);
-    if (state.lastView === 'wrong' && q.type !== 'short_answer' && q.type !== 'fill_blank') {
-      $('.controls', box).insertAdjacentHTML('beforeend', '<button data-action="reveal" class="link">查看答案与解析</button>');
-    }
-  }
+  if (!box.children.length) box.innerHTML = exercise(byId.get(el.dataset.question));
 }, true);
 
 function table({ headers, rows }) {
