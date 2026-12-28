@@ -4,10 +4,10 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `ready_for_review`
-- **Last updated by**: Codex
+- **State**: `done`
+- **Last updated by**: Antigravity
 - **Updated at**: 2026-12-28
-- **Branch**: `fix/choice-answer-reveal`, based on `main` at `9072ab4`. The MVP is live on Pages. This fix is pending review and merge.
+- **Branch**: `main` (merged `fix/choice-answer-reveal` via fast-forward after mobile browser QA; `sw.js` bumped to `v3`, live on GitHub Pages).
 
 ## 1. Goal & User Requirements
 - **Overall goal**: Build a multi-course pure-static final exam review website repository (`final-exam-review`), hosted on GitHub Pages with mobile-first PWA support and localStorage persistence, starting with **《计算思维与人工智能》**.
