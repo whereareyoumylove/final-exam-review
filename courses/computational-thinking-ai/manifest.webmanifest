@@ -1,0 +1,14 @@
+{
+  "name": "计算思维与人工智能 · 期末复习",
+  "short_name": "计思与AI",
+  "lang": "zh-CN",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0f6a56",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
