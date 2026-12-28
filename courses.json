@@ -1,0 +1,18 @@
+{
+  "siteTitle": "期末复习 · 多课程刷题与速查台",
+  "siteSubtitle": "纯静态 · 手机端 PWA · 知识点上方直达关联刷题 · 本地错题本",
+  "courses": [
+    {
+      "id": "computational-thinking-ai",
+      "title": "计算思维与人工智能",
+      "shortTitle": "计思与AI",
+      "term": "2026 秋",
+      "description": "9 大核心章节 + 考前速查：进制转换、原反补码、逻辑运算、DFS/BFS/A*、谓词逻辑与前向链接、KNN、K均值、冯诺依曼与机器程序、贪心算法、CNN/LeNet 与过拟合。含 40 道复习原题、3 道 2026 深圳重合真题、扩展客观题与答案内嵌 Python 教程。",
+      "path": "./courses/computational-thinking-ai/",
+      "accent": "#0f6a56",
+      "tags": ["9章考点", "刷题+错题本", "Python教程内嵌", "PWA离线"],
+      "status": "active",
+      "storageKey": "fer_v1_computational-thinking-ai"
+    }
+  ]
+}

@@ -1,0 +1,2207 @@
+{
+  "courseId": "computational-thinking-ai",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "q-1-1",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题1-1",
+      "difficulty": 1,
+      "tags": [
+        "进制转换",
+        "小数二进制"
+      ],
+      "prompt": "将 (25.375)_10 转为二进制。",
+      "answer": "(11001.011)_2",
+      "explanation": "1. 整数部分 25：25 = 16 + 8 + 1（或反复除以 2：25→12余1，12→6余0，6→3余0，3→1余1，1→0余1，倒序读得 11001）。\n2. 小数部分 0.375：0.375×2 = 0.75（取 0），0.75×2 = 1.5（取 1），0.5×2 = 1.0（取 1），顺着读得 .011。\n3. 拼接得 (11001.011)_2。回算小数：1/4 + 1/8 = 0.375，验证无误。",
+      "pitfall": "整数余数倒序读，小数取出整数顺着读，两个方向不要弄反。",
+      "pythonTutorial": {
+        "title": "用 Python 实现十进制（含小数）转二进制",
+        "goal": "对照“整数除 2 取余倒读 + 小数乘 2 取整顺读”的手算步骤。",
+        "code": "def dec_to_bin(x: float, max_frac_bits: int = 8) -> str:\n    int_part = int(x)                 # 拆分整数部分：25\n    frac_part = x - int_part          # 拆分小数部分：0.375\n\n    # 1) 整数部分：除 2 取余，最后倒序拼接\n    if int_part == 0:\n        int_bits = \"0\"\n    else:\n        rems = []\n        while int_part > 0:\n            rems.append(str(int_part % 2))  # 记录余数\n            int_part //= 2                  # 更新商\n        int_bits = \"\".join(reversed(rems))  # 倒着读\n\n    # 2) 小数部分：乘 2 取整，顺序拼接\n    frac_bits = []\n    while frac_part > 0 and len(frac_bits) < max_frac_bits:\n        frac_part *= 2\n        bit = int(frac_part)          # 取出整数部分 0 或 1\n        frac_bits.append(str(bit))    # 顺着记录\n        frac_part -= bit              # 留给下一轮的纯小数\n\n    return f\"{int_bits}.{''.join(frac_bits)}\" if frac_bits else int_bits\n\nprint(dec_to_bin(25.375))  # 输出: 11001.011",
+        "trace": [
+          "int_part=25 → 余数依次收集 ['1','0','0','1','1'] → 反转得 '11001'",
+          "frac_part=0.375 → ×2=0.75(0) → ×2=1.5(1) → ×2=1.0(1) → 顺读 '011'",
+          "拼接输出 '11001.011'"
+        ],
+        "keyTakeaway": "遇到无限循环小数（如 0.1）时，代码中用 max_frac_bits 控制位数，考试中按题目指定精度截断或四舍五入。"
+      }
+    },
+    {
+      "id": "q-1-2",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题1-2",
+      "difficulty": 1,
+      "tags": [
+        "进制转换",
+        "位权",
+        "十六进制"
+      ],
+      "prompt": "将 (101101.01)_2 分别转为十进制和十六进制。",
+      "answer": "十进制为 45.25；十六进制为 (2D.4)_16",
+      "explanation": "1. 转十进制（按位权展开）：1×32 + 0×16 + 1×8 + 1×4 + 0×2 + 1×1 + 0×(1/2) + 1×(1/4) = 32 + 8 + 4 + 1 + 0.25 = 45.25。\n2. 转十六进制（以小数点为界每 4 位分组）：整数左补零得 0010 1101（对应 2 和 D=13），小数右补零得 .0100（对应 4），结果为 (2D.4)_16。",
+      "pitfall": "小数 .01 凑满 4 位是在右边补 0 成 .0100（即 4），绝不是 .0001（1）。"
+    },
+    {
+      "id": "q-1-3",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题1-3",
+      "difficulty": 1,
+      "tags": [
+        "八进制",
+        "按组转换"
+      ],
+      "prompt": "将 (73)_8 转为二进制和十进制。",
+      "answer": "二进制为 (111011)_2；十进制为 59",
+      "explanation": "1. 转二进制：每个八进制位直接展开成 3 位二进制，7→111，3→011，拼得 (111011)_2。\n2. 转十进制：7×8 + 3×1 = 59（也可用二进制 32+16+8+2+1=59 复核）。",
+      "pitfall": "八进制数字 3 展开成 3 位二进制时必须补足前导 0 写成 011，漏写 0 会错成 11111。"
+    },
+    {
+      "id": "q-sz-2",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-3",
+      "type": "single_choice",
+      "source": "past_exam",
+      "sourceLabel": "2026秋深圳真题 单选#2",
+      "difficulty": 1,
+      "tags": [
+        "真题",
+        "二进制转八进制"
+      ],
+      "prompt": "将二进制数 (10110111)_2 转换为八进制数，结果是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "256"
+        },
+        {
+          "key": "B",
+          "text": "266"
+        },
+        {
+          "key": "C",
+          "text": "277"
+        },
+        {
+          "key": "D",
+          "text": "267"
+        }
+      ],
+      "answer": "D",
+      "explanation": "二进制整数转八进制：从右向左每 3 位分一组，最高位不足 3 位在左侧补 0：\n010 | 110 | 111\n对应八进制各位：010=2，110=6，111=7，结果为 (267)_8，选 D。",
+      "pitfall": "分组一定要从右往左（从小数点向高位数），若错从左往右分会得到完全错误的数。"
+    },
+    {
+      "id": "q-1-e1",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "进制合法性",
+        "位权"
+      ],
+      "prompt": "下列各进制数的表示中，写法不合法的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1011.01)_2"
+        },
+        {
+          "key": "B",
+          "text": "(706)_8"
+        },
+        {
+          "key": "C",
+          "text": "(2F)_16"
+        },
+        {
+          "key": "D",
+          "text": "(102)_2"
+        }
+      ],
+      "answer": "D",
+      "explanation": "b 进制只允许出现 0 到 b-1 的数字。二进制基数为 2，只允许出现 0 和 1，因此 (102)_2 中出现数字 2 是不合法写法。",
+      "pitfall": "八进制也不能出现数字 8 或 9。"
+    },
+    {
+      "id": "q-1-e2",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-1",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 1,
+      "tags": [
+        "十六进制",
+        "位权"
+      ],
+      "prompt": "十六进制数 (2F)_16 转换为十进制数的结果是 ______。",
+      "answer": "47",
+      "acceptedAnswers": [
+        "47",
+        "(47)10",
+        "(47)_10"
+      ],
+      "explanation": "F 代表 15，按位权展开：(2F)_16 = 2×16¹ + 15×16⁰ = 32 + 15 = 47。"
+    },
+    {
+      "id": "q-1-e3",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "小数二进制",
+        "精度"
+      ],
+      "prompt": "关于十进制小数转二进制，下列说法正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有有限十进制小数都能写成有限位二进制小数"
+        },
+        {
+          "key": "B",
+          "text": "小数部分采用“乘 2 取整”后，应把取出的整数按倒序排列"
+        },
+        {
+          "key": "C",
+          "text": "(0.1)_10 在二进制中是无限循环小数，需按题目指定精度处理"
+        },
+        {
+          "key": "D",
+          "text": "二进制小数 .1 补成 4 位十六进制分组时应补成 .0001"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A 错，如 (0.1)_10 = (0.000110011...)_2 无法有限表示；B 错，小数乘基取整应“顺序读”；D 错，小数分组应在右侧补 0 成 .1000；C 正确。"
+    },
+    {
+      "id": "q-1-e4",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-2",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · Python代码补全",
+      "difficulty": 2,
+      "tags": [
+        "进制转换",
+        "编程补全"
+      ],
+      "prompt": "补全下面将正整数 n 转为二进制字符串的 Python 函数中缺失的语句（使余数按正确方向输出）：",
+      "codeSnippet": "def int_to_bin(n: int) -> str:\n    rems = []\n    while n > 0:\n        rems.append(str(n % 2))\n        n //= 2\n    return \"\".join(______)",
+      "answer": "reversed(rems)",
+      "acceptedAnswers": [
+        "reversed(rems)",
+        "rems[::-1]"
+      ],
+      "explanation": "循环中每次 `n % 2` 先得到低位（个位），最后才得到最高位，因此拼接前必须将 `rems` 反转（`reversed(rems)` 或 `rems[::-1]`）。",
+      "pythonTutorial": {
+        "title": "Python 除基取余通用进制转换（2/8/16 进制）",
+        "goal": "把“除基取余，余数倒读”写成支持任意基数 2~16 的通用函数。",
+        "code": "def int_to_base(n: int, base: int) -> str:\n    digits = \"0123456789ABCDEF\"   # 余数 10~15 映射到 A~F\n    if n == 0:\n        return \"0\"\n    rems = []\n    while n > 0:\n        rems.append(digits[n % base])  # 取当前最低位\n        n //= base                     # 整除更新商\n    return \"\".join(reversed(rems))     # 余数倒序读\n\nprint(int_to_base(13, 2))   # 1101\nprint(int_to_base(59, 8))   # 73\nprint(int_to_base(47, 16))  # 2F",
+        "trace": [
+          "n=47, base=16 → 47%16=15('F'), n=2 → 2%16=2('2'), n=0",
+          "rems = ['F', '2'] → reversed 后拼接得 '2F'"
+        ],
+        "keyTakeaway": "Python 内置 `bin(13)`、`oct(59)`、`hex(47)` 也可快速验证手算结果，但手算核心逻辑就是 while 循环除基取余再反转。"
+      }
+    },
+    {
+      "id": "q-1-e5",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-3",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "补零方向",
+        "十六进制"
+      ],
+      "prompt": "判断对错：将二进制数 (110101.101)_2 转换为十六进制时，按 4 位分组补零后是 (0011 0101 . 1010)_2，因此结果等于 (35.A)_16。",
+      "answer": true,
+      "explanation": "正确。整数部分向左 4 位分组在左补两个 0 得 0011(3) 和 0101(5)；小数部分向右 4 位分组在右补一个 0 得 1010(A=10)，结果为 (35.A)_16。"
+    },
+    {
+      "id": "q-2-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题2-1",
+      "difficulty": 1,
+      "tags": [
+        "原码",
+        "反码",
+        "补码"
+      ],
+      "prompt": "写出 -6 的 8 位原码、反码和补码。",
+      "answer": "原码 10000110，反码 11111001，补码 11111010",
+      "explanation": "1. 先写 +6 的 8 位二进制：00000110。\n2. 原码：符号位改 1，其余 7 位写绝对值 → 10000110。\n3. 反码：符号位 1 不变，其余 7 位逐位取反 → 11111001。\n4. 补码：反码加 1 → 11111010（也可用快捷法：将 +6 的 00000110 全部 8 位取反得 11111001，再加 1 得 11111010）。",
+      "pitfall": "一定先确认位数是 8 位，补足中间的 0，不要写成 4 位或 9 位。",
+      "pythonTutorial": {
+        "title": "用 Python 实现 8 位原码、反码、补码编码器",
+        "goal": "用代码复现正负数原/反/补码生成规则，并验证 -6 与 +13。",
+        "code": "def encode_8bit(n: int) -> dict:\n    if not (-128 <= n <= 127):\n        raise ValueError(\"超出 8 位补码范围 [-128, 127]\")\n    # 补码：n & 0xFF 直接给出 8 位二进制补码（Python 整数底层按无限补码位运算）\n    twos = f\"{n & 0xFF:08b}\"\n    if n >= 0:\n        return {\"原码\": twos, \"反码\": twos, \"补码\": twos}\n    if n == -128:\n        return {\"原码\": \"无法表示\", \"反码\": \"无法表示\", \"补码\": \"10000000\"}\n    mag = f\"{abs(n):07b}\"                          # 7 位绝对值\n    sign_mag = \"1\" + mag                           # 原码：符号位 1 + 绝对值\n    ones = \"1\" + \"\".join(\"1\" if b == \"0\" else \"0\" for b in mag)  # 反码：除符号位取反\n    return {\"原码\": sign_mag, \"反码\": ones, \"补码\": twos}\n\nprint(\"-6 :\", encode_8bit(-6))\nprint(\"+13:\", encode_8bit(13))",
+        "trace": [
+          "n=-6 → abs(n)=6 → 7 位绝对值 '0000110'",
+          "原码 '10000110' → 数值位取反得反码 '11111001' → 加 1 得补码 '11111010'",
+          "在 Python 中 `(-6) & 0xFF` 等于 250 = 0b11111010，与手算完全一致"
+        ],
+        "keyTakeaway": "注意 `n == -128` 只有补码 `10000000`，没有 8 位原码和反码。"
+      }
+    },
+    {
+      "id": "q-2-2",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题2-2",
+      "difficulty": 1,
+      "tags": [
+        "补码还原"
+      ],
+      "prompt": "8 位补码 11101011 表示多少？",
+      "answer": "-21",
+      "explanation": "方法一（取反加 1）：最高位为 1，是负数。整串取反得 00010100，加 1 得 00010101（十进制 16+4+1=21），加负号得 -21。\n方法二（补码位权）：-128 + 64 + 32 + 8 + 2 + 1 = -21。",
+      "pitfall": "不要把 11101011 去掉最高位直接读成 -107（那是原码读法）。"
+    },
+    {
+      "id": "q-2-3",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题2-3",
+      "difficulty": 2,
+      "tags": [
+        "补码溢出"
+      ],
+      "prompt": "8 位有符号补码计算 100 + 40，是否溢出？",
+      "answer": "溢出（8 位结果 10001100 被读作 -116）",
+      "explanation": "数学和为 140，超出了 8 位有符号补码最大正数 +127。\n按 8 位补码相加：01100100 (100) + 00101000 (40) = 10001100，两个正数相加结果最高位变为 1（读作 -116），同号相加得异号，发生有符号溢出。",
+      "pitfall": "结果 10001100 对应的 -116 是溢出后的错误表示，不能当作未溢出的正确和。",
+      "pythonTutorial": {
+        "title": "用 Python 模拟 8 位补码加法与溢出检测",
+        "goal": "看懂“保留低 8 位”和“同号相加结果异号=溢出”的代码判据。",
+        "code": "def add_8bit_signed(a: int, b: int):\n    # 转为 8 位补码无符号比特表示，相加后仅保留低 8 位\n    raw = ((a & 0xFF) + (b & 0xFF)) & 0xFF\n    # 将 8 位补码还原为有符号十进制：最高位为 1 时减 256\n    signed_res = raw - 256 if raw >= 128 else raw\n    # 溢出判据：两加数同号，且结果的符号与加数不同\n    overflow = (a >= 0 and b >= 0 and signed_res < 0) or (a < 0 and b < 0 and signed_res >= 0)\n    return f\"{raw:08b}\", signed_res, overflow\n\nprint(\"100 + 40 :\", add_8bit_signed(100, 40))   # ('10001100', -116, True)\nprint(\"5 + (-3) :\", add_8bit_signed(5, -3))     # ('00000010', 2, False)",
+        "trace": [
+          "100 + 40：raw=140(10001100)，因 ≥128 还原为 140-256=-116；两正得负 → overflow=True",
+          "5 + (-3)：(5 + 253) & 0xFF = 2(00000010)，舍弃最高位进位后 signed_res=2，两数异号 → overflow=False"
+        ],
+        "keyTakeaway": "补码还原公式在代码里极简：`raw - 256 if raw >= 128 else raw`，因为 10000000(128) 正好对应 -128。"
+      }
+    },
+    {
+      "id": "q-sz-3",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-3",
+      "type": "single_choice",
+      "source": "past_exam",
+      "sourceLabel": "2026秋深圳真题 单选#3",
+      "difficulty": 1,
+      "tags": [
+        "真题",
+        "表示范围",
+        "无符号整数"
+      ],
+      "prompt": "16 位无符号整数能够表示的数值范围是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 ~ 65535"
+        },
+        {
+          "key": "B",
+          "text": "0 ~ 32767"
+        },
+        {
+          "key": "C",
+          "text": "-65536 ~ 65535"
+        },
+        {
+          "key": "D",
+          "text": "-32768 ~ 32767"
+        }
+      ],
+      "answer": "A",
+      "explanation": "n 位无符号整数不含符号位，范围是 0 到 2ⁿ - 1。当 n = 16 时，2¹⁶ - 1 = 65535，范围为 0 ~ 65535（选项 D 是 16 位有符号补码范围）。",
+      "pitfall": "审题看清“无符号”还是“有符号补码”，不要把 0~65535 和 -32768~32767 混淆。"
+    },
+    {
+      "id": "q-2-e1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "正数编码",
+        "陷阱题"
+      ],
+      "prompt": "十进制数 +13 的 8 位补码是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "00001101"
+        },
+        {
+          "key": "B",
+          "text": "11110011"
+        },
+        {
+          "key": "C",
+          "text": "10001101"
+        },
+        {
+          "key": "D",
+          "text": "11110010"
+        }
+      ],
+      "answer": "A",
+      "explanation": "正数的原码、反码、补码完全相同！+13 直接写 8 位二进制 00001101，千万不要对正数“取反加 1”（B 是 -13 的补码）。",
+      "pitfall": "看到“求补码”就条件反射去取反加 1 是最高频丢分点。"
+    },
+    {
+      "id": "q-2-e2",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-1",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "位串解释"
+      ],
+      "prompt": "判断对错：同一个 8 位位串 11111111，作为 8 位无符号整数解释是 255，作为 8 位有符号补码解释是 -1。",
+      "answer": true,
+      "explanation": "正确。无符号时 128+64+32+16+8+4+2+1 = 255；8 位补码时整串取反加 1 得 00000001，故为 -1。"
+    },
+    {
+      "id": "q-2-e3",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 1,
+      "tags": [
+        "补码还原"
+      ],
+      "prompt": "8 位有符号补码 11110110 对应的十进制数是 ______。",
+      "answer": "-10",
+      "acceptedAnswers": [
+        "-10"
+      ],
+      "explanation": "最高位为 1，整串取反得 00001001，加 1 得 00001010（10），故原数为 -10（或位权法 -128+64+32+16+4+2 = -10）。"
+    },
+    {
+      "id": "q-2-e4",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-3",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "补码溢出",
+        "进位"
+      ],
+      "prompt": "判断对错：在 8 位有符号补码加法中，只要最高位产生了进位（需要丢弃第 9 位），就一定发生了有符号溢出。",
+      "answer": false,
+      "explanation": "错误！例如 5 + (-3)：00000101 + 11111101 = (1)00000010，最高位产生了进位 1，舍去后得到 00000010 (+2)，完全正确、没有溢出。有符号溢出看“同号相加结果是否异号”。"
+    },
+    {
+      "id": "q-2-e5",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-3",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "表示范围",
+        "补码"
+      ],
+      "prompt": "以下哪一个十进制数无法用 8 位有符号补码表示？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "-128"
+        },
+        {
+          "key": "B",
+          "text": "-1"
+        },
+        {
+          "key": "C",
+          "text": "+127"
+        },
+        {
+          "key": "D",
+          "text": "+128"
+        }
+      ],
+      "answer": "D",
+      "explanation": "8 位有符号补码的表示范围是 -128 到 +127（-2⁷ 到 2⁷ - 1）。-128 可用 10000000 表示，但 +128 超出了最大值 +127，无法表示。"
+    },
+    {
+      "id": "q-3-1",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题3-1",
+      "difficulty": 1,
+      "tags": [
+        "逻辑运算",
+        "混合表达式"
+      ],
+      "prompt": "已知 A = 1，B = 0，求 (A ∨ B) ∧ ¬B。",
+      "answer": "1",
+      "explanation": "按括号分步代入：先算 A ∨ B = 1 ∨ 0 = 1；再算 ¬B = ¬0 = 1；最后 1 ∧ 1 = 1。"
+    },
+    {
+      "id": "q-3-2",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题3-2",
+      "difficulty": 1,
+      "tags": [
+        "按位运算",
+        "异或"
+      ],
+      "prompt": "求 0110 XOR 1010，并说明结果中 1 的含义。",
+      "answer": "1100；结果中某一位为 1 表示两个输入在该位置不同（为 0 表示相同）",
+      "explanation": "逐位对齐异或：第 1 位 0⊕1=1，第 2 位 1⊕0=1，第 3 位 1⊕1=0，第 4 位 0⊕0=0，结果 1100。异或结果中 1 标记了两个位串取值不同的位置。",
+      "pythonTutorial": {
+        "title": "用 Python 演示位串按位 AND / OR / XOR / 限定位数 NOT",
+        "goal": "对照手算逐位运算，特别注意限定位数的按位取反掩码写法。",
+        "code": "a = 0b0110\nb = 0b1010\nmask_4bit = 0b1111  # 限定 4 位掩码，避免 ~a 出现前导 1\n\nprint(\"AND:\", f\"{a & b:04b}\")           # 0010\nprint(\"OR :\", f\"{a | b:04b}\")           # 1110\nprint(\"XOR:\", f\"{a ^ b:04b}\")           # 1100（1 表示两位不同）\nprint(\"NOT a (4-bit):\", f\"{(~a) & mask_4bit:04b}\")  # 1001",
+        "trace": [
+          "a=0110, b=1010 → a ^ b = 1100（前两位不同得 1，后两位相同得 0）",
+          "(~a) & 0b1111 截断为 4 位得 1001"
+        ],
+        "keyTakeaway": "Python 中逻辑运算用 `and / or / not`，按位运算用 `& / | / ^ / ~`，做位串取反一定要与位宽掩码相与。"
+      }
+    },
+    {
+      "id": "q-3-3",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题3-3",
+      "difficulty": 1,
+      "tags": [
+        "或与异或区别"
+      ],
+      "prompt": "“A 或 B 成立，但不能同时成立”应该用或还是异或？当 A = B = 1 时结果是多少？",
+      "answer": "用异或（A ⊕ B）；当 A = B = 1 时结果为 0",
+      "explanation": "逻辑“或”（A ∨ B）允许两者同时为真（1 ∨ 1 = 1）；“不能同时成立”对应异或（A ⊕ B），只有当 A、B 取值不同时为 1，因此 A = B = 1 时结果为 0。"
+    },
+    {
+      "id": "q-3-e1",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "真值表",
+        "异或"
+      ],
+      "prompt": "已知 A = 1, B = 1，则表达式 (A ⊕ B) ∨ (A ∧ ¬B) 的值是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "无法确定"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐步代入：A ⊕ B = 1 ⊕ 1 = 0；¬B = ¬1 = 0，故 A ∧ ¬B = 1 ∧ 0 = 0；最后 0 ∨ 0 = 0。"
+    },
+    {
+      "id": "q-3-e2",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-1",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "逻辑运算"
+      ],
+      "prompt": "判断对错：在布尔逻辑中，“A ∨ B”在 A 和 B 同时为真时结果为假（0）。",
+      "answer": false,
+      "explanation": "错误。逻辑“或”（∨）只要至少一个为真结果就为 1，两者同时为 1 时 1 ∨ 1 = 1；排除两者同时为真的是异或（⊕）。"
+    },
+    {
+      "id": "q-3-e3",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-2",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 1,
+      "tags": [
+        "按位运算"
+      ],
+      "prompt": "对 4 位位串计算：1010 AND 1100 的结果是 ______（写 4 位二进制）。",
+      "answer": "1000",
+      "acceptedAnswers": [
+        "1000"
+      ],
+      "explanation": "按位与全 1 才 1：第 1 位 1&1=1，第 2 位 0&1=0，第 3 位 1&0=0，第 4 位 0&0=0，得 1000。"
+    },
+    {
+      "id": "q-3-e4",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "按位取反",
+        "位宽"
+      ],
+      "prompt": "对位串做按位取反（NOT）操作时，为什么要事先约定保留多少位（例如限定为 4 位）？",
+      "options": [
+        {
+          "key": "A",
+          "text": "因为按位取反会产生进位"
+        },
+        {
+          "key": "B",
+          "text": "否则隐含的无限个前导 0 取反后会变成无限多个前导 1"
+        },
+        {
+          "key": "C",
+          "text": "因为只能对偶数位取反"
+        },
+        {
+          "key": "D",
+          "text": "因为按位取反只能用于正整数"
+        }
+      ],
+      "answer": "B",
+      "explanation": "不限定位宽时，数字前面可视为有无限个前导 0，逐位取反后会产生无限多个前导 1，因此必须约定保留的位数（如 4 位或 8 位）。"
+    },
+    {
+      "id": "q-4-1",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题4-1",
+      "difficulty": 1,
+      "tags": [
+        "DFS",
+        "BFS",
+        "访问序列"
+      ],
+      "diagramId": "dfs_bfs_tree",
+      "prompt": "按图 1 从左到右的访问顺序，分别写出从 S 出发的 DFS 和 BFS 完整访问序列。",
+      "answer": "DFS：S → A → C → D → B → E → G；BFS：S → A → B → C → D → E → G",
+      "explanation": "1. DFS（一条路走到底）：从 S 到 A，再到 C；C 无子结点回退 A 访问 D；A 分支走完回退 S 访问 B，再依次 E、G。回退不重复记入序列。\n2. BFS（按层展开）：第 0 层 S；第 1 层 A、B；第 2 层 C、D（A 的子结点）与 E、G（B 的子结点）。",
+      "pitfall": "DFS 回退经过 A、S 时不要把它们重复写进访问序列。",
+      "pythonTutorial": {
+        "title": "用 Python 实现同一棵树/图的 DFS（递归+栈）与 BFS（队列）",
+        "goal": "看懂“栈模拟 DFS 要先把右邻居压栈”和“BFS 用 deque 队列入队即标记”的细节。",
+        "code": "from collections import deque\n\n# 图 1 的邻接表（按从左到右顺序存放子结点）\ngraph = {\n    \"S\": [\"A\", \"B\"],\n    \"A\": [\"C\", \"D\"],\n    \"B\": [\"E\", \"G\"],\n    \"C\": [], \"D\": [], \"E\": [], \"G\": []\n}\n\ndef dfs_stack(start):\n    visited, order = set(), []\n    stack = [start]                    # 栈：后进先出 (LIFO)\n    while stack:\n        node = stack.pop()\n        if node in visited:\n            continue\n        visited.add(node)\n        order.append(node)\n        # 关键：为了让左邻居先出栈，必须把邻居倒序（右→左）压栈！\n        for nxt in reversed(graph[node]):\n            if nxt not in visited:\n                stack.append(nxt)\n    return order\n\ndef bfs(start):\n    visited = {start}                  # 入队时就标记已发现，避免重复入队\n    q = deque([start])                 # 队列：先进先出 (FIFO)\n    order = []\n    while q:\n        node = q.popleft()\n        order.append(node)\n        for nxt in graph[node]:\n            if nxt not in visited:\n                visited.add(nxt)\n                q.append(nxt)\n    return order\n\nprint(\"DFS:\", dfs_stack(\"S\"))  # ['S', 'A', 'C', 'D', 'B', 'E', 'G']\nprint(\"BFS:\", bfs(\"S\"))        # ['S', 'A', 'B', 'C', 'D', 'E', 'G']",
+        "trace": [
+          "DFS 栈变化：[S] → 弹 S 压 B,A → 弹 A 压 D,C → 弹 C → 弹 D → 弹 B 压 G,E → 弹 E → 弹 G",
+          "BFS 队列变化：[S] → [A,B] → [B,C,D] → [C,D,E,G] → 依次出队"
+        ],
+        "keyTakeaway": "考试若问“用栈模拟从左到右 DFS 时应先压哪边邻居”，答案是**先压右邻居**，因为栈后进先出！"
+      }
+    },
+    {
+      "id": "q-4-2",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题4-2",
+      "difficulty": 1,
+      "tags": [
+        "A*",
+        "评价函数"
+      ],
+      "prompt": "A* 的待选候选中，结点 X 满足 g = 3, h = 4，结点 Y 满足 g = 5, h = 1。下一步应该扩展谁？",
+      "answer": "扩展 Y",
+      "explanation": "A* 按总估计代价 f(n) = g(n) + h(n) 从小到大选择：\nf(X) = 3 + 4 = 7，f(Y) = 5 + 1 = 6。\n因为 f(Y) < f(X)，所以下一步扩展 Y（尽管 Y 的已走代价 g 更大，但总估计费用更小）。",
+      "pitfall": "A* 不是只比 g，也不是只比 h，而是比 g + h。",
+      "pythonTutorial": {
+        "title": "用 Python（heapq 优先队列）完整模拟图 2 的 A* 搜索",
+        "goal": "完整复现 PDF 图 2（S→A→G 代价 9 vs S→B→G 代价 6）的候选更新与“目标出队才停”逻辑。",
+        "code": "import heapq\n\n# 图 2 的带权有向图与启发函数 h\nedges = {\n    \"S\": [(\"A\", 1), (\"B\", 4)],\n    \"A\": [(\"G\", 8)],\n    \"B\": [(\"G\", 2)],\n    \"G\": []\n}\nh = {\"S\": 4, \"A\": 3, \"B\": 2, \"G\": 0}\n\ndef astar(start, goal):\n    # 优先队列元素：(f, g, node)\n    pq = [(h[start], 0, start)]\n    best_g = {start: 0}\n    parent = {start: None}\n\n    while pq:\n        f, g, u = heapq.heappop(pq)\n        if g > best_g[u]:              # 跳过已经被更优路径取代的旧记录\n            continue\n        print(f\"取出 {u}: g={g}, h={h[u]}, f={f}\")\n        if u == goal:                  # 关键：目标以最小 f 出队时才结束！\n            path = []\n            cur = goal\n            while cur is not None:\n                path.append(cur)\n                cur = parent[cur]\n            return list(reversed(path)), g\n\n        for v, w in edges[u]:\n            new_g = g + w\n            if new_g < best_g.get(v, float(\"inf\")):\n                best_g[v] = new_g\n                parent[v] = u          # 发现更便宜路径，更新 g, f 和父结点\n                heapq.heappush(pq, (new_g + h[v], new_g, v))\n\nprint(\"结果:\", astar(\"S\", \"G\"))  # 路径 ['S', 'B', 'G'], 代价 6",
+        "trace": [
+          "轮次 1：取出 S(f=4) → 压入 A(g=1,f=4)、B(g=4,f=6)",
+          "轮次 2：取出 A(f=4) → 发现 G(g=9,f=9) 压入队列（此时队列还有 B(f=6)，不能停）",
+          "轮次 3：取出 B(f=6) → 经 B 到 G 只需 g=6 < 9，更新 best_g[G]=6, parent[G]=B",
+          "轮次 4：取出 G(f=6) → 回溯得 S → B → G，总代价 6"
+        ],
+        "keyTakeaway": "牢记 A* 两大铁律：① 在整个 Open 表里挑 f 最小；② 首次发现目标入队不能停，要等目标以最小 f 出队才结束。"
+      }
+    },
+    {
+      "id": "q-4-3",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题4-3",
+      "difficulty": 1,
+      "tags": [
+        "BFS",
+        "边权",
+        "最短路径"
+      ],
+      "prompt": "某路网中每条边的费用不同。BFS 第一次找到的路径一定最省钱吗？",
+      "answer": "不一定",
+      "explanation": "BFS 按层展开，优先减少经过的“边数”，不比较路径总费用。例如 1 条 100 元的直达边会比 2 条各 1 元的边更早被 BFS 找到，但明显更贵。只有所有边代价相同时，BFS 才保证总代价最小。"
+    },
+    {
+      "id": "q-4-4",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题4-4",
+      "difficulty": 1,
+      "tags": [
+        "一阶谓词逻辑",
+        "量词翻译"
+      ],
+      "prompt": "用谓词 Cat(x)、Animal(x) 表示“所有猫都是动物”。",
+      "answer": "∀x (Cat(x) → Animal(x))",
+      "explanation": "对论域中的每个对象 x，只要它是猫，就应当是动物，因此全称量词 ∀x 搭配蕴含 →。不能把 → 误写成 ∧，否则 ∀x(Cat(x) ∧ Animal(x)) 意思是“宇宙中每个对象都既是猫又是动物”。"
+    },
+    {
+      "id": "q-4-5",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-4",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题4-5",
+      "difficulty": 1,
+      "tags": [
+        "前向链接",
+        "正向推理"
+      ],
+      "diagramId": "forward_chaining",
+      "prompt": "已知事实 P(a)、Q(a)，规则为 P(x) → R(x) 与 R(x) ∧ Q(x) → T(x)，能否推出 T(a)？请写出推理步骤。",
+      "answer": "能推出 T(a)",
+      "explanation": "1. 将 x 统一替换为常量 a，由已知事实 P(a) 匹配规则 1：P(x) → R(x)，加入新事实 R(a)。\n2. 将新事实 R(a) 与已有事实 Q(a) 一起匹配规则 2：R(x) ∧ Q(x) → T(x)（x 同为 a），满足全部前提，推出新事实 T(a)。",
+      "pythonTutorial": {
+        "title": "用 Python 实现极简前向链接（正向推理）引擎",
+        "goal": "直观理解“循环查事实 → 统一变量 x → 触发规则 → 加入新事实直到不再变化”。",
+        "code": "# 用 (谓词名, 常量) 表示事实\nfacts = {(\"P\", \"a\"), (\"Q\", \"a\")}\n\n# 规则格式：(前提谓词列表, 结论谓词)，同一条规则内变量 x 必须绑定同一对象\nrules = [\n    ([\"P\"], \"R\"),        # P(x) -> R(x)\n    ([\"R\", \"Q\"], \"T\"),   # R(x) ∧ Q(x) -> T(x)\n]\n\ndef forward_chaining(facts, rules, goal):\n    facts = set(facts)\n    constants = {obj for _, obj in facts}   # 收集所有已知对象\n    changed = True\n    while changed:\n        changed = False\n        for premises, conclusion in rules:\n            for obj in constants:           # 同名变量 x 必须统一绑定到同一个 obj\n                if all((p, obj) in facts for p in premises):\n                    new_fact = (conclusion, obj)\n                    if new_fact not in facts:\n                        print(f\"触发规则 {premises}->{conclusion} (x={obj})，加入 {new_fact}\")\n                        facts.add(new_fact)\n                        changed = True\n                        if new_fact == goal:\n                            return True, facts\n    return goal in facts, facts\n\nok, final_facts = forward_chaining(facts, rules, (\"T\", \"a\"))\nprint(\"能否推出 T(a):\", ok)  # True",
+        "trace": [
+          "第 1 轮：obj='a' 满足 ['P'] → 加入 ('R', 'a')",
+          "继续检查规则 2：obj='a' 同时满足 ('R','a') 和 ('Q','a') → 加入 ('T','a')，命中目标返回 True"
+        ],
+        "keyTakeaway": "注意 `for obj in constants` 保证了所有前提中的 x 指向同一个对象；如果只有 R(a) 和 Q(b)，规则 2 不会被触发。"
+      }
+    },
+    {
+      "id": "q-4-6",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-4",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题4-6",
+      "difficulty": 2,
+      "tags": [
+        "前向链接",
+        "开放世界假设"
+      ],
+      "prompt": "若知识库中只有题 4-5 的事实与规则，能否因为查不到 Q(b) 就断定 ¬Q(b)？",
+      "answer": "不能",
+      "explanation": "在标准一阶逻辑推理中，知识库里没有关于 Q(b) 的事实，只说明“目前不能确定 Q(b) 的真假”，并不等于“已经证明 Q(b) 为假（¬Q(b)）”。"
+    },
+    {
+      "id": "q-4-e1",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "DFS",
+        "BFS",
+        "数据结构"
+      ],
+      "prompt": "实现 DFS 和 BFS 最常用的基础容器分别是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "队列、栈"
+        },
+        {
+          "key": "B",
+          "text": "栈（或递归调用栈）、队列"
+        },
+        {
+          "key": "C",
+          "text": "优先队列、栈"
+        },
+        {
+          "key": "D",
+          "text": "哈希表、优先队列"
+        }
+      ],
+      "answer": "B",
+      "explanation": "DFS 沿当前路径深入，符合后进先出（LIFO），用栈或递归调用栈；BFS 按层扩散，符合先进先出（FIFO），用队列；A* 则用按 f 排序的优先队列。"
+    },
+    {
+      "id": "q-4-e2",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "DFS",
+        "栈模拟"
+      ],
+      "prompt": "若用显式栈模拟树上的递归 DFS，并且希望按“先左邻居、后右邻居”的顺序访问，则扩展当前结点时应（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "先把左邻居压栈，再把右邻居压栈"
+        },
+        {
+          "key": "B",
+          "text": "先把右邻居压栈，再把左邻居压栈"
+        },
+        {
+          "key": "C",
+          "text": "按任意顺序压栈都一样"
+        },
+        {
+          "key": "D",
+          "text": "只能用队列实现"
+        }
+      ],
+      "answer": "B",
+      "explanation": "栈是后进先出（LIFO）结构：要让左邻居先被弹出访问，必须把右邻居先压入栈底，再把左邻居压在栈顶。"
+    },
+    {
+      "id": "q-4-e3",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "A*",
+        "图2手算"
+      ],
+      "diagramId": "astar_graph",
+      "prompt": "在图 2 的 A* 搜索中（S→A 边权 1、A→G 边权 8；S→B 边权 4、B→G 边权 2；h(S)=4, h(A)=3, h(B)=2, h(G)=0），第 2 轮扩展 A 时首次发现目标 G（f=9），此时算法应该（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "立刻停止并返回路径 S → A → G（总代价 9）"
+        },
+        {
+          "key": "B",
+          "text": "继续扩展待选集中 f 更小的 B（f=6），并更新 G 的代价为 6"
+        },
+        {
+          "key": "C",
+          "text": "直接丢弃结点 B"
+        },
+        {
+          "key": "D",
+          "text": "把 h(G) 改为 9"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A* 第一次发现目标入队时不能马上停止！此时候选集里 B 的 f=6 < G 的 f=9，必须继续取出 B，发现 S→B→G 总代价仅 6，更新 G 的 g=6、f=6 和父结点为 B，直到 G 以最小 f=6 被取出才结束。"
+    },
+    {
+      "id": "q-4-e4",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-2",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "A*",
+        "启发函数"
+      ],
+      "prompt": "判断对错：若 A* 的启发函数 h(n) 恒为 0，在一般带权图中它会自动退化为按层扩展的 BFS。",
+      "answer": false,
+      "explanation": "错误！若 h 恒为 0，A* 只按已走代价 g 选择，退化为“一致代价搜索（UCS）”；只有再额外假设“各边代价完全相同”，它的按层扩展行为才与 BFS 对应。"
+    },
+    {
+      "id": "q-4-e5",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-3",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "一阶谓词逻辑",
+        "量词翻译"
+      ],
+      "prompt": "设论域为“人”，Student(x) 表示“x 是学生”，LearnAI(x) 表示“x 学习人工智能”。则“有的学生学习人工智能”应翻译为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "∀x (Student(x) → LearnAI(x))"
+        },
+        {
+          "key": "B",
+          "text": "∃x (Student(x) → LearnAI(x))"
+        },
+        {
+          "key": "C",
+          "text": "∃x (Student(x) ∧ LearnAI(x))"
+        },
+        {
+          "key": "D",
+          "text": "∀x (Student(x) ∧ LearnAI(x))"
+        }
+      ],
+      "answer": "C",
+      "explanation": "口诀：全称配蕴含（∀ 配 →），存在配与（∃ 配 ∧）。“有的学生学 AI”意为存在同一个人既是学生又学 AI，故为 ∃x (Student(x) ∧ LearnAI(x))。"
+    },
+    {
+      "id": "q-4-e6",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-3",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "一阶谓词逻辑",
+        "否定等价"
+      ],
+      "prompt": "“不是所有学生都学习人工智能”等价于下面哪一个一阶谓词公式？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "∃x (Student(x) ∧ ¬LearnAI(x))"
+        },
+        {
+          "key": "B",
+          "text": "∀x (Student(x) → ¬LearnAI(x))"
+        },
+        {
+          "key": "C",
+          "text": "∃x (¬Student(x) ∧ LearnAI(x))"
+        },
+        {
+          "key": "D",
+          "text": "∀x (LearnAI(x) → Student(x))"
+        }
+      ],
+      "answer": "A",
+      "explanation": "“并非所有学生都学 AI”等价于“至少存在一个学生，他不学 AI”，即 ∃x (Student(x) ∧ ¬LearnAI(x))。选项 B 说的是“所有学生都不学 AI”，太强了。"
+    },
+    {
+      "id": "q-4-e7",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-4",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "前向链接",
+        "变量合一"
+      ],
+      "prompt": "判断对错：已知规则 Person(x) ∧ Studies(x) → Learner(x)，若当前知识库中只有 Person(a) 和 Studies(b)，则可以触发该规则推出 Learner(a)。",
+      "answer": false,
+      "explanation": "错误！同一条规则中的同名变量 x 在各个前提中必须绑定为同一个对象。Person(a) 的对象是 a，Studies(b) 的对象是 b，无法统一替换 x，因此不能触发规则。"
+    },
+    {
+      "id": "q-5-1",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题5-1",
+      "difficulty": 1,
+      "tags": [
+        "KNN",
+        "一维距离",
+        "投票"
+      ],
+      "diagramId": "knn_1d",
+      "prompt": "沿用图 4 的训练样本（A 类在 1、3，B 类在 6、8、9），把新样本改为 x = 4，取 K = 3，预测哪一类？",
+      "answer": "A 类",
+      "explanation": "计算各已知样本到 x = 4 的距离：\n• 1(A)：|1-4| = 3\n• 3(A)：|3-4| = 1\n• 6(B)：|6-4| = 2\n• 8(B)：|8-4| = 4\n• 9(B)：|9-4| = 5\n最近的 3 个邻居是 3(A, d=1)、6(B, d=2)、1(A, d=3)，票数为 A 类 2 票、B 类 1 票，预测为 A 类。",
+      "pythonTutorial": {
+        "title": "用 Python 手写三步 KNN 分类器（一维/二维通用）",
+        "goal": "完整对应“算距离 → 排序取前 K 个 → 标签投票”三步手算。",
+        "code": "from collections import Counter\n\ndef knn_predict(train_data, query, k: int):\n    # train_data 格式: [(坐标元组, 标签), ...]\n    # 1) 计算平方欧氏距离（比谁更近无需开方，等价且更快）\n    dists = []\n    for coords, label in train_data:\n        sq_dist = sum((c - q) ** 2 for c, q in zip(coords, query))\n        dists.append((sq_dist, coords, label))\n\n    # 2) 按距离从小到大排序，取前 K 个最近邻\n    dists.sort(key=lambda item: item[0])\n    neighbors = dists[:k]\n\n    # 3) 统计这 K 个邻居的标签票数\n    votes = Counter(label for _, _, label in neighbors)\n    pred = votes.most_common(1)[0][0]\n    return pred, neighbors, dict(votes)\n\n# 复现题 5-1（图 4 样本，新样本 x=4，K=3）\nsamples_1d = [((1,), \"A\"), ((3,), \"A\"), ((6,), \"B\"), ((8,), \"B\"), ((9,), \"B\")]\nprint(\"题 5-1:\", knn_predict(samples_1d, (4,), k=3))  # 预测 'A'",
+        "trace": [
+          "到 (4,) 的平方距离依次为 9(A), 1(A), 4(B), 16(B), 25(B)",
+          "排序取前 3 个：(3, A)、(6, B)、(1, A)",
+          "票数 {'A': 2, 'B': 1} → 返回 'A'"
+        ],
+        "keyTakeaway": "写代码和手算都只需比较“平方距离”，省去开根号且严格保持大小顺序一致。"
+      }
+    },
+    {
+      "id": "q-5-2",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题5-2",
+      "difficulty": 1,
+      "tags": [
+        "KNN",
+        "二维欧氏距离"
+      ],
+      "prompt": "已知 A 类样本为 (0, 0)，B 类样本为 (3, 4)，新样本为 (1, 1)，取 K = 1，预测哪一类？",
+      "answer": "A 类",
+      "explanation": "直接比较平方距离（无需开方）：\n• 到 A(0,0) 的平方距离：(1-0)² + (1-0)² = 2；\n• 到 B(3,4) 的平方距离：(1-3)² + (1-4)² = 4 + 9 = 13。\nA 类更近，故 K = 1 时预测为 A 类。"
+    },
+    {
+      "id": "q-5-e1",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "KNN",
+        "监督学习"
+      ],
+      "prompt": "在 KNN 分类算法中，排序的依据和最终投票的依据分别是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "类别标签、坐标平均值"
+        },
+        {
+          "key": "B",
+          "text": "样本距离、类别标签"
+        },
+        {
+          "key": "C",
+          "text": "样本距离、距离平均值"
+        },
+        {
+          "key": "D",
+          "text": "坐标值大小、簇中心"
+        }
+      ],
+      "answer": "B",
+      "explanation": "KNN 先按新样本到各已知样本的距离从小到大排序取前 K 个，再按这 K 个邻居的类别标签进行多数投票。"
+    },
+    {
+      "id": "q-5-e2",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 1,
+      "tags": [
+        "欧氏距离"
+      ],
+      "prompt": "二维平面上点 (1, 2) 到点 (4, 6) 的欧氏距离是 ______。",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5",
+        "5.0"
+      ],
+      "explanation": "d = √((4-1)² + (6-2)²) = √(3² + 4²) = √25 = 5。"
+    },
+    {
+      "id": "q-5-e3",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "KNN",
+        "K值影响"
+      ],
+      "prompt": "在 KNN 分类中，当 K 取值很小（例如 K = 1）时，模型最容易出现的问题是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "把所有样本都分到同一类"
+        },
+        {
+          "key": "B",
+          "text": "很听最近那一个样本的话，容易受个别噪声点影响"
+        },
+        {
+          "key": "C",
+          "text": "完全忽略局部差异，边界过于平滑"
+        },
+        {
+          "key": "D",
+          "text": "算法变成无监督学习"
+        }
+      ],
+      "answer": "B",
+      "explanation": "K 较小（如 K=1）时，预测完全由最近 1 个邻居决定，若该邻居恰好是噪声点就会误判；K 较大时才容易过度平滑并忽视局部差异。"
+    },
+    {
+      "id": "q-5-e4",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "KNN",
+        "标准化"
+      ],
+      "prompt": "使用欧氏距离的 KNN 处理两个特征：“年龄（18~25）”和“年收入（30000~200000）”，训练前最恰当的预处理是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "不做任何处理，直接算距离"
+        },
+        {
+          "key": "B",
+          "text": "把年龄删掉"
+        },
+        {
+          "key": "C",
+          "text": "先对特征做标准化或归一化（且统计量只用训练集算出）"
+        },
+        {
+          "key": "D",
+          "text": "把 K 设成 1"
+        }
+      ],
+      "answer": "C",
+      "explanation": "数值范围相差悬殊时，大尺度特征（年收入）会完全主导欧氏距离，必须先标准化或归一化；并且均值/方差等参数只能由训练集计算，防止验证/测试集信息泄漏。"
+    },
+    {
+      "id": "q-5-e5",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-2",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "KNN",
+        "奇数K"
+      ],
+      "prompt": "判断对错：二分类任务中只要把 KNN 的 K 选成奇数，就既不会出现票数并列，也不会出现距离并列。",
+      "answer": false,
+      "explanation": "错误！二分类取奇数 K 可以避免票数相等，但不能解决“第 K 个和第 K+1 个样本到新样本距离恰好相等（距离并列）”的问题。"
+    },
+    {
+      "id": "q-6-1",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题6-1",
+      "difficulty": 1,
+      "tags": [
+        "K均值",
+        "手算分配与更新"
+      ],
+      "diagramId": "kmeans_1d",
+      "prompt": "数据为 2, 4, 10, 12，取 K = 2，初始中心为 2、10。完成一轮分配和更新。",
+      "answer": "簇为 {2, 4} 与 {10, 12}；新中心分别为 3 与 11",
+      "explanation": "1. 分配：2 和 4 到中心 2 的距离（0, 2）小于到 10 的距离（8, 6），归入第 1 簇 {2, 4}；10 和 12 更靠近中心 10，归入第 2 簇 {10, 12}。\n2. 统一更新：第 1 簇新中心 = (2+4)/2 = 3；第 2 簇新中心 = (10+12)/2 = 11。",
+      "pythonTutorial": {
+        "title": "用 Python 实现一维批量 K-means（逐轮打印簇与新中心）",
+        "goal": "强化“先全部分配完，再统一更新均值”的标准批量 K-means 流程。",
+        "code": "def kmeans_1d(data, centers, max_iters=10):\n    centers = list(centers)\n    for step in range(1, max_iters + 1):\n        # 1) 分配阶段：所有样本均按同一组旧中心分配\n        clusters = [[] for _ in centers]\n        for x in data:\n            nearest_idx = min(range(len(centers)), key=lambda i: abs(x - centers[i]))\n            clusters[nearest_idx].append(x)\n\n        # 2) 更新阶段：分配结束后统一计算每簇算术平均值\n        new_centers = [sum(c) / len(c) if c else centers[i] for i, c in enumerate(clusters)]\n        print(f\"第 {step} 轮 -> 簇: {clusters}, 新中心: {new_centers}\")\n\n        if new_centers == centers:   # 中心不再变化，收敛停止\n            break\n        centers = new_centers\n    return clusters, centers\n\nkmeans_1d([2, 4, 10, 12], [2, 10])\nkmeans_1d([0, 2, 4, 10], [0, 10])",
+        "trace": [
+          "[2,4,10,12] 初始 [2,10] → 第 1 轮簇 [[2,4],[10,12]]，新中心 [3.0, 11.0] → 第 2 轮不变停止",
+          "[0,2,4,10] 初始 [0,10] → 第 1 轮簇 [[0,2,4],[10]]，新中心 [2.0, 10.0] → 第 2 轮不变停止"
+        ],
+        "keyTakeaway": "注意 `clusters` 全部收集完毕后才进入 `new_centers` 计算，绝对不要在分配循环里边分边改中心！"
+      }
+    },
+    {
+      "id": "q-6-2",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题6-2",
+      "difficulty": 1,
+      "tags": [
+        "KNN与K均值对比"
+      ],
+      "prompt": "算法甲“选最近的 5 个已知类别的样本投票”；算法乙“把未标注数据反复分成 5 组并更新中心”。两处的 5 分别代表什么？",
+      "answer": "甲的 5 是 KNN 参与投票的最近邻居数；乙的 5 是 K 均值聚类要划分的簇个数",
+      "explanation": "算法甲是 KNN 分类，K=5 表示找最近的 5 个有标签邻居投票（并不代表总共有 5 个类别）；算法乙是 K 均值聚类，K=5 表示把无标签数据分成 5 个簇（并不代表每个簇里只有 5 个样本）。"
+    },
+    {
+      "id": "q-6-3",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题6-3",
+      "difficulty": 1,
+      "tags": [
+        "K均值",
+        "收敛判断"
+      ],
+      "prompt": "一维样本 0, 2, 4, 10 的初始中心取 0 和 10，K = 2。写出第一轮分配后的两个簇和新的中心。",
+      "answer": "簇为 {0, 2, 4} 与 {10}；新中心为 2 与 10",
+      "explanation": "1. 按初始中心 0 和 10 分配：0、2、4 到 0 的距离（0, 2, 4）均小于到 10 的距离（10, 8, 6），归入第 1 簇 {0, 2, 4}；10 归入第 2 簇 {10}。\n2. 统一更新中心：第 1 簇均值 (0+2+4)/3 = 2，第 2 簇均值 10/1 = 10。\n3. 再用新中心 2 和 10 重分一次，分组不变即可停止。"
+    },
+    {
+      "id": "q-6-e1",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-1",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 1,
+      "tags": [
+        "二维中心更新"
+      ],
+      "prompt": "在二维 K-means 中，某簇包含两个样本点 (1, 2) 和 (3, 6)，则更新后该簇的中心坐标为 ______。",
+      "answer": "(2, 4)",
+      "acceptedAnswers": [
+        "(2, 4)",
+        "(2,4)",
+        "（2，4）",
+        "（2,4）"
+      ],
+      "explanation": "二维中心逐坐标取算术平均：((1+3)/2, (2+6)/2) = (2, 4)。注意更新后的中心不必是原数据里的某个点。"
+    },
+    {
+      "id": "q-6-e2",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "K均值",
+        "性质与局限"
+      ],
+      "prompt": "关于标准批量 K 均值（K-means）算法，下列说法错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "一轮中所有样本先按同一组旧中心分配完，再统一更新中心"
+        },
+        {
+          "key": "B",
+          "text": "不同的初始中心可能收敛到不同的分组结果"
+        },
+        {
+          "key": "C",
+          "text": "只要迭代次数足够多，K 均值一定保证找到全局最优分组"
+        },
+        {
+          "key": "D",
+          "text": "异常值（离群点）可能把簇中心均值拉偏"
+        }
+      ],
+      "answer": "C",
+      "explanation": "K 均值容易受初始中心影响，可能收敛到局部最优，并不保证每次都能找到全局最优分组；其余 A、B、D 均正确。"
+    },
+    {
+      "id": "q-6-e3",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "监督与无监督"
+      ],
+      "prompt": "KNN 分类和 K 均值聚类分别属于（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "无监督学习、监督学习"
+        },
+        {
+          "key": "B",
+          "text": "监督学习、无监督学习"
+        },
+        {
+          "key": "C",
+          "text": "都是监督学习"
+        },
+        {
+          "key": "D",
+          "text": "都是无监督学习"
+        }
+      ],
+      "answer": "B",
+      "explanation": "KNN 训练样本带有已知类别标签，属于监督学习；K 均值对无标签数据按相似性分组，属于无监督学习。"
+    },
+    {
+      "id": "q-6-e4",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "K均值",
+        "簇编号"
+      ],
+      "prompt": "判断对错：K 均值聚类得到的第 1 簇、第 2 簇、第 3 簇，簇编号本身代表了“低、中、高”的固定语义顺序。",
+      "answer": false,
+      "explanation": "错误！聚类结果中的簇编号只是分组代号，本身没有“好、坏、高、低”的固定含义，互换编号仍是同一个聚类划分。"
+    },
+    {
+      "id": "q-7-1",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题7-1",
+      "difficulty": 1,
+      "tags": [
+        "冯诺依曼",
+        "存储程序"
+      ],
+      "diagramId": "von_neumann",
+      "prompt": "冯诺依曼计算机的五大部件是什么？“存储程序”是什么意思？",
+      "answer": "五大部件：运算器、控制器、存储器、输入设备、输出设备。存储程序指将程序指令编码后与数据一起存入存储器，由计算机按地址取出并执行。",
+      "explanation": "运算器和控制器合称 CPU 核心；在课程的简化模型中，指令和数据共享同一个存储器，程序平常按地址顺序执行，遇跳转指令可改变下一条地址。"
+    },
+    {
+      "id": "q-sz-1",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "single_choice",
+      "source": "past_exam",
+      "sourceLabel": "2026秋深圳真题 单选#1",
+      "difficulty": 1,
+      "tags": [
+        "真题",
+        "PC程序计数器",
+        "CPU"
+      ],
+      "prompt": "在 CPU 中，程序计数器（PC）存储的内容是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "当前执行的指令数（或当前正在执行的指令的地址）"
+        },
+        {
+          "key": "B",
+          "text": "程序的结果"
+        },
+        {
+          "key": "C",
+          "text": "下一条要执行的指令的地址"
+        },
+        {
+          "key": "D",
+          "text": "指令的运算数的地址"
+        }
+      ],
+      "answer": "C",
+      "explanation": "程序计数器（Program Counter, PC）专门保存“下一条待取指令在内存中的地址”，顺序执行时自动推进，遇跳转指令时改为目标地址。当前指令存在 IR 中，运算结果暂存在 ACC 中。",
+      "pitfall": "别把 PC（下一条指令地址）和 IR（当前取出的指令）搞混！"
+    },
+    {
+      "id": "q-7-2",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题7-2",
+      "difficulty": 1,
+      "tags": [
+        "ASCII"
+      ],
+      "prompt": "已知 'A' 的 ASCII 为 65，求 'D' 和 'd' 的 ASCII。",
+      "answer": "'D' 为 68，'d' 为 100",
+      "explanation": "大写字母连续，D 比 A 向后 3 个字母（A→B→C→D）：65 + 3 = 68；同一字母的小写 ASCII 比大写大 32，所以 'd' = 68 + 32 = 100。"
+    },
+    {
+      "id": "q-7-3",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题7-3",
+      "difficulty": 2,
+      "tags": [
+        "机器指令",
+        "教学小机器"
+      ],
+      "prompt": "按本章教学指令集（高 4 位操作码：0001 LOAD, 0010 ADD, 0011 STORE, 0100 OUT, 1111 HALT；低 4 位地址），机器码 0010 1011 的含义是什么？",
+      "answer": "ADD 11，含义为 ACC ← ACC + M[11]",
+      "explanation": "先拆分高 4 位与低 4 位：操作码 0010 对应 ADD，地址字段 1011 是十进制 8+2+1 = 11。因此含义是“把内存地址 11 里存放的数值加到累加器 ACC 上”。",
+      "pitfall": "绝对不是“给 ACC 加数字 11”，而是加上地址 11 里的内容 M[11]！"
+    },
+    {
+      "id": "q-7-4",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题7-4",
+      "difficulty": 2,
+      "tags": [
+        "机器程序跟踪",
+        "教学小机器"
+      ],
+      "prompt": "教学小机器程序（0: LOAD 10, 1: ADD 11, 2: STORE 12, 3: OUT, 4: HALT）不变，把初始数据改为 M[10] = 9、M[11] = 4、M[12] = 0，最终输出多少？M[12] 是多少？",
+      "answer": "最终输出 13，M[12] 为 13",
+      "explanation": "• 地址 0 (LOAD 10)：ACC ← M[10] = 9；\n• 地址 1 (ADD 11)：ACC ← 9 + M[11] = 13；\n• 地址 2 (STORE 12)：M[12] ← 13（STORE 不清空 ACC，ACC 仍为 13）；\n• 地址 3 (OUT)：输出 ACC = 13；\n• 地址 4 (HALT)：停机。",
+      "pythonTutorial": {
+        "title": "用 Python 写一台“教学小机器”模拟器（取指 → 译码 → 执行）",
+        "goal": "直观看到 PC、IR、ACC 和 16 字节内存 M[0..15] 在每条机器码执行时的完整变化。",
+        "code": "def run_tiny_cpu(mem):\n    mem = list(mem)                 # 复制 16 个 8 位内存单元\n    pc, acc = 0, 0\n    outputs = []\n    while True:\n        ir = mem[pc]                # 1) 取指：按 PC 读出 8 位机器码\n        pc += 1                     # PC 指向下一条指令\n        opcode = (ir >> 4) & 0xF    # 2) 译码：高 4 位是操作码\n        addr   = ir & 0xF           #         低 4 位是地址字段\n\n        # 3) 执行\n        if opcode == 0b0001:        # LOAD a\n            acc = mem[addr]\n        elif opcode == 0b0010:      # ADD a\n            acc = (acc + mem[addr]) & 0xFF\n        elif opcode == 0b0011:      # STORE a（不清空 ACC）\n            mem[addr] = acc\n        elif opcode == 0b0100:      # OUT\n            outputs.append(acc)\n        elif opcode == 0b1111:      # HALT\n            break\n        print(f\"IR={ir:08b} (op={opcode:04b}, addr={addr:2d}) -> ACC={acc}, M[12]={mem[12]}\")\n    return outputs, mem[12]\n\n# 构造题 7-4 的 16 单元内存：指令放在 0~4，数据放在 10~12\nmemory = [0] * 16\nmemory[0] = 0b0001_1010  # LOAD 10 (0x1A)\nmemory[1] = 0b0010_1011  # ADD  11 (0x2B)\nmemory[2] = 0b0011_1100  # STORE 12 (0x3C)\nmemory[3] = 0b0100_0000  # OUT      (0x40)\nmemory[4] = 0b1111_0000  # HALT     (0xF0)\nmemory[10], memory[11], memory[12] = 9, 4, 0\n\nprint(\"结果:\", run_tiny_cpu(memory))  # 输出 [13], M[12]=13",
+        "trace": [
+          "取指 0: LOAD 10 → ACC=9",
+          "取指 1: ADD 11  → ACC=9+4=13",
+          "取指 2: STORE 12 → M[12]=13（ACC 仍为 13）",
+          "取指 3: OUT → 输出 13；取指 4: HALT 停机"
+        ],
+        "keyTakeaway": "拆指令永远用位运算：`opcode = ir >> 4`（高 4 位），`addr = ir & 0xF`（低 4 位）。"
+      }
+    },
+    {
+      "id": "q-7-e1",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "寄存器",
+        "指令周期"
+      ],
+      "prompt": "在 CPU 中，负责保存“刚从内存取出的当前指令”的部件是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "PC（程序计数器）"
+        },
+        {
+          "key": "B",
+          "text": "IR（指令寄存器）"
+        },
+        {
+          "key": "C",
+          "text": "ACC（累加器）"
+        },
+        {
+          "key": "D",
+          "text": "输入设备"
+        }
+      ],
+      "answer": "B",
+      "explanation": "PC 存下一条指令地址，IR 存刚取出的当前指令，ACC 暂存运算数据与结果。"
+    },
+    {
+      "id": "q-7-e2",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "冯诺依曼",
+        "跳转"
+      ],
+      "prompt": "判断对错：冯诺依曼计算机按存储程序顺序执行，因此永远不能通过跳转指令改变下一条指令的地址。",
+      "answer": false,
+      "explanation": "错误！程序通常按地址顺序执行，但遇到跳转指令时会改写 PC，从而改变下一条待取指令的位置。"
+    },
+    {
+      "id": "q-7-e3",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "ASCII",
+        "字符与数值"
+      ],
+      "prompt": "数字字符 '5' 的 8 位 ASCII 编码（十进制及二进制）是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "5（00000101）"
+        },
+        {
+          "key": "B",
+          "text": "53（00110101）"
+        },
+        {
+          "key": "C",
+          "text": "69（01000101）"
+        },
+        {
+          "key": "D",
+          "text": "101（01100101）"
+        }
+      ],
+      "answer": "B",
+      "explanation": "字符 '0' 的 ASCII 是 48，因此字符 '5' 是 48 + 5 = 53 = 32+16+4+1 → 00110101。选项 A 是数值 5，不是字符 '5'。"
+    },
+    {
+      "id": "q-7-e4",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "ASCII"
+      ],
+      "prompt": "判断对错：因为标准 ASCII 在计算机中通常占 1 个字节存储，所以标准 ASCII 共有 256 个编码，并可直接表示汉字。",
+      "answer": false,
+      "explanation": "错误！标准 ASCII 是 7 位编码，只有 128 个编码（0~127），存进 1 字节时最高位补 0；且标准 ASCII 不能直接表示汉字。"
+    },
+    {
+      "id": "q-7-e5",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 2,
+      "tags": [
+        "机器码",
+        "十六进制"
+      ],
+      "prompt": "按第 7 章教学小机器指令集，指令 `LOAD 10` 的 8 位二进制机器码是 `0001 1010`，写成两位十六进制机器码是 ______。",
+      "answer": "1A",
+      "acceptedAnswers": [
+        "1A",
+        "0x1A",
+        "(1A)16",
+        "(1A)_16"
+      ],
+      "explanation": "高 4 位 0001 = 1，低 4 位 1010 = 10 = A，合起来十六进制就是 1A。"
+    },
+    {
+      "id": "q-8-1",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题8-1",
+      "difficulty": 1,
+      "tags": [
+        "贪心",
+        "硬币找零"
+      ],
+      "prompt": "面额为 1、5、10，按“每次取不超过剩余金额的最大面额”凑 18 元，会取哪些硬币？共几枚？",
+      "answer": "10 + 5 + 1 + 1 + 1，共 5 枚",
+      "explanation": "剩余 18 → 取 10（余 8）→ 取 5（余 3）→ 取 1（余 2）→ 取 1（余 1）→ 取 1（余 0），共 5 枚。每步都要按当前剩余金额重新判断。"
+    },
+    {
+      "id": "q-8-2",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-1",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题8-2",
+      "difficulty": 1,
+      "tags": [
+        "贪心反例",
+        "局部最优"
+      ],
+      "prompt": "面额为 1、3、4，凑 6 元，“最大面额优先”的贪心策略是否最优？为什么？",
+      "answer": "不是最优（贪心得 4+1+1 共 3 枚，而最优解 3+3 仅 2 枚）",
+      "explanation": "按最大面额优先会先拿 4（余 2），再拿两个 1，共 3 枚；而拿两枚 3 元只需 2 枚。这个经典反例说明：局部最优不自动等于全局最优。",
+      "pythonTutorial": {
+        "title": "用 Python 对比“贪心找零”与“最优找零（动态规划）”",
+        "goal": "用代码直接跑出 {1,3,4} 凑 6 元的反例对比。",
+        "code": "def greedy_coins(coins, amount):\n    res = []\n    rem = amount\n    for c in sorted(coins, reverse=True):  # 贪心标准：每次优先拿最大面额\n        while rem >= c:\n            res.append(c)\n            rem -= c\n    return res\n\ndef optimal_coins(coins, amount):\n    # 动态规划求最少硬币数，用来检验贪心是否全局最优\n    dp = [None] * (amount + 1)\n    dp[0] = []\n    for a in range(1, amount + 1):\n        for c in coins:\n            if a >= c and dp[a - c] is not None:\n                cand = dp[a - c] + [c]\n                if dp[a] is None or len(cand) < len(dp[a]):\n                    dp[a] = cand\n    return dp[amount]\n\nprint(\"面额 [1,5,10] 凑 18 -> 贪心:\", greedy_coins([1, 5, 10], 18))\nprint(\"面额 [1,3,4]  凑 6  -> 贪心:\", greedy_coins([1, 3, 4], 6),\n      \"| 全局最优:\", optimal_coins([1, 3, 4], 6))",
+        "trace": [
+          "[1,5,10] 凑 18 → 贪心 [10, 5, 1, 1, 1]（5 枚）",
+          "[1,3,4] 凑 6 → 贪心 [4, 1, 1]（3 枚）vs 全局最优 [3, 3]（2 枚）"
+        ],
+        "keyTakeaway": "考试问“贪心是否一定全局最优”，直接举 `{1, 3, 4}` 凑 `6` 即可拿满分。"
+      }
+    },
+    {
+      "id": "q-8-3",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题8-3",
+      "difficulty": 1,
+      "tags": [
+        "贪心",
+        "活动选择"
+      ],
+      "diagramId": "greedy_intervals",
+      "prompt": "活动为 A=(0,2)、B=(1,4)、C=(2,3)、D=(3,5)，端点相接允许。用“最早结束优先”贪心规则能选哪些活动？",
+      "answer": "A、C、D，共 3 个",
+      "explanation": "1. 先按结束时间从小到大排序：A(0,2)、C(2,3)、B(1,4)、D(3,5)。\n2. 选 A(0,2)，当前结束时刻 = 2。\n3. 看 C(2,3)：开始 2 ≥ 2 不冲突 → 选 C，更新结束时刻 = 3。\n4. 看 B(1,4)：开始 1 < 3 冲突 → 跳过。\n5. 看 D(3,5)：开始 3 ≥ 3 不冲突 → 选 D。\n最终选 A、C、D，共 3 个。",
+      "pythonTutorial": {
+        "title": "用 Python 实现“最多不冲突活动”贪心选择",
+        "goal": "掌握 `sorted(..., key=lambda x: x[2])` 按结束时间排序和 `start >= last_end` 判不冲突。",
+        "code": "activities = [\n    (\"A\", 0, 2),\n    (\"B\", 1, 4),\n    (\"C\", 2, 3),\n    (\"D\", 3, 5),\n]\n\ndef select_max_activities(acts):\n    # 核心贪心规则：按结束时间升序排序\n    ordered = sorted(acts, key=lambda x: x[2])\n    chosen = []\n    last_end = -1\n    for name, start, end in ordered:\n        if start >= last_end:          # 端点相接允许：start >= last_end\n            chosen.append((name, start, end))\n            last_end = end             # 更新教室腾空时间\n    return chosen\n\nres = select_max_activities(activities)\nprint(\"选中活动:\", [x[0] for x in res], \"共\", len(res), \"个\")  # ['A', 'C', 'D'] 共 3 个",
+        "trace": [
+          "按 end 排序后顺序：A(0,2), C(2,3), B(1,4), D(3,5)",
+          "A(0≥-1)选→end=2；C(2≥2)选→end=3；B(1<3)跳过；D(3≥3)选→end=5"
+        ],
+        "keyTakeaway": "如果题目给每个活动加了不同收益且求“总收益最大”，就不能再用按结束时间排序的贪心了。"
+      }
+    },
+    {
+      "id": "q-8-e1",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-1",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 1,
+      "tags": [
+        "贪心思想"
+      ],
+      "prompt": "判断对错：只要每一步都做出当前看起来最好的局部选择，贪心算法对任何最优化问题都能得到全局最优解。",
+      "answer": false,
+      "explanation": "错误！局部最优不自动等于全局最优（例如面额 1, 3, 4 凑 6 元时贪心得 4+1+1 共 3 枚，而非最优的 3+3 共 2 枚）。"
+    },
+    {
+      "id": "q-8-e2",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "贪心规则"
+      ],
+      "prompt": "在考试中描述一个贪心算法时，下列哪种表述最规范？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每一步都随便选一个，最后比较所有组合"
+        },
+        {
+          "key": "B",
+          "text": "每一步都选最好的"
+        },
+        {
+          "key": "C",
+          "text": "明确写出具体的局部选择标准（如每次选结束时间最早且不冲突的活动）"
+        },
+        {
+          "key": "D",
+          "text": "每一步都先回头撤销上一步的选择"
+        }
+      ],
+      "answer": "C",
+      "explanation": "做贪心题必须写清具体的“贪”的标准（最大面额？最早结束？最小当前费用？），只说“选最好的”太笼统；且贪心通常不回头枚举全部组合。"
+    },
+    {
+      "id": "q-8-e3",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "活动选择"
+      ],
+      "prompt": "一间教室同一时间只能办一个活动，目标是安排尽量多的不冲突活动，正确的贪心排序依据是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "按开始时间从早到晚排序"
+        },
+        {
+          "key": "B",
+          "text": "按持续时间从短到长排序"
+        },
+        {
+          "key": "C",
+          "text": "按结束时间从早到晚排序"
+        },
+        {
+          "key": "D",
+          "text": "按活动名称字典序排序"
+        }
+      ],
+      "answer": "C",
+      "explanation": "按结束时间从早到晚排序并依次挑选不冲突者，能给后续活动留下最充裕的剩余时间，保证选出活动数量最多。"
+    },
+    {
+      "id": "q-8-e4",
+      "chapterId": 8,
+      "knowledgePointId": "kp-8-2",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "活动选择",
+        "适用边界"
+      ],
+      "prompt": "判断对错：若每个活动不仅有起止时间，还带有不同的收益值，且目标是使总收益最高，仍可直接套用“按最早结束时间贪心”来保证最优。",
+      "answer": false,
+      "explanation": "错误！“最早结束优先”只针对“活动数量最多（等价于每个活动收益都为 1）”最优；带不同收益权重的活动调度（加权区间调度）不能直接套用同一贪心规则。"
+    },
+    {
+      "id": "q-9-1",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-2",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题9-1",
+      "difficulty": 1,
+      "tags": [
+        "卷积输出尺寸"
+      ],
+      "prompt": "输入 5 × 5，卷积核 3 × 3，步长 1，无填充，输出的高和宽各是多少？能确定输出通道数吗？",
+      "answer": "输出高和宽为 3 × 3；仅凭本题条件不能确定输出通道数",
+      "explanation": "套用公式 ⌊(N + 2P - K) / S⌋ + 1 = (5 + 0 - 3) / 1 + 1 = 3，因此输出空间尺寸为 3 × 3。输出通道数由输出卷积核的组数 C_out 决定，本题未给出故不能确定。"
+    },
+    {
+      "id": "q-9-2",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题9-2",
+      "difficulty": 1,
+      "tags": [
+        "卷积参数量"
+      ],
+      "prompt": "一层普通卷积用 3 × 3 核，输入 3 通道、输出 4 通道，每个输出通道带一个偏置。共多少可训练参数？",
+      "answer": "112",
+      "explanation": "每个输出通道对应一整套跨 3 个输入通道的权重（3×3×3 = 27 个权重）加 1 个偏置，共 28 个参数；4 个输出通道合计 (3×3×3 + 1) × 4 = 28 × 4 = 112 个。注意输入图像的高和宽不进入参数公式。",
+      "pythonTutorial": {
+        "title": "用 Python 封装卷积尺寸、参数量与教学 LeNet 逐层计算器",
+        "goal": "一键核对任意卷积层尺寸/参数量及 LeNet 全网 61,706 参数。",
+        "code": "def conv_out_size(n: int, k: int, s: int = 1, p: int = 0) -> int:\n    # P 为每侧填充宽度\n    return (n + 2 * p - k) // s + 1\n\ndef conv_params(kh: int, kw: int, c_in: int, c_out: int, bias: bool = True) -> int:\n    return (kh * kw * c_in + (1 if bias else 0)) * c_out\n\ndef fc_params(n_in: int, n_out: int, bias: bool = True) -> int:\n    return (n_in + (1 if bias else 0)) * n_out\n\n# 验证题 9-2：3x3 核, C_in=3, C_out=4, 含偏置\nprint(\"题 9-2 参数量:\", conv_params(3, 3, 3, 4))  # 112\n\n# 逐层复现教学简化 LeNet（输入 32x32x1）\nh = conv_out_size(32, 5, 1, 0)       # C1: 28\np_c1 = conv_params(5, 5, 1, 6)       # 156\nh = conv_out_size(h, 2, 2, 0)        # S2 池化: 14 (0 参数)\nh = conv_out_size(h, 5, 1, 0)        # C3: 10\np_c3 = conv_params(5, 5, 6, 16)      # 2416\nh = conv_out_size(h, 2, 2, 0)        # S4 池化: 5 (0 参数)\nflat = h * h * 16                    # Flatten: 5*5*16 = 400\np_fc1 = fc_params(flat, 120)         # 48120\np_fc2 = fc_params(120, 84)           # 10164\np_out = fc_params(84, 10)            # 850\nprint(\"教学简化 LeNet 总参数:\", p_c1 + p_c3 + p_fc1 + p_fc2 + p_out)  # 61706",
+        "trace": [
+          "题 9-2：(3×3×3 + 1) × 4 = 112",
+          "LeNet：156 + 2416 + 48120 + 10164 + 850 = 61706"
+        ],
+        "keyTakeaway": "如果题目写明“无偏置（bias=False）”，立刻把公式里的 +1 去掉！"
+      }
+    },
+    {
+      "id": "q-9-3",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题9-3",
+      "difficulty": 1,
+      "tags": [
+        "Flatten",
+        "全连接参数量"
+      ],
+      "prompt": "5 × 5 × 16 的特征图展平（Flatten）后接到 120 个神经元，含偏置。输入长度和全连接参数量各是多少？",
+      "answer": "输入长度 400；全连接参数量 48,120",
+      "explanation": "展平把三维特征图拉直成一维向量：5 × 5 × 16 = 400（Flatten 本身参数为 0）；全连接层参数为 (400 + 1) × 120 = 48,120。",
+      "pitfall": "算展平长度时千万别漏乘通道数 16！"
+    },
+    {
+      "id": "q-9-4",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-4",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题9-4",
+      "difficulty": 1,
+      "tags": [
+        "过拟合",
+        "改进方法"
+      ],
+      "diagramId": "overfitting_curve",
+      "prompt": "某模型训练准确率 99%、验证准确率 72%。这提示什么问题？请写出至少两种改进方法并简述目的。",
+      "answer": "明显过拟合；可选：增加有效训练数据、合理数据增强、减小模型复杂度、L2 正则化、Dropout、早停（Early Stopping）等",
+      "explanation": "训练集表现极高而验证集明显偏低，说明模型记住了训练集噪声/偶然细节，泛化能力差（过拟合）。常用改进方法如：\n1. 数据增强/增加数据：让模型见到更多真实变化；\n2. 正则化（如 L2）或 Dropout：限制权重过大、减少对少数特征依赖；\n3. 减小模型复杂度或使用早停（Early Stopping）。"
+    },
+    {
+      "id": "q-9-5",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-4",
+      "type": "short_answer",
+      "source": "pdf_exercise",
+      "sourceLabel": "PDF原题 题9-5",
+      "difficulty": 1,
+      "tags": [
+        "早停",
+        "验证损失"
+      ],
+      "diagramId": "overfitting_curve",
+      "prompt": "六轮训练的验证损失依次为 0.95、0.65、0.50、0.45、0.55、0.70，训练损失一直下降。若只按验证损失挑选，应保留哪一轮的模型？",
+      "answer": "第 4 轮（验证损失最低，为 0.45）",
+      "explanation": "损失越低越好！第 4 轮验证损失达到最低值 0.45；第 5、6 轮训练损失虽继续下降，但验证损失持续上升，已出现过拟合迹象，因此应保留第 4 轮参数。",
+      "pythonTutorial": {
+        "title": "用 Python 实现早停（Early Stopping）与最佳轮次恢复",
+        "goal": "看清训练循环中如何监控验证损失并在持续不改善时停止、恢复最佳轮次。",
+        "code": "val_losses = [0.95, 0.65, 0.50, 0.45, 0.55, 0.70]\n\ndef early_stopping_demo(losses, patience=2):\n    best_loss = float(\"inf\")\n    best_epoch = -1\n    no_improve = 0\n\n    for epoch, loss in enumerate(losses, start=1):\n        if loss < best_loss:\n            best_loss = loss\n            best_epoch = epoch       # 保存验证损失最低轮的参数\n            no_improve = 0\n        else:\n            no_improve += 1\n            if no_improve >= patience:\n                print(f\"第 {epoch} 轮触发早停（连续 {patience} 轮未改善）\")\n                break\n    return best_epoch, best_loss\n\nprint(\"恢复模型 -> 第 %d 轮, 验证损失=%.2f\" % early_stopping_demo(val_losses, patience=2))",
+        "trace": [
+          "第 1~4 轮验证损失持续下降，best_epoch 依次更新至 4（best_loss=0.45）",
+          "第 5 轮 0.55 未改善(no_improve=1)，第 6 轮 0.70 未改善(no_improve=2) → 触发早停，恢复第 4 轮模型"
+        ],
+        "keyTakeaway": "牢记：准确率越高越好，损失（Loss）越低越好，千万别把早停挑成验证损失最高的那一轮！"
+      }
+    },
+    {
+      "id": "q-9-e1",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-1",
+      "type": "fill_blank",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 填空",
+      "difficulty": 2,
+      "tags": [
+        "卷积手算"
+      ],
+      "diagramId": "conv_2x2",
+      "prompt": "如图 8，输入 X = [[1,2,0],[0,1,3],[2,1,1]]，卷积核 K = [[1,0],[0,1]]，步长 1、无填充、偏置 0、卷积核不翻转。则输出矩阵右上角元素（第 1 行第 2 列）的值是 ______。",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "窗口向右滑动 1 格覆盖 [[2,0],[1,3]]，对应相乘再相加：2×1 + 0×0 + 1×0 + 3×1 = 5。",
+      "pythonTutorial": {
+        "title": "用纯 Python 嵌套循环手写 2D 卷积（零依赖）",
+        "goal": "用 10 行代码看透卷积窗口在输入矩阵上滑动、对应相乘求和的全过程。",
+        "code": "X = [\n    [1, 2, 0],\n    [0, 1, 3],\n    [2, 1, 1],\n]\nK = [\n    [1, 0],\n    [0, 1],\n]\n\ndef conv2d_valid(x, k):\n    H, W = len(x), len(x[0])\n    kh, kw = len(k), len(k[0])\n    out = []\n    for i in range(H - kh + 1):           # 窗口行起点\n        row = []\n        for j in range(W - kw + 1):       # 窗口列起点\n            val = 0\n            for r in range(kh):\n                for c in range(kw):\n                    val += x[i + r][j + c] * k[r][c]  # 对应相乘再相加\n            row.append(val)\n        out.append(row)\n    return out\n\nprint(\"输出矩阵 Y:\", conv2d_valid(X, K))  # [[2, 5], [1, 2]]",
+        "trace": [
+          "(i=0,j=0): 1×1+2×0+0×0+1×1 = 2",
+          "(i=0,j=1): 2×1+0×0+1×0+3×1 = 5",
+          "(i=1,j=0): 0×1+1×0+2×0+1×1 = 1",
+          "(i=1,j=1): 1×1+3×0+1×0+1×1 = 2"
+        ],
+        "keyTakeaway": "同一个卷积核 `K` 在所有 (i, j) 位置重复使用，这就是“权重共享”。"
+      }
+    },
+    {
+      "id": "q-9-e2",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "权重共享",
+        "CNN"
+      ],
+      "prompt": "CNN 卷积层中“权重共享”的准确含义是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有层的卷积核共用同一组参数"
+        },
+        {
+          "key": "B",
+          "text": "同一个输出通道的卷积核在滑动到所有空间位置时共用同一套权重"
+        },
+        {
+          "key": "C",
+          "text": "池化层和全连接层共用权重"
+        },
+        {
+          "key": "D",
+          "text": "训练集和测试集共用同一个标签"
+        }
+      ],
+      "answer": "B",
+      "explanation": "同一个输出通道的卷积核在整张图上滑动时重复使用同一套权重，不随位置增加参数，因此卷积参数量与输入图像高宽 H、W 无关。"
+    },
+    {
+      "id": "q-9-e3",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-1",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "图像矩阵",
+        "通道"
+      ],
+      "prompt": "一张普通彩色 RGB 图片在输入卷积神经网络时，通常表示为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "单通道的一维向量"
+        },
+        {
+          "key": "B",
+          "text": "单通道的二维矩阵"
+        },
+        {
+          "key": "C",
+          "text": "包含红、绿、蓝 3 个通道的三维张量（H × W × 3）"
+        },
+        {
+          "key": "D",
+          "text": "10 个通道的矩阵"
+        }
+      ],
+      "answer": "C",
+      "explanation": "灰度图是单通道二维矩阵（H×W×1），彩色 RGB 图片通常有红、绿、蓝 3 个通道（H×W×3）。"
+    },
+    {
+      "id": "q-9-e4",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-2",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "卷积输出尺寸",
+        "填充与步长"
+      ],
+      "prompt": "输入特征图尺寸为 8 × 8 × 3，使用 10 个 3 × 3 卷积核，步长 S = 2，每侧填充 P = 1，输出形状（高×宽×通道）为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 × 4 × 10"
+        },
+        {
+          "key": "B",
+          "text": "3 × 3 × 10"
+        },
+        {
+          "key": "C",
+          "text": "4 × 4 × 3"
+        },
+        {
+          "key": "D",
+          "text": "5 × 5 × 10"
+        }
+      ],
+      "answer": "A",
+      "explanation": "套公式：H_out = W_out = ⌊(8 + 2×1 - 3) / 2⌋ + 1 = ⌊7/2⌋ + 1 = 3 + 1 = 4；输出通道数等于卷积核组数 10，故输出形状为 4 × 4 × 10。"
+    },
+    {
+      "id": "q-9-e5",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-2",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "卷积输出尺寸",
+        "池化"
+      ],
+      "prompt": "判断对错：2 × 2 最大池化覆盖窗口 [[1, 3], [2, 4]] 时输出为 4，普通平均池化输出为 2.5，且两者都有 4 个可训练参数。",
+      "answer": false,
+      "explanation": "错误！前半句数值没错（最大池化输出 4，平均池化输出 (1+3+2+4)/4 = 2.5），但普通最大/平均池化都不需要学习窗口权重，可训练参数均为 0！"
+    },
+    {
+      "id": "q-9-e6",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 2,
+      "tags": [
+        "LeNet",
+        "参数计算"
+      ],
+      "diagramId": "lenet_arch",
+      "prompt": "在本资料的教学简化 LeNet 中，S2 池化层输出为 14 × 14 × 6，紧接着的 C3 卷积层使用 16 个 5 × 5 卷积核（全连接全部输入通道、含偏置）。C3 的参数量是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "(5×5×1 + 1) × 16 = 416"
+        },
+        {
+          "key": "B",
+          "text": "(5×5×6 + 1) × 16 = 2,416"
+        },
+        {
+          "key": "C",
+          "text": "5×5×6×16 = 2,400"
+        },
+        {
+          "key": "D",
+          "text": "10×10×16 = 1,600"
+        }
+      ],
+      "answer": "B",
+      "explanation": "C3 的输入通道 C_in = 6（来自 S2 输出，绝不能按灰度图 1 算！），输出通道 C_out = 16，含偏置，故参数量 = (5×5×6 + 1) × 16 = 151 × 16 = 2,416。"
+    },
+    {
+      "id": "q-9-e7",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "true_false",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 判断",
+      "difficulty": 2,
+      "tags": [
+        "LeNet",
+        "版本差异"
+      ],
+      "prompt": "判断对错：任何考试中只要问“LeNet-5 的总参数量”，都可以不看题面直接答 61,706。",
+      "answer": false,
+      "explanation": "错误！61,706 是本资料教学简化版（C3 全连接通道、普通无参池化、84→10 普通全连接）的结果；原始 LeNet-5 的 C3 采用部分连接、S2/S4 含缩放偏置且输出用 RBF。考试必须以题面或课件给定的结构为准！"
+    },
+    {
+      "id": "q-9-e8",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-4",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "数据集划分",
+        "验证集与测试集"
+      ],
+      "prompt": "在机器学习工作流中，用于“选择模型、调节超参数、判断何时早停”的数据集是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "训练集"
+        },
+        {
+          "key": "B",
+          "text": "验证集"
+        },
+        {
+          "key": "C",
+          "text": "测试集"
+        },
+        {
+          "key": "D",
+          "text": "随机噪声集"
+        }
+      ],
+      "answer": "B",
+      "explanation": "训练集用于更新模型参数；验证集用于选模型、调超参和决定早停；测试集只在最终方案确定后做一次泛化评估，绝不能反复用于调参。"
+    },
+    {
+      "id": "q-9-e9",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-4",
+      "type": "single_choice",
+      "source": "expanded",
+      "sourceLabel": "考点扩展 · 单选",
+      "difficulty": 1,
+      "tags": [
+        "过拟合",
+        "陷阱题"
+      ],
+      "prompt": "模型已经出现明显过拟合迹象，以下哪种做法不仅不能减轻过拟合，反而会加剧问题或造成评估失真？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用合理的数据增强"
+        },
+        {
+          "key": "B",
+          "text": "加入 L2 正则化或 Dropout"
+        },
+        {
+          "key": "C",
+          "text": "把验证集混进训练集，并继续训练更多轮数"
+        },
+        {
+          "key": "D",
+          "text": "采用早停并恢复验证损失最低那轮的参数"
+        }
+      ],
+      "answer": "C",
+      "explanation": "把验证集混进训练集会破坏泛化评估（数据泄漏），而继续训练更多轮数往往会让模型进一步背诵训练集噪声，加重过拟合。"
+    },
+    {
+      "id": "q-st-1",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-2",
+      "type": "short_answer",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #1",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "进制转换"
+      ],
+      "prompt": "【快速自测 1】十进制整数和小数转二进制，结果分别按什么顺序读？",
+      "answer": "整数余数倒序读；小数取出整数部分按先后顺序读",
+      "explanation": "整数部分“除 2 取余”，第一次余数是最低位，所以从下往上倒序读；小数部分“乘 2 取整”，第一次取出的整数在小数点后第一位，所以顺着读。"
+    },
+    {
+      "id": "q-st-2",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
+      "type": "fill_blank",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #2",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "补码特例"
+      ],
+      "prompt": "【快速自测 2】8 位有符号补码 10000000 表示的十进制数是 ______。",
+      "answer": "-128",
+      "acceptedAnswers": [
+        "-128"
+      ],
+      "explanation": "补码只有一个零（00000000），10000000 不是负零，按补码最高位位权 -2⁷ 读作 -128。"
+    },
+    {
+      "id": "q-st-3",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-1",
+      "type": "short_answer",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #3",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "逻辑运算"
+      ],
+      "prompt": "【快速自测 3】1 ∨ 1 与 1 ⊕ 1 分别是多少？",
+      "answer": "分别是 1 和 0",
+      "explanation": "逻辑或（∨）允许两个都真，故 1 ∨ 1 = 1；异或（⊕）要求两个值不同才为真，故 1 ⊕ 1 = 0。"
+    },
+    {
+      "id": "q-st-4",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "short_answer",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #4",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "BFS"
+      ],
+      "prompt": "【快速自测 4】BFS 找到的“最短”，默认需要什么条件？",
+      "answer": "所有边的代价相同",
+      "explanation": "BFS 只保证经过的边数最少；只有当所有边的代价都相同时，“边数最少”才等价于“总代价最小”。"
+    },
+    {
+      "id": "q-st-5",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "true_false",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #5",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "KNN"
+      ],
+      "prompt": "【快速自测 5】判断对错：KNN 中的 K = 3 表示要把样本分成 3 个类别。",
+      "answer": false,
+      "explanation": "错误！KNN 的 K = 3 表示取距离最近的 3 个有标签样本参与投票，而不是表示有 3 个类别（把数据分成 K 簇的是 K 均值聚类）。"
+    },
+    {
+      "id": "q-st-6",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "short_answer",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #6",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "ASCII"
+      ],
+      "prompt": "【快速自测 6】标准 ASCII 有多少个编码？字符 '0' 的编码是 0 吗？",
+      "answer": "128 个编码；不是，字符 '0' 的 ASCII 是 48（0x30），不是数值 0",
+      "explanation": "标准 ASCII 是 7 位编码，共 2⁷ = 128 个（0~127）；字符 '0'~'9' 对应 48~57，数值 0 才是全 0。"
+    },
+    {
+      "id": "q-st-7",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "true_false",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #7",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "池化",
+        "Flatten"
+      ],
+      "prompt": "【快速自测 7】判断对错：普通最大池化和 Flatten 展平层都会增加模型的可训练参数量。",
+      "answer": false,
+      "explanation": "错误！在普通设置下，最大/平均池化、Flatten 展平、ReLU/Sigmoid 激活、Softmax 均不含有可训练参数（参数量为 0）。"
+    },
+    {
+      "id": "q-st-8",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-4",
+      "type": "short_answer",
+      "source": "pdf_selftest",
+      "sourceLabel": "PDF考前自测 #8",
+      "difficulty": 1,
+      "tags": [
+        "考前自测",
+        "过拟合"
+      ],
+      "prompt": "【快速自测 8】为什么不能总是选训练准确率最高的那一轮模型？",
+      "answer": "训练表现越来越高可能是在背诵训练集（过拟合），应按验证集表现选模型，最后再用测试集评估泛化能力",
+      "explanation": "训练后期模型可能把训练集噪声也记住了，导致训练准确率接近 100% 但验证集变差；选模型必须看验证集表现。"
+    }
+  ]
+}
