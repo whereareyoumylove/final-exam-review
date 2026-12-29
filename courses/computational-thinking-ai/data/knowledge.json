@@ -134,7 +134,9 @@
             "q-1-2",
             "q-1-e1",
             "q-1-e2"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "基础高频小题"
         },
         {
           "id": "kp-1-2",
@@ -189,7 +191,9 @@
             "q-1-e3",
             "q-1-e4",
             "q-cls-2-1"
-          ]
+          ],
+          "examWeight": 3.5,
+          "weightReason": "样卷5分简答#4 + 课堂原题"
         },
         {
           "id": "kp-1-3",
@@ -222,7 +226,9 @@
             "q-1-3",
             "q-sz-2",
             "q-1-e5"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "2026深圳真题高频"
         }
       ]
     },
@@ -284,7 +290,9 @@
             "q-2-e1",
             "q-2-e2",
             "q-cls-2-2"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "课堂原题(+66/-66补码)"
         },
         {
           "id": "kp-2-2",
@@ -316,7 +324,9 @@
             "q-2-2",
             "q-st-2",
             "q-2-e3"
-          ]
+          ],
+          "examWeight": 0.7,
+          "weightReason": "考前自测(-128特例)"
         },
         {
           "id": "kp-2-3",
@@ -370,7 +380,9 @@
             "q-sz-3",
             "q-2-e4",
             "q-2-e5"
-          ]
+          ],
+          "examWeight": 0.8,
+          "weightReason": "2026深圳真题(16位范围)"
         }
       ]
     },
@@ -457,7 +469,9 @@
             "q-3-e1",
             "q-3-e2",
             "q-cls-2-4"
-          ]
+          ],
+          "examWeight": 5.0,
+          "weightReason": "样卷5分简答#3(门电路) + 选择#12"
         },
         {
           "id": "kp-3-2",
@@ -496,7 +510,9 @@
             "q-3-e4",
             "q-cls-2-5",
             "q-cls-2-6"
-          ]
+          ],
+          "examWeight": 2.5,
+          "weightReason": "样卷选择#11(掩码) + 2道课堂原题"
         }
       ]
     },
@@ -538,7 +554,9 @@
             "q-st-4",
             "q-4-e1",
             "q-4-e2"
-          ]
+          ],
+          "examWeight": 0.6,
+          "weightReason": "搜索顺序与等权最短"
         },
         {
           "id": "kp-4-2",
@@ -602,7 +620,9 @@
             "q-4-2",
             "q-4-e3",
             "q-4-e4"
-          ]
+          ],
+          "examWeight": 0.6,
+          "weightReason": "A* f=g+h 手算核心"
         },
         {
           "id": "kp-4-3",
@@ -657,7 +677,9 @@
             "q-4-4",
             "q-4-e5",
             "q-4-e6"
-          ]
+          ],
+          "examWeight": 0.4,
+          "weightReason": "全称蕴含/存在合取"
         },
         {
           "id": "kp-4-4",
@@ -688,7 +710,9 @@
             "q-4-5",
             "q-4-6",
             "q-4-e7"
-          ]
+          ],
+          "examWeight": 0.4,
+          "weightReason": "规则匹配与变量合一"
         }
       ]
     },
@@ -732,7 +756,9 @@
             "q-st-5",
             "q-5-e1",
             "q-5-e2"
-          ]
+          ],
+          "examWeight": 0.6,
+          "weightReason": "距离排序与投票三步"
         },
         {
           "id": "kp-5-2",
@@ -773,7 +799,9 @@
             "q-5-e3",
             "q-5-e4",
             "q-5-e5"
-          ]
+          ],
+          "examWeight": 0.4,
+          "weightReason": "K值大小与特征标准化"
         }
       ]
     },
@@ -814,7 +842,9 @@
             "q-6-3",
             "q-6-e1",
             "q-6-e2"
-          ]
+          ],
+          "examWeight": 0.5,
+          "weightReason": "无监督批量分配与更新"
         },
         {
           "id": "kp-6-2",
@@ -866,7 +896,9 @@
             "q-6-2",
             "q-6-e3",
             "q-6-e4"
-          ]
+          ],
+          "examWeight": 0.5,
+          "weightReason": "KNN与K均值辨析"
         }
       ]
     },
@@ -927,7 +959,9 @@
             "q-cls-4-3",
             "q-cls-4-4",
             "q-cls-4-5"
-          ]
+          ],
+          "examWeight": 5.5,
+          "weightReason": "样卷选择#2/#3/#4 + 5道课堂原题"
         },
         {
           "id": "kp-7-2",
@@ -1002,7 +1036,9 @@
             "q-7-e3",
             "q-7-e4",
             "q-cls-2-3"
-          ]
+          ],
+          "examWeight": 1.5,
+          "weightReason": "课堂原题 + 必背ASCII锚点"
         },
         {
           "id": "kp-7-3",
@@ -1067,7 +1103,9 @@
             "q-7-3",
             "q-7-4",
             "q-7-e5"
-          ]
+          ],
+          "examWeight": 2.0,
+          "weightReason": "样卷选择#1 + 指令跟踪手算"
         }
       ]
     },
@@ -1115,7 +1153,9 @@
             "q-8-2",
             "q-8-e1",
             "q-8-e2"
-          ]
+          ],
+          "examWeight": 0.3,
+          "weightReason": "局部最优≠全局最优反例"
         },
         {
           "id": "kp-8-2",
@@ -1145,7 +1185,9 @@
             "q-8-3",
             "q-8-e3",
             "q-8-e4"
-          ]
+          ],
+          "examWeight": 0.2,
+          "weightReason": "按最早结束时间排序"
         }
       ]
     },
@@ -1184,7 +1226,9 @@
             "q-9-e1",
             "q-9-e2",
             "q-9-e3"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "2D卷积滑动与权重共享"
         },
         {
           "id": "kp-9-2",
@@ -1216,7 +1260,9 @@
             "q-9-1",
             "q-9-e4",
             "q-9-e5"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "卷积输出尺寸公式"
         },
         {
           "id": "kp-9-3",
@@ -1316,7 +1362,9 @@
             "q-st-7",
             "q-9-e6",
             "q-9-e7"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "参数计算与LeNet追踪"
         },
         {
           "id": "kp-9-4",
@@ -1360,7 +1408,9 @@
             "q-st-8",
             "q-9-e8",
             "q-9-e9"
-          ]
+          ],
+          "examWeight": 1.0,
+          "weightReason": "过拟合曲线与减轻策略"
         }
       ]
     },
@@ -1405,7 +1455,9 @@
             "q-cls-1-2",
             "q-cls-1-3",
             "q-cls-1-4"
-          ]
+          ],
+          "examWeight": 2.0,
+          "weightReason": "4道课堂原题(小白鼠/偶校验)"
         },
         {
           "id": "kp-10-2",
@@ -1437,7 +1489,9 @@
             "q-cls-3-2",
             "q-cls-3-3",
             "q-cls-3-4"
-          ]
+          ],
+          "examWeight": 3.0,
+          "weightReason": "样卷5分简答#1 + 4道课堂原题"
         },
         {
           "id": "kp-10-3",
@@ -1465,7 +1519,9 @@
             "q-smp-c10",
             "q-cls-3-5",
             "q-10-c1"
-          ]
+          ],
+          "examWeight": 2.5,
+          "weightReason": "样卷选择#10(递归) + 迭代追踪"
         }
       ]
     },
@@ -1497,7 +1553,9 @@
             "q-cls-5-2",
             "q-cls-5-7",
             "q-cls-5-8"
-          ]
+          ],
+          "examWeight": 4.0,
+          "weightReason": "样卷选择#5/#9 + 4道课堂原题"
         },
         {
           "id": "kp-11-2",
@@ -1533,7 +1591,9 @@
             "q-cls-5-4",
             "q-cls-5-5",
             "q-cls-5-6"
-          ]
+          ],
+          "examWeight": 5.0,
+          "weightReason": "样卷选择#6/#7(磁盘容量) + 4道课堂题"
         },
         {
           "id": "kp-11-3",
@@ -1555,7 +1615,9 @@
             "q-smp-c8",
             "q-cls-5-9",
             "q-11-e1"
-          ]
+          ],
+          "examWeight": 2.5,
+          "weightReason": "样卷选择#8 + FAT空间计算"
         }
       ]
     },
@@ -1583,7 +1645,9 @@
             "q-12-e1",
             "q-12-e2",
             "q-12-e3"
-          ]
+          ],
+          "examWeight": 0.6,
+          "weightReason": "分组交换与组网设备"
         },
         {
           "id": "kp-12-2",
@@ -1633,7 +1697,9 @@
             "q-12-e5",
             "q-12-e6",
             "q-12-e7"
-          ]
+          ],
+          "examWeight": 0.9,
+          "weightReason": "TCP/IP四层与IP/DNS/UDP"
         },
         {
           "id": "kp-12-3",
@@ -1652,7 +1718,9 @@
             "q-12-e8",
             "q-12-e9",
             "q-12-e10"
-          ]
+          ],
+          "examWeight": 0.5,
+          "weightReason": "社会网络结构平衡"
         }
       ]
     },
@@ -1683,7 +1751,9 @@
             "q-cls-py-1",
             "q-cls-py-2",
             "q-13-c1"
-          ]
+          ],
+          "examWeight": 7.5,
+          "weightReason": "样卷10分编程#3(素数) + 课堂高频"
         },
         {
           "id": "kp-13-2",
@@ -1705,7 +1775,9 @@
             "q-smp-p1",
             "q-13-c2",
             "q-13-c3"
-          ]
+          ],
+          "examWeight": 8.5,
+          "weightReason": "样卷10分编程#1(矩阵) + 样卷选择#15"
         },
         {
           "id": "kp-13-3",
@@ -1726,7 +1798,9 @@
             "q-smp-p2",
             "q-13-c4",
             "q-13-c5"
-          ]
+          ],
+          "examWeight": 8.0,
+          "weightReason": "样卷10分编程#2(类继承) · 必背模板"
         },
         {
           "id": "kp-13-4",
@@ -1749,7 +1823,9 @@
             "q-smp-ai2",
             "q-13-c6",
             "q-13-e1"
-          ]
+          ],
+          "examWeight": 7.0,
+          "weightReason": "样卷10分AI综合#2(PIL+NumPy)"
         }
       ]
     },
@@ -1787,7 +1863,9 @@
             "q-cls-ai-3",
             "q-cls-ai-4",
             "q-cls-ai-5"
-          ]
+          ],
+          "examWeight": 3.5,
+          "weightReason": "样卷选择#14 + 5道课堂原题"
         },
         {
           "id": "kp-14-2",
@@ -1817,7 +1895,9 @@
             "q-cls-ai-6",
             "q-cls-ai-7",
             "q-14-e1"
-          ]
+          ],
+          "examWeight": 8.0,
+          "weightReason": "样卷10分AI综合#1(前向传播手算)"
         },
         {
           "id": "kp-14-3",
@@ -1840,7 +1920,9 @@
             "q-14-e2",
             "q-14-e3",
             "q-14-comp1"
-          ]
+          ],
+          "examWeight": 3.5,
+          "weightReason": "样卷选择#13(Transformer) + 大模型核心"
         }
       ]
     }

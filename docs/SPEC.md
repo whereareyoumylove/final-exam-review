@@ -148,13 +148,25 @@
 4. **切题体验**：
    - 底部固定「上一题 / 题号进度 / 下一题」大触控按钮；支持桌面键盘快捷键（`←` / `→` 切题，`1-6` 选/切换选项，`Enter` 提交多选，`Space` 展开答案）。
 
-#### 视图 B：知识点速览（关键需求：知识点上方挂多道关联题目）
-1. 顶部横向可滚动章节切换栏（第 1～14 章）+ 章节复习目标提示。
-2. **每个知识点卡片（`point`）的布局顺序必须严格满足**：
-   - **卡片头部**：节号 + 知识点标题 + 本考点掌握进度徽章（如 `已掌握 2/4 题`）。
+#### 视图 B：知识点速览（关键需求：顶部优先推荐 + 知识点上方挂多道关联题目）
+1. **顶部「🔥 优先复习推荐（Top 5）」卡片（V2.1 新增）**：
+   - 每个知识点在 `knowledge.json` 中已配置固定考频权重 `examWeight`（单位 `%`，全课 41 个知识点合计精确 `100.0%`）及 `weightReason`（权重理由短标签）。
+   - 前端按用户当前 `localStorage` 进度实时计算每个知识点的**动态优先分**与**当前优先占比**：
+     - `unmasteredRatio = 未掌握题数 / 本考点总题数`
+     - `wrongBoost = 1 + 0.35 * 本考点当前错题数`
+     - `priorityScore = examWeight * (0.25 + 0.75 * unmasteredRatio) * wrongBoost`
+     - `priorityShare = priorityScore / 全课 priorityScore 总和 * 100`（保留 1 位小数）
+   - 按 `priorityScore` 降序（同分按 `examWeight` 降序、再按章节顺序）展示 **Top 5 推荐考点**：每条显示排名 `#1~#5`、章节与考点名（点击直达并高亮该知识点卡片）、**考频权重 `X.X%`**、**优先占比 `Y.Y%`**、简短理由/薄弱状态（未掌握数、错题数）及一键 **「▶ 专刷」** 按钮。
+   - 在知识点卡片内原地作答题目后，顶部 Top 5 推荐榜与优先占比实时刷新。
+2. **视图模式切换与章节导航**：
+   - 提供轻量双态切换：**「按章节查看」（默认）** / **「按全课优先度排行」**。
+   - 「按章节查看」模式下保留横向可滚动 14 章切换栏，并在章节标题旁标注本章合计考频权重（如 `本章权重 31.0%`）。
+   - 「按全课优先度排行」模式下跨章按 `priorityScore` 从高到低列出全部 41 个知识点，每张卡片标注排名与所属章节。
+3. **每个知识点卡片（`point`）的布局顺序必须严格满足**：
+   - **卡片头部**：节号 + 知识点标题 + **「考频权重 X.X%」徽章**（附 `weightReason` 提示）+ 本考点掌握进度徽章（如 `已掌握 2/4 题`）。
    - **【上方优先区】关联练习题区（位于知识点讲解正文上方！）**：
      - 展示 `relatedQuestionIds` 对应的全部关联题目列表（每条显示题型徽章、来源标签、简短题干预览、当前状态圆点：未做/已掌握/错题）。
-     - 支持**点击任意一道题直接原地展开作答**，答完立即更新状态与错题本；
+     - 支持**点击任意一道题直接原地展开作答**，答完立即更新状态、错题本与顶部 Top 5 推荐；
      - 提供一个**「▶ 专刷本考点全部 N 题」**按钮，直接切换到刷题视图并锁定该知识点。
    - **【下方讲解区】知识点速览正文**：
      - 直观理解高亮块（`intuition`）、核心要点列表（`summary`）、公式块（`formulas`）、结构化表格（`table`）、SVG 算法图解（`diagramId`）、手算示例（`example`）与避坑提示（`pitfalls`）。
@@ -171,13 +183,9 @@
 
 #### 全局功能
 - **全局搜索弹窗（🔍）**：同时搜索知识点标题/要点与题干/解析，点击结果直达。
-- **进度存储与备份弹窗（⚙️）**：全部学习记录按 `storageKey` 存入 `localStorage`，**V2 必须无缝兼容 V1 已保存的 `localStorage` 进度**（所有 V1 原 91 题 ID 与 8 个 pitfall ID 均已保留）。
-- **SVG 图解模块（`diagrams.js`）**：纯前端内联 SVG 渲染以下 **12 个**图解 ID：
-  - V1 原有 10 个：`dfs_bfs_tree`, `astar_graph`, `forward_chaining`, `knn_1d`, `kmeans_1d`, `von_neumann`, `greedy_intervals`, `conv_2x2`, `lenet_arch`, `overfitting_curve`
-  - V2 新增 2 个（直接对应官方样卷大题）：
-    - `logic_gate_circuit`：官方样卷简答 #3 逻辑门电路图（A、B 进或门 `≥1`，C 进非门 `1○`，两输出汇入与门 `&` 得到输出 F）
-    - `mlp_forward_graph`：官方样卷 AI 综合 #1 全连接前馈神经网络图（输入节点 1、2 → 隐含节点 3、4 → 输出节点 5、6，标注权重 $w_{13}=-2, w_{23}=3, w_{14}=4, w_{24}=-1, w_{35}=1, w_{45}=-1, w_{36}=-1, w_{46}=1$）
-- **PWA（`manifest.webmanifest`, `sw.js`）**：`sw.js` 缓存版本号升级到 **`v4`**。
+- **进度存储与备份弹窗（⚙️）**：全部学习记录按 `storageKey` 存入 `localStorage`，**必须无缝兼容 V1/V2 已保存的 `localStorage` 进度**。
+- **SVG 图解模块（`diagrams.js`）**：纯前端内联 SVG 渲染全部 **12 个**图解 ID。
+- **PWA（`manifest.webmanifest`, `sw.js`）**：`sw.js` 缓存版本号升级到 **`v5`**。
 
 ---
 
@@ -187,7 +195,8 @@
 1. `courses.json`、`knowledge.json`、`questions.json` 均为合法 JSON。
 2. 所有题目 `id` 唯一、所有知识点 `id` 唯一。
 3. 每个知识点的 `relatedQuestionIds` 至少包含 2 道题，且每个 ID 均存在于 `questions.json`。
-4. 每道题的 `knowledgePointId` 均存在于 `knowledge.json`，且 `chapterId` 一致；每道题均有合法的 `examCategory`（`choice` | `short` | `coding` | `comprehensive`）和 `source`（`official_sample` | `class_quiz` | `pdf_exercise` | `pdf_selftest` | `past_exam` | `expanded`）。
-5. 题型合法性：`single_choice` 必有 `options` 且 `answer` 在选项 key 中；`multi_choice` 必有 `options` 且 `answer` 为非空字符串数组（至少 1 项且每项唯一、均在选项 key 中）；`fill_blank` 必有非空 `acceptedAnswers`；`true_false` 的 `answer` 为布尔值；`short_answer` 的 `answer` 非空。
-6. 所有 `diagramId` 均在允许的 **12 个**图解 ID 集合内。
-7. 统计并打印总题数、各来源分布（含官方样卷、课堂原题、PDF 原题 40 道、2026 深圳真题 3 道、扩展题）、各 `examCategory` 分布及含 Python 教程的题数，发现任何异常以非零退出码报错。
+4. **权重校验（V2.1 新增）**：每个知识点必须有 `examWeight`（正数）与非空 `weightReason`，且全课所有知识点的 `examWeight` 之和必须等于 `100`（允许浮点误差 `< 0.01`）。
+5. 每道题的 `knowledgePointId` 均存在于 `knowledge.json`，且 `chapterId` 一致；每道题均有合法的 `examCategory`（`choice` | `short` | `coding` | `comprehensive`）和 `source`（`official_sample` | `class_quiz` | `pdf_exercise` | `pdf_selftest` | `past_exam` | `expanded`）。
+6. 题型合法性：`single_choice` 必有 `options` 且 `answer` 在选项 key 中；`multi_choice` 必有 `options` 且 `answer` 为非空字符串数组（至少 1 项且每项唯一、均在选项 key 中）；`fill_blank` 必有非空 `acceptedAnswers`；`true_false` 的 `answer` 为布尔值；`short_answer` 的 `answer` 非空。
+7. 所有 `diagramId` 均在允许的 **12 个**图解 ID 集合内。
+8. 统计并打印总题数、考频权重总和（`100.0%`）、各来源分布、各 `examCategory` 分布及含 Python 教程的题数，发现任何异常以非零退出码报错。
