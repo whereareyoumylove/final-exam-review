@@ -71,7 +71,8 @@ main { padding:calc(var(--header) + 24px) 0 calc(106px + env(safe-area-inset-bot
 .filters #category { flex-grow:1.15 }
 .filters .source-picker { position:relative; flex-grow:1.2 }
 .filters #kind { flex-grow:.8 }
-.filters > label { margin-left:auto; font-size:15px; gap:6px; margin-right:8px }
+.filters > label { font-size:15px; gap:6px; margin-right:6px }
+.filters > label:first-of-type { margin-left:auto }
 .source-picker summary {
   list-style:none; display:flex; align-items:center; justify-content:space-between; gap:6px;
   background:white; border:1px solid #d4e0db; border-radius:10px; padding:9px 12px;
@@ -125,6 +126,7 @@ aside small { font-weight:400 }
 .chip, .badge, .python { display:inline-block; font-size:13px; font-weight:600; padding:3px 9px; color:var(--green); background:var(--mint); border-radius:6px }
 .python { color:#38638b; background:#edf4fc }
 .mark { margin-left:auto }
+.optional-note { margin:12px 0 -8px; padding:8px 12px; border-radius:9px; font-size:13px; color:#546560; background:#f1f4f3; border-left:3px solid #8ea29b }
 .prompt { font-size:22px; line-height:1.65; margin:21px 0 24px }
 textarea { display:block; width:100%; resize:vertical; font-size:16px; padding:16px; background:#fafcfb; margin-bottom:18px }
 textarea:disabled { color:var(--muted) }
@@ -297,8 +299,9 @@ body:has(dialog[open]) { overflow:hidden }
   .glossary dl > div { grid-template-columns:minmax(0,1fr); gap:4px; padding:10px 8px }
   .mock-papers { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px }
   .mock-papers button { padding:8px 6px; font-size:13px }
-  .filters > label { margin:0 auto 0 3px; min-height:42px }
-  #shuffle { padding:6px 12px; min-height:39px }
+  .filters > label { margin:0 6px 0 2px; min-height:40px; font-size:14px }
+  .filters > label:first-of-type { margin-left:2px }
+  #shuffle { margin-left:auto; padding:6px 12px; min-height:39px }
   h2, .prompt { font-size:19px }
   .topic { padding-bottom:12px; margin-bottom:15px }
   .meta, small, .status { font-size:12px }

@@ -2987,7 +2987,9 @@
           "mgr.show_details() 完整输出 4 项属性"
         ],
         "keyTakeaway": "类与继承大题几乎必考这三步：父类 `__init__` + 方法、子类 `(父类)` 与 `super().__init__`、底部实例化并调用。"
-      }
+      },
+      "optionalSkip": true,
+      "optionalNote": "今年不考 · 对应 Python 第9讲面向对象，可选择不做"
     },
     {
       "id": "q-smp-p3",
@@ -3084,7 +3086,9 @@
           "np.mean(arr[:, :, 1]) 算绿通道均值，np.max(arr[:, :, 2]) 取蓝通道最大值"
         ],
         "keyTakeaway": "这 8 行代码直接值 10 分！务必背熟 `Image.open`、`np.array`、`arr[:, :, 0/1/2]`、`np.mean`、`np.max`。"
-      }
+      },
+      "optionalSkip": true,
+      "optionalNote": "今年不考 · 对应 Python 第10讲文件与图像，可选择不做"
     },
     {
       "id": "q-cls-1-1",

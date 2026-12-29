@@ -118,6 +118,10 @@ function validate(course) {
     if (mocks.includes(q.source) || q.source === 'review_bank') {
       check(!excludedChapters.has(q.chapterId), q.id + ' 模拟题/复习题库不能归入不考章节');
     }
+    if ('optionalSkip' in q) {
+      check(typeof q.optionalSkip === 'boolean', q.id + ' optionalSkip 应为布尔值');
+      if (q.optionalSkip) check(nonempty(q.optionalNote), q.id + ' 标记 optionalSkip 时应提供 optionalNote');
+    }
     if (categories.includes(q.examCategory)) sections[q.examCategory]++;
     else errors.push(q.id + ' 未知考试板块 examCategory ' + q.examCategory);
     switch (q.type) {

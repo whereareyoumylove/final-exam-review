@@ -172,8 +172,10 @@ function controls(q) {
 function exercise(q) {
   return `<div class="exercise" data-id="${q.id}">
     <div class="meta"><span class="chip">${types[q.type]}</span>${escape(q.sourceLabel)}
+      ${q.optionalSkip ? `<span class="prio-pill prio-off" title="${escape(q.optionalNote || '今年不考，可选择不做')}">今年不考 · 可跳过</span>` : ''}
       ${q.pythonTutorial ? '<span class="python">Python</span>' : ''}
       <span class="mark">${statusLabel(q.id)}</span></div>
+    ${q.optionalSkip ? `<p class="optional-note">${escape(q.optionalNote || '本题对应今年不考内容，可选择不做。')}</p>` : ''}
     <h2 class="prompt">${rich(q.prompt)}</h2>
     ${q.codeSnippet ? `<pre><code>${python(q.codeSnippet)}</code></pre>` : ''}
     ${diagram(q.diagramId, true)}
@@ -353,7 +355,8 @@ function buildDeck() {
     (filter.ids || filter.chapter || !isExcludedChapter(q.chapterId)) &&
     (!filter.chapter || filter.chapter == q.chapterId) &&
     (!filter.category || q.examCategory === filter.category) && matchesSource(q, filter.source) &&
-    (!filter.kind || q.type === filter.kind) && (!filter.pending || !mastered(q.id)));
+    (!filter.kind || q.type === filter.kind) && (!filter.pending || !mastered(q.id)) &&
+    (!filter.skipOptional || !q.optionalSkip));
   position = 0;
 }
 
@@ -372,10 +375,12 @@ function renderQuiz() {
     ${sourcePickerHtml()}
     ${filterSelect('kind', '题型', types)}
     <label><input id="pending" type="checkbox">仅未掌握</label>
+    <label><input id="skipOptional" type="checkbox">跳过可选/非考题</label>
     <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>乱序</button>
     ${filter.label ? `<button id="remove" class="chip">${escape(filter.label)}　×</button>` : ''}
     </div><div class="layout"><div id="task" class="card"></div><aside class="card"></aside></div>`;
   $('#pending').checked = !!filter.pending;
+  $('#skipOptional').checked = !!filter.skipOptional;
   const syncSources = () => {
     const picked = $$('#sourcePicker input[name="source"]:checked').map(el => el.value);
     filter.source = picked;
@@ -389,7 +394,7 @@ function renderQuiz() {
   $('.filters').onchange = () => {
     Object.assign(filter, {
       chapter: $('#chapter').value, category: $('#category').value, source: syncSources(),
-      kind: $('#kind').value, pending: $('#pending').checked,
+      kind: $('#kind').value, pending: $('#pending').checked, skipOptional: $('#skipOptional').checked,
     });
     buildDeck();
     showQuestion();
@@ -482,6 +487,7 @@ function row(q, wrong = false) {
   return `<details class="row" data-question="${q.id}">
     <summary><span class="rowStatus">${statusLabel(q.id)}</span><span class="chip">${types[q.type]}</span>
       <small>${escape(q.sourceLabel)}</small>
+      ${q.optionalSkip ? '<span class="prio-pill prio-off">今年不考 · 可跳过</span>' : ''}
       ${wrong ? `<b class="bad times">错 ${state.wrongMap[q.id]} 次</b>` : ''}
       <span class="preview">${rich(q.prompt)}</span>
     </summary>
