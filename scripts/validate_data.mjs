@@ -5,7 +5,8 @@ const diagrams = new Set([
   'von_neumann', 'greedy_intervals', 'conv_2x2', 'lenet_arch', 'overfitting_curve',
   'logic_gate_circuit', 'mlp_forward_graph',
 ]);
-const sources = ['official_sample', 'class_quiz', 'pdf_exercise', 'pdf_selftest', 'past_exam', 'expanded'];
+const mocks = ['mock_1', 'mock_2', 'mock_3'];
+const sources = ['official_sample', 'class_quiz', 'pdf_exercise', 'pdf_selftest', 'past_exam', 'expanded', ...mocks];
 const categories = ['choice', 'short', 'coding', 'comprehensive'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const errors = [];
@@ -30,6 +31,15 @@ function index(items, label) {
 }
 function checkDiagram(item) {
   if ('diagramId' in item) check(diagrams.has(item.diagramId), item.id + ' 未知图解 ' + item.diagramId);
+}
+
+function checkProse(value, path) {
+  if (typeof value === 'string') {
+    // Inline Python expressions such as `x**2` are valid.
+    check(!value.replace(/`[^`\n]*`/g, '').includes('**'), path + ' 含 Markdown 粗体标记');
+  } else if (value && typeof value === 'object') {
+    for (const [key, part] of Object.entries(value)) checkProse(part, path + '.' + key);
+  }
 }
 
 function validateChoices(q) {
@@ -68,6 +78,16 @@ function validate(course) {
   let excludedPointCount = 0;
   for (const point of points.values()) {
     checkDiagram(point);
+    checkProse(point, point.id);
+    if (!point.excludedFromExam) {
+      check(nonempty(point.intuition) && Array.isArray(point.summary) &&
+        point.summary.length && point.summary.every(nonempty), point.id + ' 缺少直观讲解或要点');
+      const terms = point.glossary;
+      check(Array.isArray(terms) && terms.length >= 3 && terms.length <= 6 &&
+        terms.every(entry => nonempty(entry?.term) && nonempty(entry.explain)) &&
+        new Set(terms.map(entry => entry.term.trim())).size === terms.length,
+        point.id + ' glossary 应含 3–6 个不同的非空术语及解释');
+    }
     const validWeight = typeof point.examWeight === 'number' && Number.isFinite(point.examWeight) &&
       (point.excludedFromExam ? point.examWeight === 0 : point.examWeight > 0);
     check(validWeight, point.id + (point.excludedFromExam ? ' 不考知识点 examWeight 应为 0' : ' examWeight 应为正数'));
@@ -95,6 +115,7 @@ function validate(course) {
     check(nonempty(q.prompt) && nonempty(q.explanation), q.id + ' 缺少题干或解析');
     if (sources.includes(q.source)) counts[q.source]++;
     else errors.push(q.id + ' 未知来源 ' + q.source);
+    if (mocks.includes(q.source)) check(!excludedChapters.has(q.chapterId), q.id + ' 模拟题不能归入不考章节');
     if (categories.includes(q.examCategory)) sections[q.examCategory]++;
     else errors.push(q.id + ' 未知考试板块 examCategory ' + q.examCategory);
     switch (q.type) {
@@ -128,15 +149,27 @@ function validate(course) {
     points.size + ' 个知识点（必考 ' + (points.size - excludedPointCount) + '，不考 ' + excludedPointCount + '）· 总题数 ' +
     questions.size + '（必考 ' + examQuestionCount + '）· 必考权重合计 ' + weightSum.toFixed(1) + '%');
   console.log('官方样卷 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz);
+  console.log(mocks.map((key,i) => '模拟卷' + '一二三'[i] + ' ' + counts[key]).join(' · '));
   console.log('PDF 原题 ' + pdf + '（练习 ' + counts.pdf_exercise + '，自测 ' + counts.pdf_selftest +
     '）· 2026 深圳真题 ' + counts.past_exam + ' · 扩展题 ' + counts.expanded + ' · Python 教程 ' + tutorials);
   console.log('选择题 ' + sections.choice + ' · 简答题 ' + sections.short +
     ' · 编程题 ' + sections.coding + ' · 综合/AI ' + sections.comprehensive);
   if (course.id === 'computational-thinking-ai') {
-    check(chapters.size === 14 && [...chapters].every(id => id >= 1 && id <= 14), 'V2 应包含第 1–14 章');
-    check(points.size === 41 && questions.size === 176, 'V2 应有 41 个知识点和 176 道题');
+    check(chapters.size === 14 && [...chapters].every(id => id >= 1 && id <= 14), 'V3 应包含第 1–14 章');
+    check(excludedChapters.size === 2 && excludedChapters.has(8) && excludedChapters.has(12),
+      'V3 仅第 8、12 章不考');
+    check(points.size === 41 && excludedPointCount === 5, 'V3 应有 41 个知识点，其中必考 36 个');
+    check(questions.size === 248 && examQuestionCount === 231, 'V3 应有 248 道题，其中必考 231 道');
+    for (const key of mocks) {
+      const paper = bank.questions.filter(q => q.source === key);
+      check(paper.length === 24, key + ' 应有 24 题');
+      for (const [section, count] of Object.entries({ choice:15, short:4, coding:3, comprehensive:2 })) {
+        check(paper.filter(q => q.examCategory === section).length === count,
+          key + ' 的 ' + section + ' 应有 ' + count + ' 题');
+      }
+    }
     check(counts.official_sample === 23 && counts.class_quiz === 39 && pdf === 40 &&
-      counts.past_exam === 3 && counts.expanded === 71, 'V2 各来源题量与规范不符');
+      counts.past_exam === 3 && counts.expanded === 71, 'V3 各来源题量与规范不符');
   }
 }
 
