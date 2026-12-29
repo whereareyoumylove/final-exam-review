@@ -369,18 +369,19 @@ function start(filterOptions = {}, target) {
 }
 
 function renderQuiz() {
+  const hasOptional = questions.some(q => q.optionalSkip);
   content.innerHTML = `<div class="filters">
     ${chapterSelect('chapter', filter.chapter, '全部必考章节')}
     ${filterSelect('category', '考试板块', categories)}
     ${sourcePickerHtml()}
     ${filterSelect('kind', '题型', types)}
     <label><input id="pending" type="checkbox">仅未掌握</label>
-    <label><input id="skipOptional" type="checkbox">跳过可选/非考题</label>
+    ${hasOptional ? '<label><input id="skipOptional" type="checkbox">跳过可选/非考题</label>' : ''}
     <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>乱序</button>
     ${filter.label ? `<button id="remove" class="chip">${escape(filter.label)}　×</button>` : ''}
     </div><div class="layout"><div id="task" class="card"></div><aside class="card"></aside></div>`;
   $('#pending').checked = !!filter.pending;
-  $('#skipOptional').checked = !!filter.skipOptional;
+  if (hasOptional) $('#skipOptional').checked = !!filter.skipOptional;
   const syncSources = () => {
     const picked = $$('#sourcePicker input[name="source"]:checked').map(el => el.value);
     filter.source = picked;
@@ -394,7 +395,8 @@ function renderQuiz() {
   $('.filters').onchange = () => {
     Object.assign(filter, {
       chapter: $('#chapter').value, category: $('#category').value, source: syncSources(),
-      kind: $('#kind').value, pending: $('#pending').checked, skipOptional: $('#skipOptional').checked,
+      kind: $('#kind').value, pending: $('#pending').checked,
+      skipOptional: !!$('#skipOptional')?.checked,
     });
     buildDeck();
     showQuestion();
