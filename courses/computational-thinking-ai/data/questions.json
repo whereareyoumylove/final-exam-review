@@ -5164,6 +5164,2419 @@
       "prompt": "（课件思考大题）结合 Transformer 与大语言模型的工作原理，回答：(1) 生成式 AI 与传统搜索引擎（如百度/Google）的根本区别是什么？(2) 为什么大模型有时会“说得很像真的，但其实错了”（幻觉）？(3) 使用大模型辅助学习时，为什么基础能力反而更重要？",
       "answer": "(1) 搜索引擎是在索引库中检索已有网页原文，大模型则基于训练学到的统计规律按概率逐 Token 现编生成内容；(2) 因按上下文概率预测最像人话的下一个词而非查验事实真伪，易产生幻觉；(3) 只有具备扎实基础能力，才能写出高质量 Prompt、辨别幻觉错误并对结果把关验证。",
       "explanation": "答题可按三点展开：\n1. 本质区别：搜索引擎 = 检索匹配已有文档；大语言模型 = 经 Token 词嵌入与自注意力理解上下文后，按概率逐词预测生成（Prompt → Model → Completion）。\n2. 幻觉成因：生成目标是“语言上高度连贯合理”而非“查证权威数据库”，且受采样随机性/Temperature 影响，容易一本正经地编造事实。\n3. 基础能力价值：需要用专业知识设计提示词、校验推理步骤和代码正确性，否则会被错误输出误导。"
+    },
+    {
+      "id": "q-m1-1",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#1",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "计算思维"
+      ],
+      "prompt": "下列关于计算思维的理解，最符合本课程观点的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "计算思维就是编写程序，只有计算机专业学生需要学习"
+        },
+        {
+          "key": "B",
+          "text": "计算思维是运用计算机科学的基础概念进行问题求解、系统设计以及人类行为理解等涵盖计算机科学之广度的一系列思维活动"
+        },
+        {
+          "key": "C",
+          "text": "计算思维的核心是记住尽可能多的 Python 语法规则"
+        },
+        {
+          "key": "D",
+          "text": "计算思维只适用于数值计算，不适用于人文社科问题"
+        }
+      ],
+      "answer": "B",
+      "explanation": "计算思维是涵盖计算机科学之广度的一系列思维活动，核心是抽象、自动化与问题求解，不等于编程；它面向所有专业，也不局限于数值问题。",
+      "pitfall": "计算思维不是单纯的编程语法，也不是计算机专业专属，而是涵盖抽象、自动化与问题求解的普适思维。"
+    },
+    {
+      "id": "q-m1-2",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#2",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "补码"
+      ],
+      "prompt": "若用 8 位二进制补码表示整数，则十进制数 −45 的补码是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "1010 1101"
+        },
+        {
+          "key": "B",
+          "text": "1101 0010"
+        },
+        {
+          "key": "C",
+          "text": "1101 0011"
+        },
+        {
+          "key": "D",
+          "text": "0010 1101"
+        }
+      ],
+      "answer": "C",
+      "explanation": "45 的 8 位二进制为 0010 1101；按位取反得 1101 0010，再加 1 得 1101 0011。",
+      "pitfall": "求负数补码务必“先写正数原码 → 按位取反 → 末位加 1”，别漏掉最后一步加 1（B 项是反码）。"
+    },
+    {
+      "id": "q-m1-3",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#3",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "冯诺依曼"
+      ],
+      "prompt": "冯·诺依曼计算机中，控制器根据程序计数器（PC）指向的单元取出指令，经译码后发出控制信号。下列说法错误的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "指令由操作码和地址码组成"
+        },
+        {
+          "key": "B",
+          "text": "CPU 包含运算器和控制器"
+        },
+        {
+          "key": "C",
+          "text": "指令和数据都以二进制形式存放在存储器中"
+        },
+        {
+          "key": "D",
+          "text": "程序执行时，指令和数据必须分别存放在两个不同的存储器中"
+        }
+      ],
+      "answer": "D",
+      "explanation": "冯·诺依曼计算机采用“存储程序”思想，指令和数据可以存放在同一个存储器中，由控制器按执行阶段区分。",
+      "pitfall": "冯·诺依曼结构的核心是“指令和数据同等存放在同一存储器中”（按执行阶段区分），分开存放是哈佛结构。"
+    },
+    {
+      "id": "q-m1-4",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#4",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "CPU时间",
+        "CPI"
+      ],
+      "prompt": "某程序在 CPU 上运行，时钟频率为 2 GHz，一条指令平均需要 4 个时钟周期，该程序共有 2×10⁸ 条指令（忽略 I/O 等待）。该程序的 CPU 执行时间约为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.1 s"
+        },
+        {
+          "key": "B",
+          "text": "0.2 s"
+        },
+        {
+          "key": "C",
+          "text": "0.4 s"
+        },
+        {
+          "key": "D",
+          "text": "0.8 s"
+        }
+      ],
+      "answer": "C",
+      "explanation": "每条指令耗时 4/(2×10⁹) s，故总时间 = 2×10⁸×4/(2×10⁹) = 0.4 s。也可用“CPU 时间 = 指令条数×CPI/时钟频率”计算。",
+      "pitfall": "公式：CPU 执行时间 = 指令条数 × CPI / 时钟频率；注意 1 GHz = 10^9 Hz，单位换算别错位。"
+    },
+    {
+      "id": "q-m1-5",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#5",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "编译与解释"
+      ],
+      "prompt": "下列关于编译方式和解释方式的说法，正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "编译方式逐条翻译并立即执行源程序，不生成目标程序"
+        },
+        {
+          "key": "B",
+          "text": "解释方式先把整份源程序翻译成目标程序，再链接成可执行文件"
+        },
+        {
+          "key": "C",
+          "text": "编译方式先生成目标程序，通常需要链接后形成可执行文件；解释方式通常边翻译边执行"
+        },
+        {
+          "key": "D",
+          "text": "Python 程序只能解释执行，不能先编译为字节码"
+        }
+      ],
+      "answer": "C",
+      "explanation": "编译方式先翻译为机器级目标程序，再经链接形成可执行文件；解释方式通常逐句翻译并执行，不单独生成目标程序。CPython 会先把源程序编译为字节码，再由 Python 虚拟机解释执行。",
+      "pitfall": "CPython 会先将源码编译为字节码（.pyc），再由虚拟机解释执行，并非“不能先编译为字节码”。"
+    },
+    {
+      "id": "q-m1-6",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#6",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "递归与迭代"
+      ],
+      "prompt": "某递归函数定义为 f(0)=1，f(n)=3f(n−1)+1（n≥1）。若改用迭代实现 f(4)，下列计算结果和实现方式均正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "40；只能递归，不能改写为迭代"
+        },
+        {
+          "key": "B",
+          "text": "121；可从 f(0) 出发循环递推 4 次"
+        },
+        {
+          "key": "C",
+          "text": "121；可从 f(4) 出发正向循环到 f(0)"
+        },
+        {
+          "key": "D",
+          "text": "364；可从 f(0) 出发循环递推 4 次"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由 f(0)=1 依次得 f(1)=4、f(2)=13、f(3)=40、f(4)=121。迭代可从已知基础 f(0) 出发，用循环由前向后逐步计算。",
+      "pitfall": "别漏算最后一步 f(4)=3×40+1=121；迭代是从已知初值 f(0) 正向递推到 f(4)。"
+    },
+    {
+      "id": "q-m1-7",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#7",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "Python运算符"
+      ],
+      "prompt": "下列 Python 表达式中，结果为浮点数 3.0 的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 / 2"
+        },
+        {
+          "key": "B",
+          "text": "6 // 2"
+        },
+        {
+          "key": "C",
+          "text": "6 % 2"
+        },
+        {
+          "key": "D",
+          "text": "2 ** 2"
+        }
+      ],
+      "answer": "A",
+      "explanation": "“/”执行真除法，6/2 的结果为 3.0；“//”是整除，6//2 为 3；6%2 为 0；2**2 为 4，均为整数。",
+      "pitfall": "Python 3 中单斜杠 `/` 永远返回浮点数（即使整除也是 3.0），双斜杠 `//` 才是整除。"
+    },
+    {
+      "id": "q-m1-8",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#8",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "循环",
+        "continue"
+      ],
+      "prompt": "执行下列程序，输出结果是（　）。",
+      "codeSnippet": "s = 0\nfor i in range(1, 10, 2):\n    if i % 3 == 0:\n        continue\n    s += i\nprint(s)",
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "13"
+        },
+        {
+          "key": "C",
+          "text": "16"
+        },
+        {
+          "key": "D",
+          "text": "25"
+        }
+      ],
+      "answer": "B",
+      "explanation": "i 依次取 1、3、5、7、9。遇到 3 和 9 时执行 continue 跳过，故 s=1+5+7=13。",
+      "pitfall": "`range(1, 10, 2)` 依次生成 1, 3, 5, 7, 9（不含 10）；注意 3 和 9 都能被 3 整除被 `continue` 跳过。",
+      "pythonTutorial": {
+        "title": "模拟卷一 选择#8：range 步长与 continue 跳过追踪",
+        "goal": "运行原题代码并逐轮打印变量 i 和累加和 s 的变化过程。",
+        "code": "s = 0\nfor i in range(1, 10, 2):\n    if i % 3 == 0:\n        print(f'i={i} 被 3 整除，continue 跳过')\n        continue\n    s += i\n    print(f'i={i} 累加后 s={s}')\nprint('最终输出:', s)",
+        "trace": [
+          "range(1, 10, 2) 生成序列：1, 3, 5, 7, 9",
+          "i=1: 1%3!=0 -> s=1；i=3: 3%3==0 -> 跳过",
+          "i=5: s=6；i=7: s=13；i=9: 9%3==0 -> 跳过",
+          "循环结束输出 13"
+        ],
+        "keyTakeaway": "遇到 continue 立刻跳过本轮剩余语句进入下一轮；看清 range 上界不包含 10。"
+      }
+    },
+    {
+      "id": "q-m1-9",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#9",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "字符串切片"
+      ],
+      "prompt": "已知 s='HIT2026WH'，执行 print(s[2:7] + s[-2:]) 后输出（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "T2026"
+        },
+        {
+          "key": "B",
+          "text": "T2026W"
+        },
+        {
+          "key": "C",
+          "text": "T2026WH"
+        },
+        {
+          "key": "D",
+          "text": "T2026HW"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正向索引从 0 开始，s[2:7] 取下标 2～6，即 'T2026'；s[-2:] 取最后两个字符 'WH'，连接得 'T2026WH'。",
+      "pitfall": "切片左闭右开：`s[2:7]` 取下标 2,3,4,5,6 共 5 个字符，不包含下标 7；`s[-2:]` 取倒数第 2 个到末尾。"
+    },
+    {
+      "id": "q-m1-10",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#10",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "列表引用",
+        "浅拷贝"
+      ],
+      "prompt": "执行下列程序后，输出结果是（　）。",
+      "codeSnippet": "a = [1, 2, 3]\nb = a\nb.append(4)\na = a + [5]\nprint(a, b)",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 2, 3, 4, 5] [1, 2, 3, 4, 5]"
+        },
+        {
+          "key": "B",
+          "text": "[1, 2, 3, 4, 5] [1, 2, 3, 4]"
+        },
+        {
+          "key": "C",
+          "text": "[1, 2, 3, 4] [1, 2, 3, 4, 5]"
+        },
+        {
+          "key": "D",
+          "text": "[1, 2, 3, 4] [1, 2, 3, 4]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "b=a 使 a、b 指向同一个列表，b.append(4) 会同时改变该列表；a=a+[5] 生成新列表并让 a 指向新对象，b 仍指向原列表。",
+      "pitfall": "`b.append(4)` 是原地修改（a、b 同步变化）；`a = a + [5]` 会创建新列表对象并重绑变量 a，不影响 b。",
+      "pythonTutorial": {
+        "title": "模拟卷一 选择#10：列表原地修改 vs 新建对象重绑定",
+        "goal": "对比 b.append(4) 与 a = a + [5] 对变量引用关系的不同影响。",
+        "code": "a = [1, 2, 3]\nb = a\nprint('初始 id 是否相同:', id(a) == id(b))\nb.append(4)          # 原地修改同一列表对象\nprint('append 后:', a, b, 'id相同:', id(a) == id(b))\na = a + [5]          # 生成新列表对象并让 a 重新指向它\nprint('最终输出:', a, b, 'id相同:', id(a) == id(b))",
+        "trace": [
+          "b = a 让 a 和 b 指向内存中的同一个列表 [1, 2, 3]",
+          "b.append(4) 原地修改该列表，a 和 b 都变为 [1, 2, 3, 4]",
+          "a = a + [5] 创建新列表 [1, 2, 3, 4, 5] 赋给 a，b 仍指向 [1, 2, 3, 4]"
+        ],
+        "keyTakeaway": "列表方法 append/extend/sort 是原地修改，而 `a = a + [...]` 会创建新对象断开共享引用。"
+      }
+    },
+    {
+      "id": "q-m1-11",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#11",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "字典",
+        "get"
+      ],
+      "prompt": "下列 Python 代码执行后，输出的结果是（　）。",
+      "codeSnippet": "d = {'a': 1, 'b': 2, 'a': 3}\nd['c'] = d.get('b', 0) + d.get('x', 5)\nprint(len(d), d['a'], d['c'])",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 3 7"
+        },
+        {
+          "key": "B",
+          "text": "3 1 7"
+        },
+        {
+          "key": "C",
+          "text": "4 3 7"
+        },
+        {
+          "key": "D",
+          "text": "3 3 5"
+        }
+      ],
+      "answer": "A",
+      "explanation": "字典中同名键后者覆盖前者，故 'a' 的值为 3，字典共有 a、b、c 三个键；d.get('b',0)=2，d.get('x',5)=5，因此 d['c']=7。",
+      "pitfall": "字典字面量中重复键后者覆盖前者（'a' 最终为 3，不增加长度）；`d.get(key, default)` 键不存在时返回默认值。",
+      "pythonTutorial": {
+        "title": "模拟卷一 选择#11：字典键覆盖与 dict.get() 默认值",
+        "goal": "验证重复键覆盖规则以及 get() 查询不存在键时的返回值。",
+        "code": "d = {'a': 1, 'b': 2, 'a': 3}\nprint('初始化后字典:', d)\nd['c'] = d.get('b', 0) + d.get('x', 5)\nprint('最终输出:', len(d), d['a'], d['c'])",
+        "trace": [
+          "字面量中 'a' 出现两次，后者 3 覆盖前者 1，得到 {'a': 3, 'b': 2}",
+          "d.get('b', 0) 返回 2；'x' 不在字典中，d.get('x', 5) 返回默认值 5",
+          "d['c'] = 2 + 5 = 7，此时 len(d)=3，输出 3 3 7"
+        ],
+        "keyTakeaway": "字典键唯一，重复定义时后者覆盖前者；`d.get(k, default)` 安全取值不抛 KeyError。"
+      }
+    },
+    {
+      "id": "q-m1-12",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#12",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "AI历史",
+        "图灵测试"
+      ],
+      "prompt": "关于人工智能，下列说法正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "图灵测试要求测试者直接分析机器的内部程序是否具有意识"
+        },
+        {
+          "key": "B",
+          "text": "“人工智能”一词在 1956 年达特茅斯会议上被正式提出"
+        },
+        {
+          "key": "C",
+          "text": "强人工智能已经在所有领域全面超越人类"
+        },
+        {
+          "key": "D",
+          "text": "人工智能只能使用符号推理，不能使用数据驱动方法"
+        }
+      ],
+      "answer": "B",
+      "explanation": "1956 年达特茅斯会议正式提出“人工智能”一词；图灵测试通过对话行为判断机器能否表现出智能，不检查内部程序；现代人工智能兼有符号推理与数据驱动方法。",
+      "pitfall": "1956 年达特茅斯会议提出“人工智能”；图灵测试看外在对话行为表现，不剖析内部代码。"
+    },
+    {
+      "id": "q-m1-13",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#13",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "混淆矩阵",
+        "召回率"
+      ],
+      "prompt": "某二分类模型在 100 个样本上的预测结果如下：真正例 TP=30，假正例 FP=10，真反例 TN=40，假反例 FN=20。该模型的准确率和召回率分别是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "70%，75%"
+        },
+        {
+          "key": "B",
+          "text": "70%，60%"
+        },
+        {
+          "key": "C",
+          "text": "60%，70%"
+        },
+        {
+          "key": "D",
+          "text": "75%，60%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "准确率=(TP+TN)/(TP+FP+TN+FN)=70/100=70%；召回率=TP/(TP+FN)=30/50=60%。精确率=TP/(TP+FP)=30/40=75%，不是召回率。",
+      "pitfall": "别把精确率 TP/(TP+FP)=75% 和召回率 TP/(TP+FN)=60% 搞混！召回率分母是“实际为正” TP+FN。"
+    },
+    {
+      "id": "q-m1-14",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#14",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "CNN参数量",
+        "输出尺寸"
+      ],
+      "prompt": "在卷积神经网络中，若输入特征图为 32×32×3，使用 8 个 5×5 的卷积核（步幅 1，无填充，每个卷积核含 1 个偏置），则输出特征图的大小和该卷积层的参数总数分别是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "28×28×8，608"
+        },
+        {
+          "key": "B",
+          "text": "28×28×8，600"
+        },
+        {
+          "key": "C",
+          "text": "30×30×8，608"
+        },
+        {
+          "key": "D",
+          "text": "28×28×3，608"
+        }
+      ],
+      "answer": "A",
+      "explanation": "输出边长=(32−5)/1+1=28，输出通道数等于卷积核个数 8；每个卷积核参数量为 5×5×3+1=76，总参数量为 8×76=608。",
+      "pitfall": "多通道输入每个卷积核都要覆盖全部输入通道（5×5×3），且别漏加每个卷积核的 1 个偏置（+1）。"
+    },
+    {
+      "id": "q-m1-15",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 选择#15",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "大模型",
+        "幻觉"
+      ],
+      "prompt": "大模型在回答事实性问题时，可能生成语句通顺但不符合事实的内容，这种现象通常称为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "过拟合"
+        },
+        {
+          "key": "B",
+          "text": "幻觉"
+        },
+        {
+          "key": "C",
+          "text": "欠拟合"
+        },
+        {
+          "key": "D",
+          "text": "梯度消失"
+        }
+      ],
+      "answer": "B",
+      "explanation": "大模型生成看似合理但与事实不符的内容称为“幻觉”。它可能源于训练语料错误、知识过时或模型在不确定时仍进行补全。",
+      "pitfall": "“幻觉”（Hallucination）指生成流畅但违背事实的内容，区别于训练集拟合过度的“过拟合”。"
+    },
+    {
+      "id": "q-m1-16",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 简答#16 (5分)",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "图像数字化",
+        "存储计算"
+      ],
+      "prompt": "一幅未压缩的 BMP 图像，分辨率为 1920×1080，采用 24 位真彩色。请计算：\n（1）每个像素占用多少字节？\n（2）该图像的数据量约为多少 MB？（1 MB=1024×1024 B，结果保留两位小数）\n（3）若改为 256 色图像，像素深度至少应为多少位？数据量约为原来的几分之几？",
+      "answer": "（1）24 位 ÷ 8 = 3 字节/像素。\n（2）数据量 = 1920×1080×3 B = 6 220 800 B；6 220 800 ÷ (1024×1024) ≈ 5.93 MB。\n（3）256=2⁸，故至少需要 8 位；数据量为原来的 8/24=1/3。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）24 位 ÷ 8 = 3 字节/像素。\n（2）数据量 = 1920×1080×3 B = 6 220 800 B；6 220 800 ÷ (1024×1024) ≈ 5.93 MB。",
+      "pitfall": "注意 24 位 = 3 字节（不是 24 字节），且 1 MB = 1024×1024 B（不是 10^6 B）。"
+    },
+    {
+      "id": "q-m1-17",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 简答#17 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "递归与迭代",
+        "系统栈"
+      ],
+      "prompt": "阅读下列递归函数，回答问题：\n（1）写出 f(4) 的返回值，并说明递归调用时系统用什么结构保存返回地址和临时数据。\n（2）写出计算 f(n) 的迭代函数 f_iter(n)，要求不使用递归。\n（3）从执行方向和内存开销两方面，说明该问题中递归与迭代的主要差异。",
+      "codeSnippet": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)",
+      "answer": "（1）f(4)=4+3+2+1+0=10。递归调用使用系统栈（堆栈）保存返回地址、参数和临时结果，遵循后进先出。\n（2）迭代函数示例：\n（3）递归先由后向前代入到递归基础 f(0)，再由前向后返回计算；迭代直接从已知初值出发，由前向后循环递推。本问题中递归栈深度为 O(n)，迭代只使用若干变量，空间开销为 O(1)。\n参考代码：\ndef f_iter(n):\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    return s",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）f(4)=4+3+2+1+0=10。递归调用使用系统栈（堆栈）保存返回地址、参数和临时结果，遵循后进先出。\n（2）迭代函数示例：",
+      "pitfall": "答题需点出“系统栈（后进先出）”、递归 O(n) 空间 vs 迭代 O(1) 空间以及执行方向差异。",
+      "pythonTutorial": {
+        "title": "模拟卷一 简答#17：递归求和 f(n) 与迭代版 f_iter(n) 对照",
+        "goal": "对比递归写法与 O(1) 空间的迭代写法，验证两者结果完全一致。",
+        "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\n\ndef f_iter(n):\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    return s\n\nprint('递归 f(4) =', f(4))\nprint('迭代 f_iter(4) =', f_iter(4))",
+        "trace": [
+          "递归：f(4)=4+f(3)=4+3+f(2)=4+3+2+f(1)=4+3+2+1+f(0)=10，调用栈深度 O(n)",
+          "迭代：s 从 0 出发依次加 1,2,3,4 得 10，只占常数个变量空间 O(1)"
+        ],
+        "keyTakeaway": "手写迭代版本时牢记 `range(1, n + 1)` 的 `+ 1`，确保把 n 自己加进去。"
+      }
+    },
+    {
+      "id": "q-m1-18",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-4",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 简答#18 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "CNN",
+        "池化",
+        "过拟合"
+      ],
+      "prompt": "某图像分类任务使用卷积神经网络。请回答：\n（1）卷积层与全连接层相比，在连接方式和参数数量上各有什么特点？\n（2）池化层的主要作用有哪些？\n（3）若训练集准确率很高、验证集准确率明显偏低，给出两种缓解措施。",
+      "answer": "（1）卷积层采用局部连接和权值共享：每个输出只与输入的一个局部区域相连，同一个卷积核在不同空间位置共用同一组权重，因此参数量远小于全连接层，并能保留图像的空间结构；全连接层每个神经元与上一层的所有神经元相连，参数多，不利用空间局部性。\n（2）池化层对特征图下采样，减小特征图尺寸和后续计算量；减少参数量并降低过拟合风险；扩大感受野；增强模型对图像小幅平移的鲁棒性。\n（3）存在过拟合。可增加训练数据或做数据增强；使用 Dropout、L2 正则化、批归一化；减小网络规模；根据验证集表现早停。答出任意两条即可。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）卷积层采用局部连接和权值共享：每个输出只与输入的一个局部区域相连，同一个卷积核在不同空间位置共用同一组权重，因此参数量远小于全连接层，并能保留图像的空间结构；全连接层每个神经元与上一层的所有神经元相连，参数多，不利用空间局部性。\n（2）池化层对特征图下采样，减小特征图尺寸和后续计算量；减少参数量并降低过拟合风险；扩大感受野；增强模型对图像小幅平移的鲁棒性。",
+      "pitfall": "训练准确率高但验证集明显偏低即典型过拟合；卷积层两大核心特点必写“局部连接”和“权值共享”。"
+    },
+    {
+      "id": "q-m1-19",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 简答#19 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "Prompt四要素",
+        "思维链"
+      ],
+      "prompt": "某同学想用大模型完成“把一段课程介绍改写成 100 字以内的海报文案”的任务，但他输入的提示词只有一句：“帮我写个课程介绍。”结果输出冗长、重点不突出。请回答：\n（1）指出该提示词缺少标准 Prompt 的哪些要素。\n（2）按“任务说明、问题/输入、上下文、输出格式”四个要素，改写这条提示词（不必真实调用模型）。\n（3）说明思维链提示适合什么类型的任务，并判断它是否适合本题的文案改写任务。",
+      "answer": "（1）缺少明确的任务说明（是“改写”而不是泛泛介绍）、具体的输入内容、目标受众和课程特色等上下文，以及字数、语气、结构等输出格式要求。提示过于模糊，模型只能猜测用户意图。\n（2）示例：任务——把下面的课程介绍改写成海报文案；输入——（粘贴课程介绍原文）；上下文——面向大一新生，突出课程与信息技术的关联和趣味性；输出——100 字以内，包含一句标题和三条卖点，语言简洁、有吸引力。\n（3）思维链提示通过展示或要求中间推理步骤，适合数学计算、多步逻辑推理等复杂任务；本题属于创意文案改写，重在语言风格和受众适配，不需要显式推理链，强行要求“逐步思考”反而可能使输出冗长，因此不是典型适用场景。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）缺少明确的任务说明（是“改写”而不是泛泛介绍）、具体的输入内容、目标受众和课程特色等上下文，以及字数、语气、结构等输出格式要求。提示过于模糊，模型只能猜测用户意图。\n（2）示例：任务——把下面的课程介绍改写成海报文案；输入——（粘贴课程介绍原文）；上下文——面向大一新生，突出课程与信息技术的关联和趣味性；输出——100 字以内，包含一句标题和三条卖点，语言简洁、有吸引力。",
+      "pitfall": "标准 Prompt 四要素：任务说明、问题/输入、上下文、输出格式；思维链（CoT）适合多步逻辑/数学推理，而非简短文案改写。"
+    },
+    {
+      "id": "q-m1-20",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 编程#20 (10分)",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷一",
+        "30分编程",
+        "循环拆位"
+      ],
+      "prompt": "编写程序：输入一个正整数 n（n≥1），输出它的位数、各位数字之和以及最大数字。例如输入 2026，输出：\n位数：4\n各位数字之和：10\n最大数字：6\n要求：使用循环逐位处理，不能把整数整体转成字符串后直接求 max。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：正确读入整数（1 分）；用 n%10 取个位、n//10 去掉个位（2 分）；正确统计位数与数字和（3 分）；正确更新最大数字（2 分）；循环结束条件和输出正确（2 分）。",
+      "explanation": "评分要点：正确读入整数（1 分）；用 n%10 取个位、n//10 去掉个位（2 分）；正确统计位数与数字和（3 分）；正确更新最大数字（2 分）；循环结束条件和输出正确（2 分）。\n说明：初值 max_digit=0 对正整数成立；每轮先取余再整除，直到 n 变为 0。",
+      "pitfall": "题目明确禁止转字符串求 max，必须用 `while n > 0:` 配合 `n % 10` 取个位与 `n //= 10` 去掉个位。",
+      "pythonTutorial": {
+        "title": "模拟卷一 编程#20：循环逐位统计正整数位数、各位和与最大数字",
+        "goal": "掌握不转字符串的整数拆位标准满分模板（% 10 取个位，//= 10 去个位）。",
+        "code": "def analyze_digits(n):\n    # 考试手写时直接 n = int(input('请输入一个正整数：'))\n    count = 0\n    total = 0\n    max_digit = 0\n    while n > 0:\n        d = n % 10\n        count += 1\n        total += d\n        if d > max_digit:\n            max_digit = d\n        n //= 10\n    print('位数：', count)\n    print('各位数字之和：', total)\n    print('最大数字：', max_digit)\n\nanalyze_digits(2026)",
+        "trace": [
+          "第1轮: d=6 -> count=1, total=6, max_digit=6, n=202",
+          "第2轮: d=2 -> count=2, total=8, max_digit=6, n=20",
+          "第3轮: d=0 -> count=3, total=8, max_digit=6, n=2",
+          "第4轮: d=2 -> count=4, total=10, max_digit=6, n=0 循环结束"
+        ],
+        "keyTakeaway": "整数拆位万能公式：`while n > 0: d = n % 10; ...; n //= 10`。"
+      }
+    },
+    {
+      "id": "q-m1-21",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 编程#21 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "30分编程",
+        "凯撒加密",
+        "ord/chr"
+      ],
+      "prompt": "编写程序实现“凯撒加密”：输入一行只含英文字母、数字、空格和标点的字符串，以及整数 k（1≤k≤25）。将每个英文字母向后循环移动 k 位（z 后回到 a，Z 后回到 A），其他字符保持不变，输出加密后的字符串。例如输入：\nHello, 2026!\n3\n输出：\nKhoor, 2026!\n要求：使用字符遍历、ord 和 chr 完成，不使用 str.translate 等直接加密函数。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：正确读入字符串和 k（1 分）；区分大小写字母与其他字符（3 分）；用 ord/chr 与模 26 实现循环移位（4 分）；非字母原样保留并正确输出（2 分）。",
+      "explanation": "评分要点：正确读入字符串和 k（1 分）；区分大小写字母与其他字符（3 分）；用 ord/chr 与模 26 实现循环移位（4 分）；非字母原样保留并正确输出（2 分）。\n易错点：不能对整串统一加 k 后直接 chr，否则 z、Z 之后的字符会落到非字母区间；大写与小写的基准 ord 值不同，需要分别处理。",
+      "pitfall": "大小写基准不同（`ord('a')` 与 `ord('A')`），必须先减去基准再 `(offset + k) % 26` 后加回基准，否则 z/Z 会越界。",
+      "pythonTutorial": {
+        "title": "模拟卷一 编程#21：凯撒加密（ord / chr 与模 26 循环移位）",
+        "goal": "掌握区分大小写英文字母、保留其他字符的循环移位加密模板。",
+        "code": "def caesar_encrypt(s, k):\n    # 考试时 s = input('请输入明文：'); k = int(input('请输入移动位数 k：'))\n    result = ''\n    for ch in s:\n        if 'a' <= ch <= 'z':\n            result += chr((ord(ch) - ord('a') + k) % 26 + ord('a'))\n        elif 'A' <= ch <= 'Z':\n            result += chr((ord(ch) - ord('A') + k) % 26 + ord('A'))\n        else:\n            result += ch\n    return result\n\nprint(caesar_encrypt('Hello, 2026!', 3))\nprint(caesar_encrypt('xyz XYZ!', 3))",
+        "trace": [
+          "'H' 在 'A'..'Z' 内：(72-65+3)%26 + 65 = 75 -> 'K'",
+          "'e','l','l','o' 分别后移 3 位得 'h','o','o','r'",
+          "逗号、空格、数字、感叹号走 else 分支原样保留，输出 'Khoor, 2026!'"
+        ],
+        "keyTakeaway": "字母循环移位必背：`chr((ord(ch) - base + k) % 26 + base)`，大小写基准分开写。"
+      }
+    },
+    {
+      "id": "q-m1-22",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 编程#22 (10分)",
+      "difficulty": 3,
+      "tags": [
+        "模拟卷一",
+        "30分编程",
+        "词频统计",
+        "字典排序"
+      ],
+      "prompt": "编写程序：输入一行英文句子（单词之间用空格分隔，可能含逗号、句号，大小写不统一），统计每个单词的出现次数（不区分大小写），然后：\n（1）按出现次数从高到低输出；次数相同时按单词字典序升序；\n（2）只输出出现次数不少于 2 的单词；\n（3）输出出现次数最多的单词及次数。\n示例输入：\nData science, data model, DATA and model.\n示例输出（格式可略有调整）：\ndata 3\nmodel 2\n最多：data 3\n要求：先清理标点并转为小写，再使用字典计数。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：清理标点并统一小写（2 分）；正确切分单词（1 分）；用字典累计次数（2 分）；按“次数降序、单词升序”排序（3 分）；筛选次数不少于 2 的单词并输出最多者（2 分）。",
+      "explanation": "评分要点：清理标点并统一小写（2 分）；正确切分单词（1 分）；用字典累计次数（2 分）；按“次数降序、单词升序”排序（3 分）；筛选次数不少于 2 的单词并输出最多者（2 分）。\n说明：用 (-count, word) 组成二元组后排序，可同时实现次数降序和字典序升序，不需要额外编写排序函数。示例中 data 出现 3 次，model 出现 2 次，其余单词只出现 1 次。",
+      "pitfall": "用 `(-count, word)` 二元组排序可一步完成“次数降序 + 字典序升序”；记得先清理标点再统一转小写。",
+      "pythonTutorial": {
+        "title": "模拟卷一 编程#22：英文句子去标点词频统计与双关键字排序",
+        "goal": "掌握“去标点转小写 → 字典计数 → (-count, word) 降序/字典序排序”的满分套路。",
+        "code": "def word_freq(line):\n    # 考试时 line = input('请输入英文句子：')\n    cleaned = ''\n    for ch in line:\n        if ch.isalpha():\n            cleaned += ch.lower()\n        else:\n            cleaned += ' '\n    words = cleaned.split()\n\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n\n    ranked = sorted((-count, word) for word, count in counts.items())\n    for neg_count, word in ranked:\n        count = -neg_count\n        if count >= 2:\n            print(word, count)\n\n    best_count = -ranked[0][0]\n    best_word = ranked[0][1]\n    print('最多：', best_word, best_count)\n\nword_freq('Data science, data model, DATA and model.')",
+        "trace": [
+          "清理标点转小写后 split 得到 ['data', 'science', 'data', 'model', 'data', 'and', 'model']",
+          "字典计数：{'data': 3, 'science': 1, 'model': 2, 'and': 1}",
+          "按 (-count, word) 排序：(-3,'data'), (-2,'model'), (-1,'and'), (-1,'science')",
+          "输出次数 >=2 的 data 3、model 2，以及 最多：data 3"
+        ],
+        "keyTakeaway": "用 `(-count, word)` 元组排序可无需写 lambda 即可实现“次数降序 + 字典序升序”。"
+      }
+    },
+    {
+      "id": "q-m1-23",
+      "chapterId": 11,
+      "knowledgePointId": "kp-11-1",
+      "type": "short_answer",
+      "examCategory": "comprehensive",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 综合#23 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "综合题",
+        "编译链接",
+        "操作系统"
+      ],
+      "prompt": "某程序员用 C 语言编写程序 hello.c，在电脑上经过预处理、编译、汇编、链接后得到 hello.exe。运行程序时，操作系统把 hello.exe 装入内存，CPU 反复执行指令，程序将一行文字输出到屏幕。请回答：\n（1）按“源程序—目标程序—可执行程序”的顺序，指出上述处理各阶段得到的文件类型，并说明编译与链接的作用。\n（2）从冯·诺依曼计算机角度看，hello.exe 运行时涉及的运算器、控制器、存储器、输入设备和输出设备各起什么作用？\n（3）写出 CPU 执行一条指令的基本过程。\n（4）程序输出完成后，它是否仍然占用内存？操作系统在程序运行过程中主要承担什么职责？",
+      "answer": "（1）hello.c 是源程序；汇编后得到目标程序（.o 或 .obj）；链接后得到可执行程序 hello.exe。编译负责把高级语言源程序翻译为机器级目标代码；链接负责把多个目标模块和库函数合并，解析符号与地址，形成可装入内存执行的完整程序。\n（2）运算器（ALU）完成算术与逻辑运算；控制器取指、译码并发出控制信号；存储器存放程序指令与数据；输入设备把用户命令或数据送入计算机；输出设备把结果显示或打印出来。五大部分通过总线等连接，协同完成程序执行。\n（3）基本过程：取指令（按 PC 从存储器读出指令到 IR，并更新 PC）→ 译码（分析操作码和地址码）→ 取操作数（按地址从寄存器或存储器读取）→ 执行（运算器运算或控制器操作）→ 写回结果并检查中断。可概括为“取指—译码—执行—写回”。\n（4）程序作为进程运行时需要占用内存；正常结束后由操作系统回收其地址空间，不再长期占用。操作系统的职责包括进程管理、存储管理、文件管理、设备管理和用户接口等，例如创建进程、分配内存、调度 CPU、完成 I/O 处理。",
+      "explanation": "说明：本题由课件中“高级语言程序经过编译、链接形成可执行程序并运行”的示例改编，综合考查第 3—5 讲。\n核对要点：按分问逐条写出关键术语、计算过程与结论。",
+      "pitfall": "别漏写“源程序→目标程序(.o/.obj)→可执行程序(.exe)”各阶段产物，以及 CPU 取指-译码-取操作数-执行-写回流程。"
+    },
+    {
+      "id": "q-m1-24",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "short_answer",
+      "examCategory": "comprehensive",
+      "source": "mock_1",
+      "sourceLabel": "模拟卷一 · 综合#24 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷一",
+        "综合题",
+        "线性回归",
+        "最小二乘"
+      ],
+      "prompt": "某学习小组研究“每周学习时长 x（小时）”与“考试成绩 y（分）”之间的关系，采集了 5 名学生的数据：\n表1　学习时长与成绩数据\n学生 | 学习时长 x（小时） | 成绩 y（分）\nA | 1 | 52\nB | 2 | 57\nC | 3 | 64\nD | 4 | 68\nE | 5 | 74\n假设用一元线性回归模型 y=ax+b 拟合这组数据。请回答：\n（1）写出最小二乘法的目标函数 L(a,b)，并计算 x̄、ȳ。\n（2）计算回归系数 a、b，写出回归方程。\n（3）计算 x=3 时的预测值与残差，并求 5 个样本的残差平方和 SSE；预测每周学习 6 小时的成绩。\n（4）能否据此认为“学习时间越长，成绩一定越高”？说明理由，并指出使用该模型时应注意的问题。",
+      "answer": "（1）L(a,b)=Σ(yᵢ−a xᵢ−b)²；x̄=(1+2+3+4+5)/5=3，ȳ=(52+57+64+68+74)/5=63。\n（2）Σxᵢyᵢ=1×52+2×57+3×64+4×68+5×74=1000；Σxᵢ²=1+4+9+16+25=55。a=(1000−5×3×63)/(55−5×9)=(1000−945)/10=5.5；b=63−5.5×3=46.5。回归方程为 ŷ=5.5x+46.5。\n（3）x=3 时预测值为 5.5×3+46.5=63，实际值为 64，残差为 64−63=1。5 个点的预测值依次为 52、57.5、63、68.5、74，残差依次为 0、−0.5、1、−0.5、0，故 SSE=0²+(−0.5)²+1²+(−0.5)²+0²=1.5。x=6 时预测值为 5.5×6+46.5=79.5 分。\n（4）不能。回归模型描述的是样本范围内的统计相关关系，不等于因果关系；样本只有 5 人，成绩还可能受基础、学习效率、睡眠、考试难度等混杂因素影响。使用时应避免把样本外推过远（如 x=6 已超出样本范围），注意数据质量与适用范围，必要时扩大样本、引入多变量或报告 R² 等指标。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）L(a,b)=Σ(yᵢ−a xᵢ−b)²；x̄=(1+2+3+4+5)/5=3，ȳ=(52+57+64+68+74)/5=63。\n（2）Σxᵢyᵢ=1×52+2×57+3×64+4×68+5×74=1000；Σxᵢ²=1+4+9+16+25=55。a=(1000−5×3×63)/(55−5×9)=(1000−945)/10=5.5；b=63−5.5×3=46.5。回归方程为 ŷ=5.5x+46.5。",
+      "pitfall": "计算 `a = (Σxy - n·x̄·ȳ) / (Σx² - n·x̄²)` 时注意分母是 `Σx² - n·x̄²`，残差定义为 `实际值 y - 预测值 ŷ`，且相关不等于因果。"
+    },
+    {
+      "id": "q-m2-1",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#1",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "计算思维",
+        "学科过程"
+      ],
+      "prompt": "本课程将计算机科学概括为“理论、抽象、设计”三个过程。这一概括主要说明（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "计算机科学只研究硬件制造"
+        },
+        {
+          "key": "B",
+          "text": "计算机科学既包含科学理论，也包含工程抽象与系统设计"
+        },
+        {
+          "key": "C",
+          "text": "计算机科学就是编程技巧"
+        },
+        {
+          "key": "D",
+          "text": "计算机科学不需要数学基础"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“理论、抽象、设计”对应计算机科学中的理论构建、模型抽象和系统实现，说明它兼具科学性与工程性，不等同于编程，也离不开数学基础。",
+      "pitfall": "“理论、抽象、设计”体现计算机科学兼具科学理论、工程抽象与系统实现。"
+    },
+    {
+      "id": "q-m2-2",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#2",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "原码补码范围"
+      ],
+      "prompt": "用 8 位二进制表示整数，采用原码和补码时，能表示的整数范围分别是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "−127～127；−127～127"
+        },
+        {
+          "key": "B",
+          "text": "−127～127；−128～127"
+        },
+        {
+          "key": "C",
+          "text": "−128～127；−127～127"
+        },
+        {
+          "key": "D",
+          "text": "−128～127；−128～127"
+        }
+      ],
+      "answer": "B",
+      "explanation": "8 位原码有 1 位符号位，数值位 7 位，范围为 −127～127，且有两个 0；补码把 −0 的编码用于 −128，范围为 −128～127，0 的表示唯一。",
+      "pitfall": "8 位原码因有 +0 和 -0 两个零，范围是 -127~127；补码 0 唯一，把 1000 0000 用来表示 -128，故范围是 -128~127。"
+    },
+    {
+      "id": "q-m2-3",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#3",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "PC",
+        "IR"
+      ],
+      "prompt": "CPU 中有程序计数器 PC、指令寄存器 IR。取出当前指令后，PC 通常会（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "自动加 1，指向下一条指令的地址（遇到转移指令时除外）"
+        },
+        {
+          "key": "B",
+          "text": "清零"
+        },
+        {
+          "key": "C",
+          "text": "保存当前指令的操作码"
+        },
+        {
+          "key": "D",
+          "text": "指向栈顶"
+        }
+      ],
+      "answer": "A",
+      "explanation": "取指后 PC 通常自动递增，指向下一条指令；若当前指令是跳转、调用或返回等转移指令，则按指令要求修改 PC。指令的操作码保存在 IR 中。",
+      "pitfall": "PC 存下一条指令地址（取指后自动递增），IR 存当前正在执行的指令，别把二者作用混淆。"
+    },
+    {
+      "id": "q-m2-4",
+      "chapterId": 11,
+      "knowledgePointId": "kp-11-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#4",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "存储层次",
+        "Cache"
+      ],
+      "prompt": "下列关于存储层次结构的说法，正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "寄存器容量通常最大，访问速度最慢"
+        },
+        {
+          "key": "B",
+          "text": "Cache 位于 CPU 与主存之间，利用程序访问的局部性提高访问速度"
+        },
+        {
+          "key": "C",
+          "text": "主存断电后数据不会丢失"
+        },
+        {
+          "key": "D",
+          "text": "虚拟内存就是把硬盘完全当作寄存器使用"
+        }
+      ],
+      "answer": "B",
+      "explanation": "存储层次通常为寄存器—Cache—主存—外存，越靠近 CPU 速度越快、容量越小、单位成本越高。Cache 利用时间局部性和空间局部性减少访问主存的平均时间；主存断电后数据丢失。",
+      "pitfall": "越靠近 CPU 越快越小越贵；主存（RAM）断电数据丢失；Cache 利用时间局部性与空间局部性提速。"
+    },
+    {
+      "id": "q-m2-5",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#5",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "编译与链接"
+      ],
+      "prompt": "下列关于高级语言与程序处理的说法，错误的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "同一高级语言程序可借助不同编译器在不同平台上生成目标程序"
+        },
+        {
+          "key": "B",
+          "text": "解释器通常不生成独立的目标程序"
+        },
+        {
+          "key": "C",
+          "text": "源程序可以直接在 CPU 上执行，不需要翻译"
+        },
+        {
+          "key": "D",
+          "text": "链接器可把多个目标模块及库函数连接为可执行程序"
+        }
+      ],
+      "answer": "C",
+      "explanation": "CPU 只能执行机器指令，高级语言源程序必须经过翻译（编译或解释）后才能执行，不能直接在 CPU 上运行。",
+      "pitfall": "CPU 硬件只识别二进制机器指令，高级语言源程序必须先经编译或解释才能执行。"
+    },
+    {
+      "id": "q-m2-6",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#6",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "斐波那契",
+        "递归"
+      ],
+      "prompt": "某递归函数定义如下，执行 f(5) 的返回值是（　）。",
+      "codeSnippet": "def f(n):\n    if n <= 1:\n        return n\n    return f(n - 1) + f(n - 2)",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "8"
+        },
+        {
+          "key": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "B",
+      "explanation": "f(0)=0，f(1)=1，依次得 f(2)=1、f(3)=2、f(4)=3、f(5)=5。递推关系与斐波那契数列一致。",
+      "pitfall": "看清终止条件 `n <= 1` 时返回 `n`（即 f(0)=0, f(1)=1），逐项列出 f(2)=1, f(3)=2, f(4)=3, f(5)=5。",
+      "pythonTutorial": {
+        "title": "模拟卷二 选择#6：斐波那契递归函数 f(5) 追踪",
+        "goal": "运行原题递归函数并列出 f(0) 到 f(5) 的全部返回值。",
+        "code": "def f(n):\n    if n <= 1:\n        return n\n    return f(n - 1) + f(n - 2)\n\nfor k in range(6):\n    print(f'f({k}) = {f(k)}')",
+        "trace": [
+          "f(0)=0, f(1)=1（递归出口）",
+          "f(2)=1+0=1, f(3)=1+1=2, f(4)=2+1=3, f(5)=3+2=5"
+        ],
+        "keyTakeaway": "手算斐波那契先确认 f(0) 和 f(1) 的初值，再从左到右逐项相加。"
+      }
+    },
+    {
+      "id": "q-m2-7",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#7",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "标识符"
+      ],
+      "prompt": "下列 Python 变量名中，合法的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "2_name"
+        },
+        {
+          "key": "B",
+          "text": "_total"
+        },
+        {
+          "key": "C",
+          "text": "name-1"
+        },
+        {
+          "key": "D",
+          "text": "class"
+        }
+      ],
+      "answer": "B",
+      "explanation": "标识符由字母、数字、下划线组成，首字符不能是数字；class 是 Python 保留字，name-1 含不允许的减号，故只有 _total 合法。",
+      "pitfall": "合法标识符不能以数字开头（排除 A）、不能含减号（排除 C）、不能是关键字（排除 D）。"
+    },
+    {
+      "id": "q-m2-8",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#8",
+      "difficulty": 3,
+      "tags": [
+        "模拟卷二",
+        "while循环",
+        "continue/break"
+      ],
+      "prompt": "执行以下程序段后，输出 result 的值是（　）。",
+      "codeSnippet": "result = 0\ni = 1\nwhile i <= 10:\n    i += 1\n    if i % 2 == 0:\n        continue\n    if i > 7:\n        break\n    result += i\nprint(result)",
+      "options": [
+        {
+          "key": "A",
+          "text": "13"
+        },
+        {
+          "key": "B",
+          "text": "15"
+        },
+        {
+          "key": "C",
+          "text": "18"
+        },
+        {
+          "key": "D",
+          "text": "21"
+        }
+      ],
+      "answer": "B",
+      "explanation": "i 依次变为 2、3、4、5、6、7、8、9。i 为偶数时直接 continue；i=3、5、7 时累加，得 15；i=8 时因偶数跳过 break 判断；i=9 时大于 7，执行 break。",
+      "pitfall": "注意 `i += 1` 在循环体最开头！i=8 时先命中 `i % 2 == 0` 跳过 break，到 i=9 时才触发 `i > 7` 跳出。",
+      "pythonTutorial": {
+        "title": "模拟卷二 选择#8：while 循环中 i+=1、continue 与 break 顺序追踪",
+        "goal": "逐轮打印 i 和 result 的变化，看清 i=8 如何被 continue 跳过 break。",
+        "code": "result = 0\ni = 1\nwhile i <= 10:\n    i += 1\n    if i % 2 == 0:\n        continue\n    if i > 7:\n        break\n    result += i\n    print(f'累加 i={i} -> result={result}')\nprint('最终输出:', result)",
+        "trace": [
+          "i=1 进入循环立刻 +1 变为 2（偶数跳过）；i=3 累加 result=3",
+          "i=4 跳过；i=5 累加 result=8；i=6 跳过；i=7 累加 result=15",
+          "i=8 命中偶数 continue 跳过 break；i=9 奇数且 >7 触发 break，输出 15"
+        ],
+        "keyTakeaway": "遇到循环体开头就修改循环变量的题，务必按“先更新 i，再依次过每个 if”手写追踪表。"
+      }
+    },
+    {
+      "id": "q-m2-9",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#9",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "字符串切片"
+      ],
+      "prompt": "下列 Python 代码输出结果是（　）。",
+      "codeSnippet": "s = 'abcdefg'\nprint(s[-3:], s[1:6:2], s[::-1][:3])",
+      "options": [
+        {
+          "key": "A",
+          "text": "efg bdf gfe"
+        },
+        {
+          "key": "B",
+          "text": "efg bdf cba"
+        },
+        {
+          "key": "C",
+          "text": "def bdf gfe"
+        },
+        {
+          "key": "D",
+          "text": "efg bce gfe"
+        }
+      ],
+      "answer": "A",
+      "explanation": "s[-3:]='efg'；s[1:6:2] 取下标 1、3、5，得 'bdf'；s[::-1]='gfedcba'，其前 3 个字符为 'gfe'。",
+      "pitfall": "`s[1:6:2]` 步长为 2 取下标 1,3,5；`s[::-1]` 先把整串反转成 `'gfedcba'` 再取前 3 个 `'gfe'`。",
+      "pythonTutorial": {
+        "title": "模拟卷二 选择#9：字符串负索引、步长切片与反转切片",
+        "goal": "拆解验证 s[-3:]、s[1:6:2] 和 s[::-1][:3] 的每一步结果。",
+        "code": "s = 'abcdefg'\nprint('s[-3:]      =', s[-3:])\nprint('s[1:6:2]    =', s[1:6:2])\nprint('s[::-1]     =', s[::-1])\nprint('s[::-1][:3] =', s[::-1][:3])\nprint('原题输出:', s[-3:], s[1:6:2], s[::-1][:3])",
+        "trace": [
+          "下标对应：0:a 1:b 2:c 3:d 4:e 5:f 6:g",
+          "s[-3:] 取最后 3 个 -> 'efg'；s[1:6:2] 取下标 1,3,5 -> 'bdf'",
+          "s[::-1] 反转得 'gfedcba'，再取 [:3] 得 'gfe'"
+        ],
+        "keyTakeaway": "复合切片从左向右依次求值；`[::-1]` 是 Python 最常用的序列反转写法。"
+      }
+    },
+    {
+      "id": "q-m2-10",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#10",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "列表方法"
+      ],
+      "prompt": "下列代码执行后，输出的结果是（　）。",
+      "codeSnippet": "list1 = [1, 2, 3, 4]\nlist1[1:3] = [8]\nlist1.insert(1, 6)\nlist1.remove(8)\nprint(list1)",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 6, 4]"
+        },
+        {
+          "key": "B",
+          "text": "[1, 8, 6, 4]"
+        },
+        {
+          "key": "C",
+          "text": "[1, 6, 8, 4]"
+        },
+        {
+          "key": "D",
+          "text": "[1, 2, 6, 4]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "list1[1:3]=[8] 用 8 替换下标 1、2 的元素，得 [1,8,4]；insert(1,6) 在下标 1 前插入 6，得 [1,6,8,4]；remove(8) 删除第一个 8，得 [1,6,4]。",
+      "pitfall": "`list1[1:3] = [8]` 会把下标 1 和 2 两个元素整体替换为一个元素 8，列表长度会缩短。",
+      "pythonTutorial": {
+        "title": "模拟卷二 选择#10：列表切片赋值、insert 与 remove 过程追踪",
+        "goal": "逐步打印 list1 每次原地操作后的状态。",
+        "code": "list1 = [1, 2, 3, 4]\nlist1[1:3] = [8]\nprint('切片赋值后:', list1)\nlist1.insert(1, 6)\nprint('insert 后: ', list1)\nlist1.remove(8)\nprint('remove 后: ', list1)",
+        "trace": [
+          "list1[1:3] = [8] 把下标 1,2 的 [2,3] 替换为 [8]，得 [1, 8, 4]",
+          "insert(1, 6) 在下标 1 位置前插入 6，得 [1, 6, 8, 4]",
+          "remove(8) 按值删除第一个 8，最终得 [1, 6, 4]"
+        ],
+        "keyTakeaway": "区分 `remove(值)`（按元素值删除）和 `pop(下标)`（按索引删除）。"
+      }
+    },
+    {
+      "id": "q-m2-11",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#11",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "集合运算"
+      ],
+      "prompt": "已知 s={1, 2, 2, 3, 4}，t={3, 4, 5}，执行 print(s ^ t) 的结果是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "{1, 2, 3, 4, 5}"
+        },
+        {
+          "key": "B",
+          "text": "{1, 2, 5}"
+        },
+        {
+          "key": "C",
+          "text": "{3, 4}"
+        },
+        {
+          "key": "D",
+          "text": "{1, 2}"
+        }
+      ],
+      "answer": "B",
+      "explanation": "集合自动去重，s={1,2,3,4}；“^”表示对称差，即属于 s、t 但不同时属于二者的元素，结果为 {1,2,5}。",
+      "pitfall": "集合运算符：`&` 交集、`|` 并集、`-` 差集、`^` 对称差（只在其中一个集合出现的元素）。"
+    },
+    {
+      "id": "q-m2-12",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#12",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "AI里程碑"
+      ],
+      "prompt": "下列事件与人工智能发展对应正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "1950 年图灵发表《计算机器与智能》，提出图灵测试"
+        },
+        {
+          "key": "B",
+          "text": "1956 年 AlphaGo 战胜李世石"
+        },
+        {
+          "key": "C",
+          "text": "1997 年达特茅斯会议首次提出“人工智能”"
+        },
+        {
+          "key": "D",
+          "text": "2016 年深蓝战胜卡斯帕罗夫"
+        }
+      ],
+      "answer": "A",
+      "explanation": "1950 年图灵发表《计算机器与智能》并提出图灵测试；1956 年达特茅斯会议提出“人工智能”；1997 年深蓝战胜卡斯帕罗夫；2016 年 AlphaGo 战胜李世石。",
+      "pitfall": "记牢四个年份：1950 图灵测试、1956 达特茅斯会议、1997 深蓝胜卡斯帕罗夫、2016 AlphaGo 胜李世石。"
+    },
+    {
+      "id": "q-m2-13",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#13",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "类别不平衡",
+        "评价指标"
+      ],
+      "prompt": "某数据集中正样本占 90%，负样本占 10%。某模型把所有样本都预测为正，则其准确率和召回率分别是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "90%，0%"
+        },
+        {
+          "key": "B",
+          "text": "90%，100%"
+        },
+        {
+          "key": "C",
+          "text": "10%，100%"
+        },
+        {
+          "key": "D",
+          "text": "10%，0%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "所有样本预测为正时，TP=90，FN=0，TN=0，FP=10。准确率=90/(90+10)=90%，召回率=TP/(TP+FN)=90/90=100%。这说明类别不平衡时准确率可能具有误导性。",
+      "pitfall": "全预测为正时没有 FN（FN=0），故召回率必为 100%；正样本占 90% 时准确率高达 90% 却完全没识别出负样本。"
+    },
+    {
+      "id": "q-m2-14",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#14",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "激活函数",
+        "Sigmoid"
+      ],
+      "prompt": "在 Sigmoid 神经网络中，下列关于激活函数的说法错误的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "引入非线性，使多层网络能拟合复杂函数"
+        },
+        {
+          "key": "B",
+          "text": "Sigmoid 输出范围为 (0,1)，输入绝对值很大时容易饱和，导致梯度变小"
+        },
+        {
+          "key": "C",
+          "text": "若所有层都不使用激活函数，多层线性变换堆叠仍等价于一个线性变换"
+        },
+        {
+          "key": "D",
+          "text": "激活函数越复杂，网络一定越容易训练且不会梯度消失"
+        }
+      ],
+      "answer": "D",
+      "explanation": "激活函数提供非线性；Sigmoid 在饱和区导数很小，深层网络中容易出现梯度消失。更复杂的激活函数不一定更容易训练，选择需结合具体任务和初始化方法。",
+      "pitfall": "激活函数并非越复杂越容易训练；Sigmoid 在极端输入下导数趋近 0，容易导致深层网络梯度消失。"
+    },
+    {
+      "id": "q-m2-15",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 选择#15",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "大模型",
+        "temperature"
+      ],
+      "prompt": "某大模型在回答“《红楼梦》作者是谁”时给出了通顺但错误的答案。为降低此类问题，下列做法最不合理的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "用检索增强生成，把可信资料作为上下文"
+        },
+        {
+          "key": "B",
+          "text": "要求模型给出依据并核验来源"
+        },
+        {
+          "key": "C",
+          "text": "对关键事实设置人工复核"
+        },
+        {
+          "key": "D",
+          "text": "把 temperature 调到最高，让回答更有创造性"
+        }
+      ],
+      "answer": "D",
+      "explanation": "提高 temperature 会增加输出的随机性和发散性，可能加重事实错误；检索增强、引用依据和人工复核都有助于降低幻觉风险。",
+      "pitfall": "调高 `temperature` 会增加输出随机性与发散度，反而更容易产生事实性幻觉。"
+    },
+    {
+      "id": "q-m2-16",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-2",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 简答#16 (5分)",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "进制转换",
+        "补码还原"
+      ],
+      "prompt": "计算机中常用二进制表示数据。请回答：\n（1）将十进制 205 转换为二进制和十六进制；\n（2）8 位二进制补码 1111 0110 表示的十进制数是多少？\n（3）简述计算机为什么采用二进制而不直接采用十进制。",
+      "answer": "（1）205=128+64+8+4+1，二进制为 1100 1101；每 4 位一组得 1100(C)、1101(D)，十六进制为 CD。\n（2）1111 0110 为负数：按位取反得 0000 1001，加 1 得 0000 1010，即 −10。\n（3）二进制只需表示 0、1 两种状态，便于用电子器件的通断、电位高低等物理状态实现；运算规则和逻辑门实现简单，抗干扰能力强，也便于与布尔逻辑统一。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）205=128+64+8+4+1，二进制为 1100 1101；每 4 位一组得 1100(C)、1101(D)，十六进制为 CD。\n（2）1111 0110 为负数：按位取反得 0000 1001，加 1 得 0000 1010，即 −10。",
+      "pitfall": "二进制转十六进制每 4 位一组（1100=C, 1101=D）；负数补码还原成真值也是“取反加 1 后添负号”。"
+    },
+    {
+      "id": "q-m2-17",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 简答#17 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "递归输出",
+        "调用栈"
+      ],
+      "prompt": "阅读下面递归函数并回答问题：\n（1）输出结果是什么？\n（2）说明递归调用过程中栈空间如何变化；若 n 很大（如 100000）可能出现什么问题？\n（3）递归算法必须具备哪两个基本要素？",
+      "codeSnippet": "def show(n):\n    if n == 0:\n        return\n    print(n, end=' ')\n    show(n - 1)\n    print(n, end=' ')\n\nshow(3)",
+      "answer": "（1）输出：3 2 1 1 2 3。进入每一层时先打印 n，递归返回时再打印一次 n。\n（2）每深入一层就保存一次返回地址、参数和临时数据，栈不断增长；到达递归基础后逐层返回，栈按后进先出顺序释放。n 过大时可能因递归深度超过限制而出现 RecursionError，或耗尽栈空间。\n（3）递归基础（结束条件，可直接给出结果）和递归步骤（把规模较大的问题归结为规模较小、形式相同的子问题）。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）输出：3 2 1 1 2 3。进入每一层时先打印 n，递归返回时再打印一次 n。\n（2）每深入一层就保存一次返回地址、参数和临时数据，栈不断增长；到达递归基础后逐层返回，栈按后进先出顺序释放。n 过大时可能因递归深度超过限制而出现 RecursionError，或耗尽栈空间。",
+      "pitfall": "递归语句前后各有一个 `print(n)`：递进阶段打印 3 2 1，回溯返回阶段逆序打印 1 2 3。",
+      "pythonTutorial": {
+        "title": "模拟卷二 简答#17：递归前后两次 print 的入栈/出栈对称输出",
+        "goal": "直观观察 show(3) 递进打印与回溯打印的完整过程。",
+        "code": "def show(n):\n    if n == 0:\n        return\n    print(n, end=' ')\n    show(n - 1)\n    print(n, end=' ')\n\nshow(3)\nprint()",
+        "trace": [
+          "入栈递进：show(3) 打印 3 -> show(2) 打印 2 -> show(1) 打印 1 -> show(0) 返回",
+          "出栈回溯：show(1) 打印 1 -> show(2) 打印 2 -> show(3) 打印 3",
+          "最终一行输出：3 2 1 1 2 3"
+        ],
+        "keyTakeaway": "递归调用前的语句按“大到小”执行，递归调用后的语句按“小到大”在返回时执行。"
+      }
+    },
+    {
+      "id": "q-m2-18",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 简答#18 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "自监督",
+        "RAG",
+        "微调"
+      ],
+      "prompt": "某院系想基于开源大语言模型搭建课程答疑助手，要求回答尽量依据本院课程资料，并减少“一本正经地编造”的情况。请回答：\n（1）说明大语言模型预训练阶段为什么属于自监督学习，其基本训练目标是什么。\n（2）可选择“提示工程”“检索增强生成（RAG）”“微调”中的哪些方法来适应课程答疑？分别说明作用。\n（3）针对“幻觉”，给出两条降低风险的措施。",
+      "answer": "（1）预训练使用海量文本，根据已有前文预测下一个词元，文本本身提供监督目标，模型按预测误差更新参数。监督信号来自数据本身，不需要人工逐条标注，因此属于自监督学习；其基本目标是学习语言的概率分布和知识表示，使预测误差尽可能小。\n（2）三种方法可以结合使用。提示工程不更新模型参数，通过清晰的任务说明、上下文、少样本示例和输出格式约束来引导模型，成本低、迭代快；RAG 先从课程讲义、题库等知识库中检索相关材料，再把材料与问题一起输入模型，使回答有依据、知识可更新，并缓解幻觉；微调用课程领域数据继续训练模型，使其学习领域术语、任务格式和回答风格，成本较高，需要注意过拟合和灾难性遗忘。\n（3）使用 RAG 并要求给出处；在提示中要求模型“不知道就说明不知道，不得编造”；降低 temperature 以减少随机性；对关键事实进行人工复核；设置置信度阈值或结构化输出。答出任意两条即可。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）预训练使用海量文本，根据已有前文预测下一个词元，文本本身提供监督目标，模型按预测误差更新参数。监督信号来自数据本身，不需要人工逐条标注，因此属于自监督学习；其基本目标是学习语言的概率分布和知识表示，使预测误差尽可能小。\n（2）三种方法可以结合使用。提示工程不更新模型参数，通过清晰的任务说明、上下文、少样本示例和输出格式约束来引导模型，成本低、迭代快；RAG 先从课程讲义、题库等知识库中检索相关材料，再把材料与问题一起输入模型，使回答有依据、知识可更新，并缓解幻觉；微调用课程领域数据继续训练模型，使其学习领域术语、任务格式和回答风格，成本较高，需要注意过拟合和灾难性遗忘。",
+      "pitfall": "分清三者：提示工程不改参数、RAG 外挂检索知识库降幻觉、微调更新模型参数但成本高且需防灾难性遗忘。"
+    },
+    {
+      "id": "q-m2-19",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 简答#19 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "CNN参数量",
+        "权值共享"
+      ],
+      "prompt": "某卷积神经网络用于识别 28×28 的手写数字灰度图像。第一层有 8 个 3×3 卷积核，步幅为 1，无填充，每个卷积核含 1 个偏置。请回答：\n（1）第一层卷积输出特征图的尺寸（高×宽×通道数）。\n（2）计算第一层卷积的参数量。\n（3）说明“权值共享”的含义及两点好处。\n（4）若把卷积核数量增加到 16，第一层参数量和输出通道数如何变化？",
+      "answer": "（1）输出边长为 (28−3)/1+1=26，输出通道数等于卷积核个数 8，因此第一层输出特征图尺寸为 26×26×8。\n（2）每个卷积核的参数量为 3×3×1+1=10，其中 1 为偏置；8 个卷积核共 8×10=80 个参数。\n（3）权值共享指同一个卷积核在输入特征图的不同空间位置重复使用同一组权重。好处：一是大幅减少参数量、存储量和计算量，降低过拟合风险；二是使同一特征检测器能够检测不同位置上的同类模式，带来平移等变性，更符合图像的局部相关性。\n（4）卷积核数量变为 16 时，输出通道数变为 16；第一层参数量变为 16×10=160，比原来增加 80 个参数。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）输出边长为 (28−3)/1+1=26，输出通道数等于卷积核个数 8，因此第一层输出特征图尺寸为 26×26×8。\n（2）每个卷积核的参数量为 3×3×1+1=10，其中 1 为偏置；8 个卷积核共 8×10=80 个参数。",
+      "pitfall": "单通道灰度图 C_in=1，每个 3×3 核参数为 3×3×1+1=10（别漏偏置）；卷积核翻倍时参数量与输出通道数同步翻倍。"
+    },
+    {
+      "id": "q-m2-20",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 编程#20 (10分)",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷二",
+        "30分编程",
+        "整除异或"
+      ],
+      "prompt": "编写程序：输入两个正整数 m 和 n（m≤n），统计区间 [m, n] 内“能被 3 或 5 整除，但不能同时被 3 和 5 整除”的整数个数及它们的和，并输出结果。例如 m=1、n=15，满足条件的数为 3、5、6、9、10、12，共 6 个，和为 45。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：正确读入 m、n（1 分）；构造 range(m,n+1)（2 分）；正确写出“能被 3 或 5 整除且不能同时被 3 和 5 整除”的条件（4 分）；累加个数与和并输出（3 分）。",
+      "explanation": "评分要点：正确读入 m、n（1 分）；构造 range(m,n+1)（2 分）；正确写出“能被 3 或 5 整除且不能同时被 3 和 5 整除”的条件（4 分）；累加个数与和并输出（3 分）。\n说明：若写成 x%3==0 or x%5==0，会把 15、30 等同时被 3 和 5 整除的数也算入，需要额外排除。",
+      "pitfall": "“能被 3 或 5 整除但不能同时被 3 和 5 整除”本质是异或：`(x%3==0) != (x%5==0)`，别漏排除 15 的倍数。",
+      "pythonTutorial": {
+        "title": "模拟卷二 编程#20：区间 [m, n] 整除条件（3 或 5 但不同时）计数与求和",
+        "goal": "掌握闭区间遍历与异或整除判断模板。",
+        "code": "def count_div_3_or_5(m, n):\n    # 考试时 m = int(input('请输入 m：')); n = int(input('请输入 n：'))\n    count = 0\n    total = 0\n    for x in range(m, n + 1):\n        if (x % 3 == 0 or x % 5 == 0) and not (x % 3 == 0 and x % 5 == 0):\n            count += 1\n            total += x\n    print('个数：', count)\n    print('和：', total)\n\ncount_div_3_or_5(1, 15)",
+        "trace": [
+          "遍历 1..15，命中：3, 5, 6, 9, 10, 12（15 同时被 3 和 5 整除被排除）",
+          "共 6 个，和 = 3+5+6+9+10+12 = 45"
+        ],
+        "keyTakeaway": "闭区间 [m, n] 必须写 `range(m, n + 1)`；“A 或 B 但不同时”也可简写为 `(x % 3 == 0) != (x % 5 == 0)`。"
+      }
+    },
+    {
+      "id": "q-m2-21",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 编程#21 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "30分编程",
+        "保序去重",
+        "第二大值"
+      ],
+      "prompt": "编写程序：输入一个整数列表（元素个数至少为 2），在保持原有相对顺序的前提下去除重复元素，然后输出：\n（1）去重后的列表；\n（2）去重后列表中的第二大值（若不存在不同值，输出“不存在”）。\n例如输入 [5, 2, 5, 8, 2, 9, 9]，输出去重后的列表 [5, 2, 8, 9]，第二大为 8。\n要求：不得直接使用 set 后随意排序，需说明如何保持顺序；求第二大值时不得改变原列表顺序。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：按原顺序遍历（1 分）；用集合记录已出现元素、用列表保存结果（3 分）；正确输出去重列表（2 分）；扫描不同值时应跳过最大值，并正确维护第二大值（3 分）；处理不存在不同值的情况（1 分）。",
+      "explanation": "评分要点：按原顺序遍历（1 分）；用集合记录已出现元素、用列表保存结果（3 分）；正确输出去重列表（2 分）；扫描不同值时应跳过最大值，并正确维护第二大值（3 分）；处理不存在不同值的情况（1 分）。\n说明：seen 只用于 O(1) 判断是否出现过，结果列表 unique 负责保持原顺序；也可以不用 set，直接 `if x not in unique` 判断，但效率较低。",
+      "pitfall": "不能直接 `list(set(nums))`（会打乱顺序）；全部元素相同时（如 `[5,5,5]`）第二大值不存在，需单独判断。",
+      "pythonTutorial": {
+        "title": "模拟卷二 编程#21：列表保序去重并求第二大值（不修改原顺序）",
+        "goal": "掌握 set 辅助查重 + list 保序 + 一次扫描找第二大值的满分写法。",
+        "code": "def dedup_and_second(nums):\n    # 考试时 nums = eval(input('请输入整数列表：'))\n    seen = set()\n    unique = []\n    for x in nums:\n        if x not in seen:\n            seen.add(x)\n            unique.append(x)\n    print('去重后的列表：', unique)\n\n    largest = max(unique)\n    second = None\n    for x in unique:\n        if x < largest:\n            if second is None or x > second:\n                second = x\n    if second is None:\n        print('第二大的值：不存在')\n    else:\n        print('第二大的值：', second)\n\ndedup_and_second([5, 2, 5, 8, 2, 9, 9])\ndedup_and_second([7, 7, 7])",
+        "trace": [
+          "seen 负责 O(1) 判重，unique 按首次出现顺序记录得到 [5, 2, 8, 9]",
+          "largest = 9，遍历所有 < 9 的元素更新 second，得到 8",
+          "若输入 [7, 7, 7]，unique=[7]，second 保持 None，输出“不存在”"
+        ],
+        "keyTakeaway": "保序去重绝不能直接 `list(set(nums))`；求第二大值时记得考虑所有元素都相等的边界情况。"
+      }
+    },
+    {
+      "id": "q-m2-22",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 编程#22 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "30分编程",
+        "字符计数"
+      ],
+      "prompt": "编写程序：输入一个只含小写字母的字符串，统计每个字母出现的次数，并输出出现次数最多的字母（若并列，输出字典序最小的字母）及其次数；再按字母顺序输出所有出现过的字母及次数。例如输入 'banana'，输出：\n最多：a 3\na:3\nb:1\nn:2",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：遍历字符串并用字典计数（3 分）；找最大次数（2 分）；处理并列并选字典序最小字母（2 分）；按字母顺序输出（2 分）；输出格式正确（1 分）。",
+      "explanation": "评分要点：遍历字符串并用字典计数（3 分）；找最大次数（2 分）；处理并列并选字典序最小字母（2 分）；按字母顺序输出（2 分）；输出格式正确（1 分）。\n说明：示例输出应理解为：最多一行先输出；随后按字母序输出 a:3、b:1、n:2。若并列最多，例如 'abab' 中 a、b 均为 2 次，应输出 a 2。",
+      "pitfall": "多个字母出现次数并列最大时，要筛选出所有等于 `best_count` 的字母再取 `min()` 保证字典序最小。",
+      "pythonTutorial": {
+        "title": "模拟卷二 编程#22：字母频次统计（并列取字典序最小 + 按字母序输出）",
+        "goal": "掌握字典计数、处理并列最大值与 `sorted(counts)` 按键排序输出。",
+        "code": "def char_freq(s):\n    # 考试时 s = input('请输入只含小写字母的字符串：')\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n\n    best_count = max(counts.values())\n    candidates = [ch for ch in counts if counts[ch] == best_count]\n    best_ch = min(candidates)\n    print('最多：', best_ch, best_count)\n\n    for ch in sorted(counts):\n        print(f'{ch}:{counts[ch]}')\n\nchar_freq('banana')\nprint('--- 并列测试 ---')\nchar_freq('baba')",
+        "trace": [
+          "'banana' 计数得 {'b': 1, 'a': 3, 'n': 2}，最大次数 3，对应字母 'a'",
+          "按 sorted(counts) 依次输出 a:3、b:1、n:2",
+          "'baba' 中 a、b 并列 2 次，min(['b', 'a']) 选出字典序更小的 'a'"
+        ],
+        "keyTakeaway": "字典直接传给 `sorted(counts)` 会返回按 key 升序排列的键列表。"
+      }
+    },
+    {
+      "id": "q-m2-23",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-1",
+      "type": "short_answer",
+      "examCategory": "comprehensive",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 综合#23 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷二",
+        "综合题",
+        "小白鼠测毒水",
+        "二进制编码"
+      ],
+      "prompt": "有 1000 瓶外观相同的水，其中恰有 1 瓶有毒。可用若干只健康小白鼠做测试，每只小白鼠饮用若干瓶的混合样本；若样本中有毒，小白鼠会在 24 小时内死亡。假设每只小白鼠最多只能提供“死亡/存活”两种结果，且测试必须在 24 小时内完成。\n（1）若只给 1 只小白鼠，最多能从多少瓶可疑水中确定毒水？2 只呢？说明理由。\n（2）若要在 1000 瓶中确定毒水，至少需要多少只小白鼠？给出编号和测试方案。\n（3）若有 10 只小白鼠，能否在多于 1000 瓶（例如 1024 瓶）中确定毒水？为什么？\n（4）该问题体现了哪些计算思维方法？",
+      "answer": "（1）1 只小白鼠只有“死亡/存活”两种结果，最多区分 2 瓶；2 只小白鼠有 2²=4 种结果组合，最多区分 4 瓶。\n（2）k 只小白鼠最多产生 2^k 种结果。因为 2⁹=512<1000≤1024=2¹⁰，所以至少需要 10 只。方案：把 1000 瓶编号为 0～999，写成 10 位二进制。第 i 只小白鼠（i=0,…,9）饮用所有第 i 位为 1 的瓶子的混合样本。24 小时后，按“死亡记 1、存活记 0”得到 10 位二进制数，其十进制值就是毒水瓶编号；若全部存活，则毒水是编号 0 的瓶子。\n（3）可以。10 只小白鼠共有 2¹⁰=1024 种死亡/存活组合，足以区分 0～1023 共 1024 个编号；其中全 0 组合对应未让任何小白鼠饮用的那一瓶。\n（4）体现了抽象（把瓶子编码为二进制位）、分解与组合（把一次检测分解为多只小白鼠的并行测试）、枚举与计算、检验（由结果反推编号），以及用信息量/状态数估计问题下界的思想。",
+      "explanation": "说明：本题由课件“小白鼠测毒水”例题改编，重点考查二进制编码、状态数与计算思维。\n核对要点：按分问逐条写出关键术语、计算过程与结论。",
+      "pitfall": "编号务必从 0 开始（0~999），这样“全活（全 0）”恰好对应 0 号瓶，10 只老鼠最多能测 2^10=1024 瓶。"
+    },
+    {
+      "id": "q-m2-24",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "short_answer",
+      "examCategory": "comprehensive",
+      "source": "mock_2",
+      "sourceLabel": "模拟卷二 · 综合#24 (10分)",
+      "difficulty": 3,
+      "tags": [
+        "模拟卷二",
+        "综合题",
+        "朴素贝叶斯",
+        "拉普拉斯平滑"
+      ],
+      "prompt": "某公司根据顾客的年龄段、购买意向、是否买过类似产品，用朴素贝叶斯分类器预测顾客是否购买新产品。训练数据如下：\n表1　顾客购买训练数据\n顾客 | 年龄段 | 购买意向 | 买过类似产品 | 是否购买\n1 | 青年 | 有 | 否 | 1\n2 | 青年 | 有 | 是 | 1\n3 | 青年 | 无 | 否 | 0\n4 | 中年 | 有 | 否 | 1\n5 | 中年 | 有 | 是 | 1\n6 | 中年 | 无 | 是 | 0\n7 | 中年 | 无 | 否 | 1\n8 | 老年 | 有 | 否 | 0\n9 | 老年 | 无 | 否 | 0\n10 | 老年 | 有 | 是 | 1\n现有一位新顾客：年龄段为中年、有购买意向、买过类似产品。请回答：\n（1）写出两类先验概率。\n（2）写出朴素贝叶斯分类的条件独立假设和判别式。\n（3）计算该顾客属于“购买”和“不购买”两类的未归一化概率，并求归一化后的后验概率。\n（4）给出预测结果；若某条件概率为 0，说明会产生什么问题及一种改进办法。",
+      "answer": "（1）购买类 6 人，不购买类 4 人，故 P(购买)=6/10=0.6，P(不购买)=4/10=0.4。\n（2）条件独立假设：在给定类别的条件下，各属性相互独立，即 P(a₁,a₂,…,aₙ|w)=∏P(aᵢ|w)。判别式为 w=arg max P(w)·∏P(aᵢ|w)，比较各类的未归一化概率即可。\n（3）购买类：P(中年|购买)=2/6，P(有|购买)=5/6，P(是|购买)=3/6。未归一化概率 = (6/10)×(2/6)×(5/6)×(3/6)=1/12。\n不购买类：P(中年|不购买)=1/4，P(有|不购买)=1/4，P(是|不购买)=1/4。未归一化概率 = (4/10)×(1/4)×(1/4)×(1/4)=1/160。\n归一化：P(购买|X)=(1/12)/((1/12)+(1/160))=40/43≈93.02%；P(不购买|X)=(1/160)/((1/12)+(1/160))=3/43≈6.98%。\n（4）预测该顾客会购买。若某条件概率为 0，那么即使其他属性强烈支持该类，整类乘积也会变成 0，称为“零概率问题”；可用拉普拉斯平滑：在分子上加 1，分母上加上该属性的可能取值个数，使概率不为 0。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）购买类 6 人，不购买类 4 人，故 P(购买)=6/10=0.6，P(不购买)=4/10=0.4。\n（2）条件独立假设：在给定类别的条件下，各属性相互独立，即 P(a₁,a₂,…,aₙ|w)=∏P(aᵢ|w)。判别式为 w=arg max P(w)·∏P(aᵢ|w)，比较各类的未归一化概率即可。",
+      "pitfall": "归一化公式：`P(购买|X) = 未归一化(购买) / (未归一化(购买)+未归一化(不购买))`；遇到零概率问题用拉普拉斯平滑解决。"
+    },
+    {
+      "id": "q-m3-1",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#1",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "计算思维"
+      ],
+      "prompt": "下列关于计算思维与数学思维、工程思维关系的说法，最恰当的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "计算思维只关注抽象，不关注具体实现"
+        },
+        {
+          "key": "B",
+          "text": "计算思维与数学思维、工程思维相互关联，但不等同；它强调抽象、自动化与实际构造"
+        },
+        {
+          "key": "C",
+          "text": "有了计算思维就不需要数学基础"
+        },
+        {
+          "key": "D",
+          "text": "计算思维只研究计算机硬件"
+        }
+      ],
+      "answer": "B",
+      "explanation": "计算思维既需要数学式的抽象与严谨，也需要工程式的构造与实现；它不等同于数学思维或工程思维，更不等同于纯硬件研究。",
+      "pitfall": "计算思维既吸收数学的抽象严谨，又融合工程的构造实现，强调抽象与自动化。"
+    },
+    {
+      "id": "q-m3-2",
+      "chapterId": 1,
+      "knowledgePointId": "kp-1-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#2",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "二进制小数"
+      ],
+      "prompt": "二进制数 1011.101 对应的十进制数是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "11.5"
+        },
+        {
+          "key": "B",
+          "text": "11.625"
+        },
+        {
+          "key": "C",
+          "text": "11.75"
+        },
+        {
+          "key": "D",
+          "text": "13.625"
+        }
+      ],
+      "answer": "B",
+      "explanation": "整数部分 1011₂=8+2+1=11；小数部分 0.101₂=1/2+1/8=0.625，故结果为 11.625。",
+      "pitfall": "小数点后各位位权依次为 2^-1(0.5)、2^-2(0.25)、2^-3(0.125)，故 0.101₂ = 0.5 + 0.125 = 0.625。"
+    },
+    {
+      "id": "q-m3-3",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#3",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "指令周期"
+      ],
+      "prompt": "一条指令采用“操作码+地址码”格式。取指并译码后，CPU 发现该指令为加法且操作数在存储器中，则执行阶段通常需要（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "只修改 PC"
+        },
+        {
+          "key": "B",
+          "text": "从存储器读出操作数、进行加法运算，并把结果写回寄存器或存储器"
+        },
+        {
+          "key": "C",
+          "text": "直接把硬盘中的数据读入控制器"
+        },
+        {
+          "key": "D",
+          "text": "重新编译整个程序"
+        }
+      ],
+      "answer": "B",
+      "explanation": "执行阶段按地址从寄存器或存储器取得操作数，由运算器完成加法，再把结果写回；PC 的递增发生在取指阶段，编译则在程序运行前完成。",
+      "pitfall": "PC 递增在取指阶段完成，编译在运行之前完成；执行阶段负责取操作数、ALU 运算并写回结果。"
+    },
+    {
+      "id": "q-m3-4",
+      "chapterId": 11,
+      "knowledgePointId": "kp-11-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#4",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "虚拟内存",
+        "进程"
+      ],
+      "prompt": "关于虚拟内存与进程，下列说法正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个进程拥有独立的虚拟地址空间，由操作系统和硬件地址转换机制映射到物理内存"
+        },
+        {
+          "key": "B",
+          "text": "虚拟内存容量必须小于物理内存容量"
+        },
+        {
+          "key": "C",
+          "text": "进程就是保存在硬盘上的可执行文件"
+        },
+        {
+          "key": "D",
+          "text": "多个进程可以直接读写彼此栈中的局部变量"
+        }
+      ],
+      "answer": "A",
+      "explanation": "进程具有独立的虚拟地址空间，通过页表等机制映射到物理页框；虚拟地址空间可大于物理内存，未使用部分可换出到外存。进程是程序的一次动态执行过程，不是静态文件；进程间默认不能直接访问彼此的栈。",
+      "pitfall": "虚拟内存空间可以大于物理内存（靠换入/换出实现）；进程是动态执行过程且相互隔离，不是静态文件。"
+    },
+    {
+      "id": "q-m3-5",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#5",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "CPython",
+        "字节码"
+      ],
+      "prompt": "在 CPython 中执行 `python hello.py` 时，解释器通常先完成的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接把 hello.py 的文本交给 CPU 执行"
+        },
+        {
+          "key": "B",
+          "text": "把源程序编译为字节码，再由 Python 虚拟机解释执行"
+        },
+        {
+          "key": "C",
+          "text": "必须先生成 .exe 文件"
+        },
+        {
+          "key": "D",
+          "text": "把源程序转换成汇编语言后不再需要解释器"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CPython 先把源程序编译为字节码（通常缓存为 .pyc），再由 Python 虚拟机逐条解释执行；CPU 不能直接执行 Python 源文本，也无需生成 .exe。",
+      "pitfall": "CPython 执行分两步：源码 → 字节码（Bytecode） → Python 虚拟机（PVM）解释执行。"
+    },
+    {
+      "id": "q-m3-6",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#6",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "汉诺塔",
+        "递推"
+      ],
+      "prompt": "汉诺塔问题中，将 n 个盘子从 A 柱借助 B 柱移到 C 柱，所需最少移动次数的递推关系是 T(n)=2T(n−1)+1，T(1)=1。T(5) 等于（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "15"
+        },
+        {
+          "key": "B",
+          "text": "16"
+        },
+        {
+          "key": "C",
+          "text": "31"
+        },
+        {
+          "key": "D",
+          "text": "32"
+        }
+      ],
+      "answer": "C",
+      "explanation": "依次计算：T(1)=1，T(2)=3，T(3)=7，T(4)=15，T(5)=31。通项为 T(n)=2ⁿ−1。",
+      "pitfall": "牢记汉诺塔最少移动次数通项 `T(n) = 2^n - 1`，所以 T(5) = 32 - 1 = 31（别错选 32）。"
+    },
+    {
+      "id": "q-m3-7",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#7",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "向下取整",
+        "整除"
+      ],
+      "prompt": "执行 `print(7 / 2, 7 // 2, -7 // 2, 7 % 3)` 的输出是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "3.5 3 -3 1"
+        },
+        {
+          "key": "B",
+          "text": "3.5 3 -4 1"
+        },
+        {
+          "key": "C",
+          "text": "3.5 4 -4 1"
+        },
+        {
+          "key": "D",
+          "text": "3.0 3 -4 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“/”为真除法，7/2=3.5；“//”为向下取整的整除，7//2=3，−7//2=−4；7%3=1。",
+      "pitfall": "Python 的 `//` 是向负无穷方向取整（Floor Division）：`-7 / 2 = -3.5`，向下取整是 `-4` 而不是 `-3`！"
+    },
+    {
+      "id": "q-m3-8",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#8",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "for循环",
+        "continue/break"
+      ],
+      "prompt": "执行下列程序，输出结果是（　）。",
+      "codeSnippet": "x = 0\nfor i in range(5):\n    if i == 2:\n        continue\n    x += i\n    if i == 4:\n        break\nprint(x)",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "B",
+      "explanation": "i=0、1、2、3、4；i=2 时跳过，其余累加：0+1+3+4=8；i=4 后执行 break，循环结束。",
+      "pitfall": "`range(5)` 生成 0,1,2,3,4；i=2 被跳过，i=4 先执行 `x += 4` 后才 `break`，故结果 0+1+3+4=8。",
+      "pythonTutorial": {
+        "title": "模拟卷三 选择#8：for 循环 continue 与 break 执行时机追踪",
+        "goal": "逐轮打印 i 与 x 的值，看清 i=4 先累加再 break。",
+        "code": "x = 0\nfor i in range(5):\n    if i == 2:\n        continue\n    x += i\n    print(f'i={i} -> x={x}')\n    if i == 4:\n        break\nprint('最终输出:', x)",
+        "trace": [
+          "range(5) 生成 0, 1, 2, 3, 4",
+          "i=0: x=0；i=1: x=1；i=2: continue 跳过；i=3: x=4；i=4: x=8 后 break",
+          "最终输出 8"
+        ],
+        "keyTakeaway": "看清 break 写在累加语句之前还是之后——本题在 `x += i` 之后，所以 4 已被加上。"
+      }
+    },
+    {
+      "id": "q-m3-9",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#9",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "字符串格式化"
+      ],
+      "prompt": "执行下列代码，输出结果是（　）。",
+      "codeSnippet": "s = 'Python3'\nprint('{:*^9}'.format(s))",
+      "options": [
+        {
+          "key": "A",
+          "text": "**Python3*"
+        },
+        {
+          "key": "B",
+          "text": "*Python3*"
+        },
+        {
+          "key": "C",
+          "text": "Python3**"
+        },
+        {
+          "key": "D",
+          "text": "*Python3**"
+        }
+      ],
+      "answer": "B",
+      "explanation": "格式控制“:*^9”表示以 * 填充、居中对齐、总宽度为 9；字符串长度为 7，两侧各补 1 个 *，得到 *Python3*。",
+      "pitfall": "`{:*^9}` 中 `*` 是填充符、`^` 是居中对齐、`9` 是总宽度；`'Python3'` 长 7，左右各补 1 个 `*`。",
+      "pythonTutorial": {
+        "title": "模拟卷三 选择#9：format 居中填充格式化 `{:*^9}`",
+        "goal": "验证对齐符号 `<`（左）、`^`（中）、`>`（右）与填充字符效果。",
+        "code": "s = 'Python3'\nprint('原题居中:', '{:*^9}'.format(s))\nprint('左对齐:  ', '{:*<9}'.format(s))\nprint('右对齐:  ', '{:*>9}'.format(s))",
+        "trace": [
+          "'Python3' 长度 7，总宽 9 需补 2 个 '*'",
+          "居中对齐 '^' 左右各补 1 个 '*' -> '*Python3*'"
+        ],
+        "keyTakeaway": "格式化语法 `{:[填充符][对齐<^>][总宽度]}` 是高频选择题考点。"
+      }
+    },
+    {
+      "id": "q-m3-10",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#10",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "列表推导式"
+      ],
+      "prompt": "执行下列代码后，输出结果是（　）。",
+      "codeSnippet": "nums = [1, 2, 3, 4, 5, 6]\nres = [nums[i] for i in range(len(nums)) if i % 2 == 0]\nres.append(nums[-1] * 2)\nprint(res)",
+      "options": [
+        {
+          "key": "A",
+          "text": "[2, 4, 6, 12]"
+        },
+        {
+          "key": "B",
+          "text": "[1, 3, 5, 12]"
+        },
+        {
+          "key": "C",
+          "text": "[1, 3, 5, 6]"
+        },
+        {
+          "key": "D",
+          "text": "[1, 2, 3, 4, 5, 6, 12]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "列表推导式保留偶数下标 0、2、4 的元素，得 [1,3,5]；再追加 nums[-1]*2=12，结果为 [1,3,5,12]。",
+      "pitfall": "条件判断的是下标 `i % 2 == 0`（取下标 0,2,4 的元素 1,3,5），不是判断元素本身是否为偶数！",
+      "pythonTutorial": {
+        "title": "模拟卷三 选择#10：列表推导式按偶数下标筛选 + append",
+        "goal": "验证推导式筛选的是偶数索引 i 而不是偶数元素值。",
+        "code": "nums = [1, 2, 3, 4, 5, 6]\nres = [nums[i] for i in range(len(nums)) if i % 2 == 0]\nprint('推导式结果:', res)\nres.append(nums[-1] * 2)\nprint('最终输出:  ', res)",
+        "trace": [
+          "range(len(nums)) 为 0,1,2,3,4,5；满足 i % 2 == 0 的下标为 0,2,4",
+          "取出 nums[0]=1, nums[2]=3, nums[4]=5 -> res=[1, 3, 5]",
+          "nums[-1]*2 = 6*2 = 12，append 后得 [1, 3, 5, 12]"
+        ],
+        "keyTakeaway": "读推导式一定要看清 if 判断的是下标 `i` 还是元素值 `nums[i]`。"
+      }
+    },
+    {
+      "id": "q-m3-11",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#11",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "元组与集合"
+      ],
+      "prompt": "下列关于元组和集合的说法，正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "元组可以修改其中的元素，集合可以保存重复元素"
+        },
+        {
+          "key": "B",
+          "text": "元组不可变，集合元素无序且不重复"
+        },
+        {
+          "key": "C",
+          "text": "集合支持用下标访问元素"
+        },
+        {
+          "key": "D",
+          "text": "元组和集合都可以直接作为字典的键"
+        }
+      ],
+      "answer": "B",
+      "explanation": "元组是不可变序列，集合是无序、不重复的元素集合；集合不支持下标访问，且集合本身不可哈希，不能直接作为字典的键。",
+      "pitfall": "集合是可变类型（不可哈希），不能直接作字典的键，也不支持下标索引；元组不可变。"
+    },
+    {
+      "id": "q-m3-12",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#12",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "弱人工智能"
+      ],
+      "prompt": "下列哪一项最符合“弱人工智能”的含义（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "具有自我意识和通用推理能力，能完成人类所有认知任务"
+        },
+        {
+          "key": "B",
+          "text": "仅在特定任务或受限环境中表现出智能，如语音识别、机器翻译"
+        },
+        {
+          "key": "C",
+          "text": "完全模拟人脑神经元结构，因此一定具有意识"
+        },
+        {
+          "key": "D",
+          "text": "不使用数据和算法，只依靠预设规则"
+        }
+      ],
+      "answer": "B",
+      "explanation": "弱人工智能（专用人工智能）面向特定任务或领域，如语音识别、图像识别、机器翻译；强人工智能则指具备通用认知能力并可能具有意识的智能体，目前尚未实现。",
+      "pitfall": "当前实际应用的语音识别、翻译、下棋 AI 均为“弱人工智能（专用 AI）”；强人工智能尚未实现。"
+    },
+    {
+      "id": "q-m3-13",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#13",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "K-means",
+        "DBSCAN"
+      ],
+      "prompt": "下列关于 K-means 聚类和 DBSCAN 的说法，正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "K-means 需要预先给出簇的数量 K，对初始中心敏感"
+        },
+        {
+          "key": "B",
+          "text": "DBSCAN 需要预先给出簇的数量 K"
+        },
+        {
+          "key": "C",
+          "text": "K-means 能自动识别任意形状的簇和噪声点"
+        },
+        {
+          "key": "D",
+          "text": "DBSCAN 中所有点都必须划分到某个簇，不能标记噪声"
+        }
+      ],
+      "answer": "A",
+      "explanation": "K-means 需要指定 K，结果受初始中心影响，通常发现球形簇且对噪声敏感；DBSCAN 基于密度，不需要预先指定簇数，能发现任意形状簇并识别噪声点。",
+      "pitfall": "K-means 必须预设 K 且易受初值/噪声影响；DBSCAN 基于密度，无需预设 K 且可识别任意形状簇和噪声点。"
+    },
+    {
+      "id": "q-m3-14",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-1",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#14",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "CNN",
+        "RNN"
+      ],
+      "prompt": "关于循环神经网络（RNN）与卷积神经网络（CNN）的比较，下列说法错误的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "CNN 通过卷积核局部连接和权值共享提取空间特征"
+        },
+        {
+          "key": "B",
+          "text": "RNN 在时间步之间共享参数，适合处理序列数据"
+        },
+        {
+          "key": "C",
+          "text": "RNN 在长序列上可能出现梯度消失或梯度爆炸"
+        },
+        {
+          "key": "D",
+          "text": "CNN 只能处理一维序列，不能处理二维图像"
+        }
+      ],
+      "answer": "D",
+      "explanation": "CNN 可通过二维卷积处理图像，也可处理一维序列；其局部连接、权值共享适合提取空间局部特征。RNN 适合序列建模，但长序列训练可能遇到梯度消失或爆炸。",
+      "pitfall": "CNN 既可用二维卷积处理图像，也可用一维卷积处理音频/文本序列，并非“不能处理二维图像”。"
+    },
+    {
+      "id": "q-m3-15",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-3",
+      "type": "single_choice",
+      "examCategory": "choice",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 选择#15",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "Transformer",
+        "自注意力"
+      ],
+      "prompt": "关于 Transformer 的自注意力机制，下列说法错误的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "自注意力通过查询 Q、键 K、值 V 计算序列中不同位置之间的关联权重"
+        },
+        {
+          "key": "B",
+          "text": "自注意力可以让一个 token 直接关注序列中较远位置的 token"
+        },
+        {
+          "key": "C",
+          "text": "多头注意力可以从不同表示子空间捕获不同的关联模式"
+        },
+        {
+          "key": "D",
+          "text": "自注意力机制必须按时间步严格串行计算，不能并行处理序列位置"
+        }
+      ],
+      "answer": "D",
+      "explanation": "自注意力可同时计算序列各位置之间的注意力权重，适合并行处理；RNN 才需要按时间步串行计算。Q、K、V 和多头机制分别用于计算关联权重和扩展表示子空间。",
+      "pitfall": "Transformer 最大优势正是自注意力可对序列各位置并行计算；严格按时间步串行的是 RNN。"
+    },
+    {
+      "id": "q-m3-16",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 简答#16 (5分)",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "小数转换",
+        "ASCII",
+        "UTF-8"
+      ],
+      "prompt": "请完成下列进制与编码计算：\n（1）十进制数 0.625 转换为二进制小数；\n（2）已知字符 'A' 的 ASCII 码为 65，写出字符 'D' 的 ASCII 码及其对应的 8 位二进制；\n（3）一个常用 UTF-8 汉字通常占几个字节？若一段文本有 100 个汉字和 200 个英文字母（每个英文字母按 1 字节计），按 UTF-8 编码共约占多少字节？",
+      "answer": "（1）0.625=0.5+0.125=0.101₂。\n（2）'D' 的 ASCII 码为 65+3=68；68=64+4，8 位二进制为 0100 0100。\n（3）常用汉字在 UTF-8 中通常占 3 字节；总字节数约为 100×3+200×1=500 字节。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）0.625=0.5+0.125=0.101₂。\n（2）'D' 的 ASCII 码为 65+3=68；68=64+4，8 位二进制为 0100 0100。",
+      "pitfall": "记牢：'A'=65，'D'=65+3=68（0100 0100）；UTF-8 常用汉字 3 字节、英文字母 1 字节。"
+    },
+    {
+      "id": "q-m3-17",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 简答#17 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "汉诺塔",
+        "复杂度",
+        "栈模拟"
+      ],
+      "prompt": "某同学说：“递归一定比循环慢，所以应一律把递归改成循环。”请结合汉诺塔问题回答：\n（1）汉诺塔递归算法的时间复杂度是多少？递归调用栈的空间复杂度是多少？\n（2）为什么该问题用递归表达更自然？\n（3）这是否意味着汉诺塔问题无法用迭代实现？请说明理由。",
+      "answer": "（1）递推式 T(n)=2T(n−1)+1，解得 T(n)=2ⁿ−1，时间复杂度为 O(2ⁿ)；递归调用栈深度为 n，空间复杂度为 O(n)。\n（2）汉诺塔的解法具有自相似结构：把 n 个盘子的问题分解为“移动 n−1 个盘子到辅助柱、移动最大盘、再移动 n−1 个盘子到目标柱”三个同型子问题，递归可直接表达这种分解。\n（3）不是。理论上任何递归算法都可以借助显式栈和循环模拟递归过程，改写为迭代；只是代码通常更复杂，可读性可能下降。选择递归还是迭代，应综合考虑问题结构、运行效率和代码清晰度。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）递推式 T(n)=2T(n−1)+1，解得 T(n)=2ⁿ−1，时间复杂度为 O(2ⁿ)；递归调用栈深度为 n，空间复杂度为 O(n)。\n（2）汉诺塔的解法具有自相似结构：把 n 个盘子的问题分解为“移动 n−1 个盘子到辅助柱、移动最大盘、再移动 n−1 个盘子到目标柱”三个同型子问题，递归可直接表达这种分解。",
+      "pitfall": "汉诺塔时间复杂度 O(2^n)、递归栈空间复杂度 O(n)；理论上任何递归都可用显式栈+循环改写为迭代。"
+    },
+    {
+      "id": "q-m3-18",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 简答#18 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "预训练与微调",
+        "Prompt",
+        "幻觉"
+      ],
+      "prompt": "大语言模型通常先在海量文本上预训练，再经过指令微调或人类反馈对齐，最后通过提示词完成具体任务。请回答：\n（1）预训练阶段为什么属于自监督学习？其训练目标是什么？\n（2）预训练与微调在训练数据和目标上有何区别？\n（3）提示工程是否更新模型参数？标准 Prompt 通常包含哪四个基本要素？\n（4）使用大模型回答事实性问题时可能产生“幻觉”，给出两条降低风险的措施。",
+      "answer": "（1）预训练使用海量无标注文本，根据前文预测下一个词元，文本本身提供监督信号，不需要人工逐条标注，因此属于自监督学习；训练目标是使语言建模的预测误差尽可能小，从而学习语言的概率规律和知识表示。\n（2）预训练使用大规模、通用、无标注文本，重点是学习通用语言规律和世界知识；微调使用规模较小的带标签数据、任务指令数据或领域数据，重点是让模型适应具体任务、领域或对齐人类偏好（如指令微调、人类反馈强化学习），成本相对较低，但要注意过拟合和灾难性遗忘。\n（3）提示工程不更新模型参数，只通过设计输入提示来引导模型输出。标准 Prompt 通常包含任务说明、问题（具体输入）、上下文、输出格式四个基本要素。\n（4）使用 RAG 并给出引用来源；要求模型在不确定时说明“不知道”，禁止编造；降低 temperature；对关键事实进行人工复核；结合工具调用或结构化输出。答出任意两条即可。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）预训练使用海量无标注文本，根据前文预测下一个词元，文本本身提供监督信号，不需要人工逐条标注，因此属于自监督学习；训练目标是使语言建模的预测误差尽可能小，从而学习语言的概率规律和知识表示。\n（2）预训练使用大规模、通用、无标注文本，重点是学习通用语言规律和世界知识；微调使用规模较小的带标签数据、任务指令数据或领域数据，重点是让模型适应具体任务、领域或对齐人类偏好（如指令微调、人类反馈强化学习），成本相对较低，但要注意过拟合和灾难性遗忘。",
+      "pitfall": "注意区分“预训练（海量无标注、自监督预测下一词元）”与“微调（小规模指令/领域数据、防过拟合与灾难性遗忘）”。"
+    },
+    {
+      "id": "q-m3-19",
+      "chapterId": 9,
+      "knowledgePointId": "kp-9-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 简答#19 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "LeNet-5",
+        "感受野",
+        "参数量"
+      ],
+      "prompt": "LeNet-5 是最早成功应用的卷积神经网络之一。请回答：\n（1）与全连接网络相比，卷积层“局部连接”和“权值共享”分别指什么？\n（2）池化层为什么能增强模型对图像小幅平移的鲁棒性？\n（3）若输入图像由 32×32 单通道改为 32×32 三通道，C1 层（6 个 5×5 卷积核，每核 1 个偏置）的参数量由多少变为多少？\n（4）卷积神经网络中的“感受野”是什么？",
+      "answer": "（1）局部连接指每个输出神经元只与输入特征图的一个局部区域相连，而不是与全部输入相连；权值共享指同一个卷积核在输入特征图的不同空间位置重复使用同一组权重。\n（2）池化层对局部区域取最大值或平均值，当图像中的目标发生小幅平移时，池化输出在相邻位置可能保持相同或相近，从而降低模型对精确位置的敏感性；同时扩大感受野，保留主要特征。\n（3）单通道时：6×(5×5×1+1)=156；三通道时：6×(5×5×3+1)=6×76=456。参数量由 156 增加到 456。\n（4）感受野指输出特征图上的一个单元对应到输入图像上的区域大小；网络层数越深、卷积核越大，感受野通常越大，输出单元能“看到”的原始图像范围越广。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）局部连接指每个输出神经元只与输入特征图的一个局部区域相连，而不是与全部输入相连；权值共享指同一个卷积核在输入特征图的不同空间位置重复使用同一组权重。\n（2）池化层对局部区域取最大值或平均值，当图像中的目标发生小幅平移时，池化输出在相邻位置可能保持相同或相近，从而降低模型对精确位置的敏感性；同时扩大感受野，保留主要特征。",
+      "pitfall": "输入变为三通道时每个 5×5 核权重数变为 5×5×3=75，再加 1 个偏置=76，6 个核共 456 个参数。"
+    },
+    {
+      "id": "q-m3-20",
+      "chapterId": 10,
+      "knowledgePointId": "kp-10-3",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 编程#20 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "30分编程",
+        "递归反转整数"
+      ],
+      "prompt": "编写一个递归函数 reverse_num(n)，返回非负整数 n 反转后的整数。例如 reverse_num(12030) 返回 3021，reverse_num(7) 返回 7。要求：\n（1）必须使用递归，不能使用字符串切片或 str；\n（2）写出递归结束条件与递推关系；\n（3）说明函数对末尾为 0 的数是怎样处理的。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：定义递归函数并设置正确的递归基础（2 分）；用 n%10 取末位、n//10 缩小规模（3 分）；用累加参数或等价方法构造反转结果（3 分）；正确处理末尾 0 与 n=0（2 分）。",
+      "explanation": "评分要点：定义递归函数并设置正确的递归基础（2 分）；用 n%10 取末位、n//10 缩小规模（3 分）；用累加参数或等价方法构造反转结果（3 分）；正确处理末尾 0 与 n=0（2 分）。\n递推关系：reverse_num(n,acc)=reverse_num(n//10, acc×10+n%10)，当 n=0 时返回 acc。以 12030 为例：acc 依次变为 0、3、30、302、3021，最后一次 n 变为 0，返回 3021；末尾的 0 会在中间被“吸收”，不会出现在反转结果末尾。",
+      "pitfall": "禁止用 `str()` 切片！带累加参数 `acc=0` 的尾递归写法能自然吞掉原数末尾的 0（如 12030 → 3021）。",
+      "pythonTutorial": {
+        "title": "模拟卷三 编程#20：递归反转非负整数 reverse_num(n)（禁用字符串）",
+        "goal": "掌握带累加参数 acc 的尾递归拆位反转写法，自动处理末尾 0 与 n=0。",
+        "code": "def reverse_num(n, acc=0):\n    if n == 0:\n        return acc\n    return reverse_num(n // 10, acc * 10 + n % 10)\n\nprint('reverse_num(12030) =', reverse_num(12030))\nprint('reverse_num(7)     =', reverse_num(7))\nprint('reverse_num(0)     =', reverse_num(0))",
+        "trace": [
+          "reverse_num(12030, 0) -> reverse_num(1203, 0)（末尾 0 变为 0*10+0=0 被吸收）",
+          "-> reverse_num(120, 3) -> reverse_num(12, 30) -> reverse_num(1, 302)",
+          "-> reverse_num(0, 3021) 触发 n == 0 返回 3021"
+        ],
+        "keyTakeaway": "用默认参数 `acc=0` 传递已反转部分，既符合 `reverse_num(n)` 单参调用要求，又优雅解决末尾 0 问题。"
+      }
+    },
+    {
+      "id": "q-m3-21",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 编程#21 (10分)",
+      "difficulty": 1,
+      "tags": [
+        "模拟卷三",
+        "30分编程",
+        "字符分类统计"
+      ],
+      "prompt": "编写程序：输入一个字符串，统计其中大写字母、小写字母、数字、其他字符的个数，并输出。例如输入 `HIT2026, hello!`，输出：\n大写字母：3\n小写字母：5\n数字：4\n其他字符：3",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：正确读入字符串（1 分）；四个计数器初始化（1 分）；大写字母判断（2 分）；小写字母与数字判断（3 分）；其他字符分支与输出（3 分）。",
+      "explanation": "评分要点：正确读入字符串（1 分）；四个计数器初始化（1 分）；大写字母判断（2 分）；小写字母与数字判断（3 分）；其他字符分支与输出（3 分）。\n说明：也可以使用 ch.isupper()、ch.islower()、ch.isdigit()，但要注意它们对非英文字符的行为；本题按 ASCII 范围判断最稳妥。",
+      "pitfall": "用 `'A' <= ch <= 'Z'` 按 ASCII 范围判断比 `ch.isalpha()` 更稳妥（不会把中文汉字误算进英文字母）。",
+      "pythonTutorial": {
+        "title": "模拟卷三 编程#21：统计字符串中大小写字母、数字与其他字符个数",
+        "goal": "掌握四分支 ASCII 范围判断的稳妥满分写法。",
+        "code": "def count_chars(s):\n    # 考试时 s = input('请输入一个字符串：')\n    upper = lower = digit = other = 0\n    for ch in s:\n        if 'A' <= ch <= 'Z':\n            upper += 1\n        elif 'a' <= ch <= 'z':\n            lower += 1\n        elif '0' <= ch <= '9':\n            digit += 1\n        else:\n            other += 1\n    print('大写字母：', upper)\n    print('小写字母：', lower)\n    print('数字：', digit)\n    print('其他字符：', other)\n\ncount_chars('HIT2026, hello!')",
+        "trace": [
+          "'H','I','T' -> upper=3；'2','0','2','6' -> digit=4",
+          "'h','e','l','l','o' -> lower=5；',',' ','!' -> other=3"
+        ],
+        "keyTakeaway": "Python 支持链式比较 `'A' <= ch <= 'Z'`，比 `isalpha()` 更精准（不会把中文误判为英文字母）。"
+      }
+    },
+    {
+      "id": "q-m3-22",
+      "chapterId": 13,
+      "knowledgePointId": "kp-13-2",
+      "type": "short_answer",
+      "examCategory": "coding",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 编程#22 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "30分编程",
+        "字典统计筛选"
+      ],
+      "prompt": "某班成绩用字典保存：scores={'张三':78, '李四':92, '王五':85, '赵六':88, '钱七':60}。编写程序完成：\n（1）计算全班平均分（保留两位小数）；\n（2）输出最高分及所有获得最高分的学生姓名；\n（3）生成一个新字典，只保留成绩不低于 80 分的同学，并按原字典顺序输出。",
+      "answer": "完整 Python 3 代码见下方教程区；评分要点：计算平均分并用格式化保留两位小数（2 分）；用 max 求最高分（2 分）；遍历 items 找出全部最高分学生（2 分）；筛选生成新字典（2 分）；按原顺序输出（2 分）。",
+      "explanation": "评分要点：计算平均分并用格式化保留两位小数（2 分）；用 max 求最高分（2 分）；遍历 items 找出全部最高分学生（2 分）；筛选生成新字典（2 分）；按原顺序输出（2 分）。\n运行结果：平均分 80.60；最高分 92，最高分学生 ['李四']；不低于 80 分的同学依次为 李四 92、王五 85、赵六 88。",
+      "pitfall": "先求 `highest = max(scores.values())` 再遍历找所有等于 `highest` 的姓名，才能正确处理并列最高分。",
+      "pythonTutorial": {
+        "title": "模拟卷三 编程#22：字典成绩平均分、全部最高分学生与筛选新字典",
+        "goal": "掌握字典 values()/items() 遍历、两位小数格式化与保序筛选。",
+        "code": "scores = {'张三': 78, '李四': 92, '王五': 85, '赵六': 88, '钱七': 60}\n\naverage = sum(scores.values()) / len(scores)\nprint(f'平均分：{average:.2f}')\n\nhighest = max(scores.values())\nbest_students = [name for name, score in scores.items() if score == highest]\nprint('最高分：', highest)\nprint('最高分学生：', best_students)\n\nexcellent = {name: score for name, score in scores.items() if score >= 80}\nprint('不低于80分的同学：')\nfor name, score in excellent.items():\n    print(name, score)",
+        "trace": [
+          "总分 403 / 5 = 80.6 -> 格式化两位小数输出 80.60",
+          "最高分 92，遍历 items 找出全部 92 分学生 ['李四']",
+          "Python 3.7+ 字典保持插入顺序，筛选 >=80 依次输出 李四 92、王五 85、赵六 88"
+        ],
+        "keyTakeaway": "别用 `max(scores, key=scores.get)` 找“所有最高分学生”，因为它只能返回一个，必须先求最高分再遍历匹配。"
+      }
+    },
+    {
+      "id": "q-m3-23",
+      "chapterId": 14,
+      "knowledgePointId": "kp-14-1",
+      "type": "short_answer",
+      "examCategory": "comprehensive",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 综合#23 (10分)",
+      "difficulty": 3,
+      "tags": [
+        "模拟卷三",
+        "综合题",
+        "线性回归",
+        "R²"
+      ],
+      "prompt": "某商店统计了 5 个月广告投入 x（万元）与销售额 y（万元）的数据：\n表1　广告投入与销售额数据\n月份 | 广告投入 x（万元） | 销售额 y（万元）\nA | 1 | 20\nB | 2 | 24\nC | 3 | 26\nD | 4 | 30\nE | 5 | 33\n用一元线性回归模型 y=ax+b 拟合这组数据。请回答：\n（1）写出最小二乘法的目标函数 L(a,b)，并求 x̄、ȳ。\n（2）计算回归系数 a、b，写出回归方程；预测广告投入 6 万元时的销售额。\n（3）求 5 个样本的残差平方和 SSE；若模型 R²=0.96，说明其含义。\n（4）解释斜率 a 的实际意义，并说明能否据此断言“增加广告投入必然带来销售额增加”。",
+      "answer": "（1）L(a,b)=Σ(yᵢ−a xᵢ−b)²；x̄=(1+2+3+4+5)/5=3，ȳ=(20+24+26+30+33)/5=26.6。\n（2）Σxᵢyᵢ=1×20+2×24+3×26+4×30+5×33=431；Σxᵢ²=1+4+9+16+25=55。a=(431−5×3×26.6)/(55−5×9)=(431−399)/10=3.2；b=26.6−3.2×3=17.0。回归方程为 ŷ=3.2x+17.0。x=6 时预测销售额为 3.2×6+17.0=36.2 万元。\n（3）5 个样本的预测值依次为 20.2、23.4、26.6、29.8、33.0，残差依次为 −0.2、0.6、−0.6、0.2、0，故 SSE=(−0.2)²+0.6²+(−0.6)²+0.2²+0²=0.8。R²=0.96 表示在样本数据中，回归模型能解释销售额约 96% 的变异，拟合程度较高；R² 越接近 1，说明模型对样本数据的线性拟合越好。\n（4）a=3.2 表示在样本范围内，广告投入每增加 1 万元，销售额平均增加约 3.2 万元，并不是每个月都恰好增加 3.2 万元。不能据此断言因果关系：样本只有 5 个月，且销售额还可能受季节、促销、价格、竞争等混杂因素影响；一元线性回归只刻画线性相关关系，样本量小且存在外推风险。应扩大样本、控制混杂变量、做多变量回归或对照分析。",
+      "explanation": "核对要点：请对照上方参考答案逐问检查公式、推导步骤与关键术语是否完整。\n（1）L(a,b)=Σ(yᵢ−a xᵢ−b)²；x̄=(1+2+3+4+5)/5=3，ȳ=(20+24+26+30+33)/5=26.6。\n（2）Σxᵢyᵢ=1×20+2×24+3×26+4×30+5×33=431；Σxᵢ²=1+4+9+16+25=55。a=(431−5×3×26.6)/(55−5×9)=(431−399)/10=3.2；b=26.6−3.2×3=17.0。回归方程为 ŷ=3.2x+17.0。x=6 时预测销售额为 3.2×6+17.0=36.2 万元。",
+      "pitfall": "斜率 a 是样本内的平均变化率（线性相关），不能据此直接断定因果关系；R² 表示回归模型解释因变量变异的比例。"
+    },
+    {
+      "id": "q-m3-24",
+      "chapterId": 11,
+      "knowledgePointId": "kp-11-2",
+      "type": "short_answer",
+      "examCategory": "comprehensive",
+      "source": "mock_3",
+      "sourceLabel": "模拟卷三 · 综合#24 (10分)",
+      "difficulty": 2,
+      "tags": [
+        "模拟卷三",
+        "综合题",
+        "多媒体数字化",
+        "存储层次"
+      ],
+      "prompt": "某班级要制作一个校园宣传资料包，包含：一张 1920×1080 的 24 位真彩色未压缩 BMP 图片；一段时长 3 分钟、采样频率 44.1 kHz、量化位数 16 位、双声道的未压缩立体声音频；一段含 200 个汉字和 400 个英文字母的 UTF-8 文本。请回答：\n（1）图片每个像素占多少字节？该图片数据量约为多少 MB？（1 MB=1024×1024 B，结果保留两位小数）\n（2）音频每秒产生多少字节？3 分钟音频数据量约为多少 MB？\n（3）该文本在 UTF-8 下约占多少字节？若改用 ASCII 编码能否正确保存全部汉字？为什么？\n（4）若把图片改为 256 色，像素深度至少为多少位？数据量变为原来的几分之几？制作资料包时，图片、音频为什么要先读入内存，而最终文件通常保存在外存？Cache、内存、外存各起什么作用？",
+      "answer": "（1）24 位 ÷ 8 = 3 字节/像素；数据量 = 1920×1080×3 = 6 220 800 B；6 220 800 ÷ (1024×1024) ≈ 5.93 MB。\n（2）每秒数据量 = 44 100×2×2 = 176 400 B（16 位=2 字节，双声道再乘 2）；3 分钟 = 180 s，数据量 = 176 400×180 = 31 752 000 B；31 752 000 ÷ (1024×1024) ≈ 30.28 MB。\n（3）UTF-8 中常用汉字通常占 3 字节，英文字母占 1 字节，因此文本约占 200×3+400×1=1000 B。ASCII 只定义 0～127 的字符（7 位编码），不能表示汉字，因此改用 ASCII 不能正确保存全部汉字，会出现乱码或需要替换字符。\n（4）256=2⁸，像素深度至少为 8 位；24 位真彩色改为 256 色后，数据量为原来的 8/24=1/3。编辑、处理图片和音频时，相关数据需要先读入内存，CPU 才能直接、快速地访问和运算；外存（硬盘、U 盘等）容量大、可长期保存，但访问速度较慢；内存是 CPU 可直接访问的工作区，存放当前运行的程序和数据；Cache 是位于 CPU 与内存之间的高速小容量缓存，利用程序访问的局部性减少访问主存的延迟。",
+      "explanation": "说明：本题由课件中图像、音频数字化及存储层次示例改编，综合考查第 2、4 讲。\n核对要点：按分问逐条写出关键术语、计算过程与结论。",
+      "pitfall": "音频每秒字节数 = 采样率 × (量化位数/8) × 声道数；注意 44.1 kHz = 44100 Hz，3 分钟 = 180 秒。"
     }
   ]
 }

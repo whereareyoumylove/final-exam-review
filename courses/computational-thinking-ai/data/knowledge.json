@@ -133,7 +133,8 @@
           "relatedQuestionIds": [
             "q-1-2",
             "q-1-e1",
-            "q-1-e2"
+            "q-1-e2",
+            "q-m3-2"
           ],
           "examWeight": 1,
           "weightReason": "基础高频小题"
@@ -190,7 +191,8 @@
             "q-st-1",
             "q-1-e3",
             "q-1-e4",
-            "q-cls-2-1"
+            "q-cls-2-1",
+            "q-m2-16"
           ],
           "examWeight": 3.5,
           "weightReason": "样卷5分简答#4 + 课堂原题"
@@ -289,7 +291,8 @@
             "q-2-1",
             "q-2-e1",
             "q-2-e2",
-            "q-cls-2-2"
+            "q-cls-2-2",
+            "q-m1-2"
           ],
           "examWeight": 1,
           "weightReason": "课堂原题(+66/-66补码)"
@@ -379,7 +382,8 @@
             "q-2-3",
             "q-sz-3",
             "q-2-e4",
-            "q-2-e5"
+            "q-2-e5",
+            "q-m2-2"
           ],
           "examWeight": 0.8,
           "weightReason": "2026深圳真题(16位范围)"
@@ -841,7 +845,8 @@
             "q-6-1",
             "q-6-3",
             "q-6-e1",
-            "q-6-e2"
+            "q-6-e2",
+            "q-m3-13"
           ],
           "examWeight": 0.5,
           "weightReason": "无监督批量分配与更新"
@@ -958,7 +963,11 @@
             "q-cls-4-2",
             "q-cls-4-3",
             "q-cls-4-4",
-            "q-cls-4-5"
+            "q-cls-4-5",
+            "q-m1-3",
+            "q-m1-4",
+            "q-m2-3",
+            "q-m3-3"
           ],
           "examWeight": 5.5,
           "weightReason": "样卷选择#2/#3/#4 + 5道课堂原题"
@@ -1035,7 +1044,9 @@
             "q-st-6",
             "q-7-e3",
             "q-7-e4",
-            "q-cls-2-3"
+            "q-cls-2-3",
+            "q-m1-16",
+            "q-m3-16"
           ],
           "examWeight": 1.5,
           "weightReason": "课堂原题 + 必背ASCII锚点"
@@ -1102,7 +1113,10 @@
             "q-smp-c1",
             "q-7-3",
             "q-7-4",
-            "q-7-e5"
+            "q-7-e5",
+            "q-m1-5",
+            "q-m2-5",
+            "q-m3-5"
           ],
           "examWeight": 2,
           "weightReason": "样卷选择#1 + 指令跟踪手算"
@@ -1226,7 +1240,8 @@
           "relatedQuestionIds": [
             "q-9-e1",
             "q-9-e2",
-            "q-9-e3"
+            "q-9-e3",
+            "q-m3-14"
           ],
           "examWeight": 1,
           "weightReason": "2D卷积滑动与权重共享"
@@ -1362,7 +1377,10 @@
             "q-9-3",
             "q-st-7",
             "q-9-e6",
-            "q-9-e7"
+            "q-9-e7",
+            "q-m1-14",
+            "q-m2-19",
+            "q-m3-19"
           ],
           "examWeight": 1,
           "weightReason": "参数计算与LeNet追踪"
@@ -1408,7 +1426,8 @@
             "q-9-5",
             "q-st-8",
             "q-9-e8",
-            "q-9-e9"
+            "q-9-e9",
+            "q-m1-18"
           ],
           "examWeight": 1,
           "weightReason": "过拟合曲线与减轻策略"
@@ -1455,7 +1474,11 @@
             "q-cls-1-1",
             "q-cls-1-2",
             "q-cls-1-3",
-            "q-cls-1-4"
+            "q-cls-1-4",
+            "q-m1-1",
+            "q-m2-1",
+            "q-m2-23",
+            "q-m3-1"
           ],
           "examWeight": 2,
           "weightReason": "4道课堂原题(小白鼠/偶校验)"
@@ -1519,7 +1542,14 @@
           "relatedQuestionIds": [
             "q-smp-c10",
             "q-cls-3-5",
-            "q-10-c1"
+            "q-10-c1",
+            "q-m1-6",
+            "q-m1-17",
+            "q-m2-6",
+            "q-m2-17",
+            "q-m3-6",
+            "q-m3-17",
+            "q-m3-20"
           ],
           "examWeight": 2.5,
           "weightReason": "样卷选择#10(递归) + 迭代追踪"
@@ -1553,7 +1583,9 @@
             "q-cls-5-1",
             "q-cls-5-2",
             "q-cls-5-7",
-            "q-cls-5-8"
+            "q-cls-5-8",
+            "q-m1-23",
+            "q-m3-4"
           ],
           "examWeight": 4,
           "weightReason": "样卷选择#5/#9 + 4道课堂原题"
@@ -1591,7 +1623,9 @@
             "q-cls-5-3",
             "q-cls-5-4",
             "q-cls-5-5",
-            "q-cls-5-6"
+            "q-cls-5-6",
+            "q-m2-4",
+            "q-m3-24"
           ],
           "examWeight": 5.5,
           "weightReason": "样卷选择#6/#7(磁盘容量) + 4道课堂题"
@@ -1752,7 +1786,15 @@
             "q-smp-p3",
             "q-cls-py-1",
             "q-cls-py-2",
-            "q-13-c1"
+            "q-13-c1",
+            "q-m1-7",
+            "q-m1-8",
+            "q-m1-20",
+            "q-m2-7",
+            "q-m2-8",
+            "q-m2-20",
+            "q-m3-7",
+            "q-m3-8"
           ],
           "examWeight": 8,
           "weightReason": "样卷10分编程#3(素数) + 课堂高频"
@@ -1776,7 +1818,22 @@
             "q-smp-c15",
             "q-smp-p1",
             "q-13-c2",
-            "q-13-c3"
+            "q-13-c3",
+            "q-m1-9",
+            "q-m1-10",
+            "q-m1-11",
+            "q-m1-21",
+            "q-m1-22",
+            "q-m2-9",
+            "q-m2-10",
+            "q-m2-11",
+            "q-m2-21",
+            "q-m2-22",
+            "q-m3-9",
+            "q-m3-10",
+            "q-m3-11",
+            "q-m3-21",
+            "q-m3-22"
           ],
           "examWeight": 9,
           "weightReason": "样卷10分编程#1(矩阵) + 样卷选择#15"
@@ -1864,7 +1921,15 @@
             "q-cls-ai-2",
             "q-cls-ai-3",
             "q-cls-ai-4",
-            "q-cls-ai-5"
+            "q-cls-ai-5",
+            "q-m1-12",
+            "q-m1-13",
+            "q-m1-24",
+            "q-m2-12",
+            "q-m2-13",
+            "q-m2-24",
+            "q-m3-12",
+            "q-m3-23"
           ],
           "examWeight": 3.5,
           "weightReason": "样卷选择#14 + 5道课堂原题"
@@ -1896,7 +1961,8 @@
             "q-smp-ai1",
             "q-cls-ai-6",
             "q-cls-ai-7",
-            "q-14-e1"
+            "q-14-e1",
+            "q-m2-14"
           ],
           "examWeight": 8.5,
           "weightReason": "样卷10分AI综合#1(前向传播手算)"
@@ -1921,7 +1987,13 @@
             "q-cls-ai-8",
             "q-14-e2",
             "q-14-e3",
-            "q-14-comp1"
+            "q-14-comp1",
+            "q-m1-15",
+            "q-m1-19",
+            "q-m2-15",
+            "q-m2-18",
+            "q-m3-15",
+            "q-m3-18"
           ],
           "examWeight": 4,
           "weightReason": "样卷选择#13(Transformer) + 大模型核心"

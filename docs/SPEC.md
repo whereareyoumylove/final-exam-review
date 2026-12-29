@@ -200,3 +200,38 @@
 6. 题型合法性：`single_choice` 必有 `options` 且 `answer` 在选项 key 中；`multi_choice` 必有 `options` 且 `answer` 为非空字符串数组（至少 1 项且每项唯一、均在选项 key 中）；`fill_blank` 必有非空 `acceptedAnswers`；`true_false` 的 `answer` 为布尔值；`short_answer` 的 `answer` 非空。
 7. 所有 `diagramId` 均在允许的 **12 个**图解 ID 集合内。
 8. 统计并打印总题数、考频权重总和（`100.0%`）、各来源分布、各 `examCategory` 分布及含 Python 教程的题数，发现任何异常以非零退出码报错。
+
+---
+
+## 5. V3 增量规范（3 套全真模拟卷 + 知识点详讲与专有名词解释）
+
+### 5.1 新增题库来源（已完成导入，共 248 题 / 必考 231 题）
+- `questions.json` 新增 `mock_1`、`mock_2`、`mock_3` 三种 `source`（各 24 题 = 15 选择 + 4 简答 + 3 编程 + 2 综合，共 72 题，全部关联至 36 个必考知识点，含 21 份经运行验证的 `pythonTutorial`）。
+- 现有 `excludedFromExam: true`（网站第 8 章贪心、第 12 章计算机网络，共 5 个考点 17 题，权重 `0.0%`）保持不变，36 个必考知识点权重之和仍精确为 `100.0%`。
+
+### 5.2 知识点详讲与专有名词解释（`knowledge.json`）
+- 为全部 **36 个必考知识点**（`!ch.excludedFromExam`）：
+  1. **补强详细讲解**：充实 `intuition` 与 `summary`，用通俗、分步、可落地的方式讲透核心原理、手算公式与模拟卷新增高频考点（混淆矩阵 TP/FP/TN/FN、准确率/精确率/召回率与类别不平衡、一元线性回归最小二乘/残差/SSE/$R^2$、朴素贝叶斯条件独立与拉普拉斯平滑、图像/音频数字化计算与 UTF-8、编译/汇编/链接/字节码/PVM、CPU 时间与 CPI、虚拟内存与进程隔离、汉诺塔复杂度与显式栈、CNN 局部连接/权值共享/感受野/池化平移鲁棒性、DBSCAN 对比 K-means、RNN 梯度消失、Transformer 自注意力 Q/K/V 与并行性、自监督预训练/微调/灾难性遗忘、标准 Prompt 四要素、思维链 CoT、RAG 与幻觉、`temperature`、Python 真除法/向下取整整除/引用重绑定/凯撒加密 `ord/chr`/集合对称差 `^` 等）。
+  2. **新增结构化 `glossary` 字段**（每个必考知识点 3–6 个核心专有名词）：
+     ```json
+     "glossary": [
+       { "term": "感受野（Receptive Field）", "explain": "输出特征图上的一个单元所对应的原始输入图像区域大小；网络越深、卷积核越大，感受野越广。" }
+     ]
+     ```
+  3. **文本格式约定**：前端 `rich()` 只解析行内反引号 `` `code` `` 与 `\n` 换行，**禁止**在正文、要点、名词解释中写入 Markdown `**粗体**` 星号（Python 代码中的乘方 `**` 除外）。
+
+### 5.3 前端展示与交互（`app.js`, `styles.css`, `sw.js`）
+1. **知识点速览内嵌「📖 专有名词解释」**：
+   - 在 `pointCard()` 的 `<section class="body">` 内渲染 `p.glossary`（可置于 `intuition` 下方或 `summary` 下方，样式清爽、桌面与 390px 移动端均无横向溢出）。
+   - **严格保持**：关联练习 `<section class="related">` 在 `<section class="body">` 上方；保持 `updateChapterSection()` 局部刷新，切章节绝不跳回页面顶部。
+2. **全局搜索增强**：`search()` 检索知识点时同时匹配 `glossary` 的 `term` 与 `explain`，搜任意专有名词（如“感受野”“拉普拉斯平滑”“CPI”“幻觉”“RAG”）都能直达对应知识点。
+3. **刷题来源筛选 + 速查一键刷模拟卷**：
+   - `sources` 新增 `mock_1: '模拟卷一（24题）'`、`mock_2: '模拟卷二（24题）'`、`mock_3: '模拟卷三（24题）'`。
+   - 在 `renderQuick()`（「考前速查」）顶部提供**「▶ 刷模拟卷一（24题）」「▶ 刷模拟卷二（24题）」「▶ 刷模拟卷三（24题）」**快捷入口（与官方样卷并列或独立紧凑卡片），一键进入对应套卷刷题。
+4. **PWA 缓存更新**：`sw.js` 版本号升级至 **`v8`**（保持 `skipWaiting()` 与联网优先 + 离线缓存回退）。
+
+### 5.4 `scripts/validate_data.mjs` V3 校验更新
+- 允许 `sources` 包含 `mock_1`、`mock_2`、`mock_3`。
+- 校验全部 36 个必考知识点均包含非空 `glossary` 数组（每项均有非空 `term` 和 `explain`），且文本中无多余 Markdown `**...**` 粗体标记。
+- 更新数量断言：14 章（不考 2 章）、41 个知识点（必考 36，不考 5）、总题数 248（必考 231）、`mock_1 === 24`、`mock_2 === 24`、`mock_3 === 24`、必考权重合计 `100.0%`。
+
