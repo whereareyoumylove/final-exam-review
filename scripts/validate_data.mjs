@@ -6,7 +6,7 @@ const diagrams = new Set([
   'logic_gate_circuit', 'mlp_forward_graph',
 ]);
 const mocks = ['mock_1', 'mock_2', 'mock_3'];
-const sources = ['official_sample', 'class_quiz', 'pdf_exercise', 'pdf_selftest', 'past_exam', 'expanded', ...mocks];
+const sources = ['official_sample', 'class_quiz', 'pdf_exercise', 'pdf_selftest', 'past_exam', 'expanded', ...mocks, 'review_bank'];
 const categories = ['choice', 'short', 'coding', 'comprehensive'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const errors = [];
@@ -115,7 +115,9 @@ function validate(course) {
     check(nonempty(q.prompt) && nonempty(q.explanation), q.id + ' 缺少题干或解析');
     if (sources.includes(q.source)) counts[q.source]++;
     else errors.push(q.id + ' 未知来源 ' + q.source);
-    if (mocks.includes(q.source)) check(!excludedChapters.has(q.chapterId), q.id + ' 模拟题不能归入不考章节');
+    if (mocks.includes(q.source) || q.source === 'review_bank') {
+      check(!excludedChapters.has(q.chapterId), q.id + ' 模拟题/复习题库不能归入不考章节');
+    }
     if (categories.includes(q.examCategory)) sections[q.examCategory]++;
     else errors.push(q.id + ' 未知考试板块 examCategory ' + q.examCategory);
     switch (q.type) {
@@ -148,7 +150,7 @@ function validate(course) {
   console.log(course.title + ' · ' + chapters.size + ' 章（不考 ' + excludedChapters.size + ' 章）· ' +
     points.size + ' 个知识点（必考 ' + (points.size - excludedPointCount) + '，不考 ' + excludedPointCount + '）· 总题数 ' +
     questions.size + '（必考 ' + examQuestionCount + '）· 必考权重合计 ' + weightSum.toFixed(1) + '%');
-  console.log('官方样卷 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz);
+  console.log('官方样卷 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz + ' · 复习题库 ' + counts.review_bank);
   console.log(mocks.map((key,i) => '模拟卷' + '一二三'[i] + ' ' + counts[key]).join(' · '));
   console.log('PDF 原题 ' + pdf + '（练习 ' + counts.pdf_exercise + '，自测 ' + counts.pdf_selftest +
     '）· 2026 深圳真题 ' + counts.past_exam + ' · 扩展题 ' + counts.expanded + ' · Python 教程 ' + tutorials);
@@ -159,7 +161,8 @@ function validate(course) {
     check(excludedChapters.size === 2 && excludedChapters.has(8) && excludedChapters.has(12),
       'V3 仅第 8、12 章不考');
     check(points.size === 41 && excludedPointCount === 5, 'V3 应有 41 个知识点，其中必考 36 个');
-    check(questions.size === 248 && examQuestionCount === 231, 'V3 应有 248 道题，其中必考 231 道');
+    check(questions.size === 506 && examQuestionCount === 489, 'V3.1 应有 506 道题，其中必考 489 道');
+    check(counts.review_bank === 258, '复习题库应有 258 题');
     for (const key of mocks) {
       const paper = bank.questions.filter(q => q.source === key);
       check(paper.length === 24, key + ' 应有 24 题');
@@ -169,7 +172,7 @@ function validate(course) {
       }
     }
     check(counts.official_sample === 23 && counts.class_quiz === 39 && pdf === 40 &&
-      counts.past_exam === 3 && counts.expanded === 71, 'V3 各来源题量与规范不符');
+      counts.past_exam === 3 && counts.expanded === 71, 'V3.1 各来源题量与规范不符');
   }
 }
 

@@ -5,9 +5,14 @@
 
 ## Status
 - **State**: `done`
-- **Last updated by**: Antigravity (reviewed Codex V3 commits, verified desktop + mobile QA, merged to `main` and deployed to GitHub Pages)
+- **Last updated by**: Antigravity (V3.1 integrated 258-question review bank `03-复习题库（第1-10讲）`, verified Python tutorials & desktop/mobile QA, deployed to GitHub Pages)
 - **Updated at**: 2026-12-29
-- **Branch**: `main` (fast-forward merged from `feat/v3-mock-exams-glossary`, live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
+- **Branch**: `main` (live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
+
+## 0. Latest Release Summary (V3.1 — Review Bank 258 Qs)
+- Added `review_bank` source (`q-rb-1..246` single-choice with topic explanations + `q-rb-p1..p12` coding questions with Python-verified `pythonTutorial` entries) into `questions.json` and linked into exam-required KPs in `knowledge.json`: total **506** questions (**489** exam-required, **17** excluded in Ch 8 & Ch 12), **61** Python tutorials, exact **100.0%** exam weight sum across 36 exam-required KPs.
+- Added `复习题库（258题）` to Quiz source filter and `▶ 刷复习题库（258题）` to Quick Review (`2×2` grid on mobile, 4-col on desktop), updated `scripts/validate_data.mjs` assertions, and bumped `sw.js` to `v9`.
+- Verified `node --check` + `node scripts/validate_data.mjs` (exit 0) + desktop (`1280x712`) & mobile (`390x844`) browser QA (0 console errors, 0 horizontal overflow, 0px chapter-click scroll jump).
 
 ## 1. Goal & User Requirements (V3: 3 Mock Exams + Detailed KP Explanations & Glossary)
 - **User request**:

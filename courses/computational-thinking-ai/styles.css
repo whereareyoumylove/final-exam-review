@@ -200,7 +200,7 @@ summary:hover { color:var(--green) }
 .glossary dl { border-bottom:1px solid var(--border) }
 .glossary dt { font-weight:650; color:var(--green) }
 .glossary .term-hit { background:var(--mint); box-shadow:inset 3px 0 var(--green) }
-.mock-papers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:20px }
+.mock-papers { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:20px }
 .mock-papers button { color:var(--green); border-color:#c1dfd1; min-height:48px }
 .mock-papers button:hover { background:var(--mint) }
 li { margin:6px 0 }
@@ -265,8 +265,8 @@ body:has(dialog[open]) { overflow:hidden }
   .option[aria-pressed] { padding:11px; gap:10px; margin:9px 0 }
   #sample { font-size:14px; padding-inline:10px }
   .glossary dl > div { grid-template-columns:minmax(0,1fr); gap:4px; padding:10px 8px }
-  .mock-papers { gap:6px; margin-bottom:14px }
-  .mock-papers button { padding:8px 4px; font-size:14px }
+  .mock-papers { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px }
+  .mock-papers button { padding:8px 6px; font-size:13px }
   .filters label { margin:0 auto 0 3px; min-height:42px }
   #shuffle { padding:6px 12px; min-height:39px }
   h2, .prompt { font-size:19px }

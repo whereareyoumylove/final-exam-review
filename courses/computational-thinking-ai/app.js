@@ -11,8 +11,9 @@ const categories = {
 const mockPapers = {
   mock_1: '模拟卷一（24题）', mock_2: '模拟卷二（24题）', mock_3: '模拟卷三（24题）',
 };
+const quickBanks = { ...mockPapers, review_bank: '复习题库（258题）' };
 const sources = {
-  official_sample: '官方样卷（必刷）', ...mockPapers, class_quiz: '课堂原题', pdf: 'PDF 原题',
+  official_sample: '官方样卷（必刷）', ...quickBanks, class_quiz: '课堂原题', pdf: 'PDF 原题',
   past_exam: '2026 深圳真题', python: '含 Python 教程', expanded: '考点扩展',
 };
 const views = ['quiz', 'learn', 'wrong', 'quick'];
@@ -648,8 +649,8 @@ function renderQuick() {
   const sampleCount = questions.filter(q => q.source === 'official_sample').length;
   content.innerHTML = `<div class="heading section"><h2>考前速查</h2>
       <button class="primary" id="sample">▶ 刷全套官方样卷（${sampleCount}题）</button></div>
-    <div class="mock-papers" role="group" aria-label="整套模拟卷练习">
-      ${Object.entries(mockPapers).map(([source, label]) =>
+    <div class="mock-papers" role="group" aria-label="整套模拟卷与复习题库练习">
+      ${Object.entries(quickBanks).map(([source, label]) =>
         `<button data-paper="${source}">▶ 刷${label}</button>`).join('')}
     </div>
     <section class="card"><h2>公式与口诀速查表</h2>
