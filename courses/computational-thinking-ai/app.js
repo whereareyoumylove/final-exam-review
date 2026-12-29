@@ -563,6 +563,32 @@ function pointCard(p, rankInfo = null, totalRanked = 0, showChapterTag = false) 
     </section></article>`;
 }
 
+function chapterWeightBadge(ch, chWeight) {
+  return ch.excludedFromExam
+    ? '<span id="chapterWeight" class="prio-pill prio-off">本章不考 · 权重 0.0%</span>'
+    : `<span id="chapterWeight" class="weight-pill">本章合计权重 ${pct(chWeight)}</span>`;
+}
+
+function chapterBodyHtml(ch, chWeight, rankMap, totalRanked) {
+  return `<div class="chapter-head"><h2>第 ${ch.id} 章　${rich(ch.title)}</h2>${ch.excludedFromExam
+      ? '<span class="prio-pill prio-off">不考章节 · 0.0%</span>'
+      : `<span class="weight-pill">本章权重 ${pct(chWeight)}</span>`}</div>
+    ${ch.excludedFromExam ? '<p class="caution">本章节对应教材第 8–13 章不考范围，已从默认刷题与优先复习推荐中自动排除（内容保留供随时查阅）。</p>' : ''}
+    <p class="goal">${rich(ch.goal)}</p>${ch.points.map(p => pointCard(p, rankMap.get(p.id), totalRanked, false)).join('')}`;
+}
+
+function updateChapterSection() {
+  const ranked = rankedPoints();
+  const rankMap = new Map(ranked.map(item => [item.point.id, item]));
+  const ch = chapters.find(item => item.id === chapter);
+  const chWeight = ch.points.reduce((sum, p) => sum + p.examWeight, 0);
+  $$('.chapters button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.chapter) === chapter));
+  const weightEl = $('#chapterWeight');
+  if (weightEl) weightEl.outerHTML = chapterWeightBadge(ch, chWeight);
+  const bodyEl = $('#chapterBody');
+  if (bodyEl) bodyEl.innerHTML = chapterBodyHtml(ch, chWeight, rankMap, ranked.length);
+}
+
 function renderLearn() {
   const ranked = rankedPoints();
   const rankMap = new Map(ranked.map(item => [item.point.id, item]));
@@ -574,9 +600,7 @@ function renderLearn() {
       <button type="button" data-learn-mode="priority" aria-pressed="${learnMode === 'priority'}">按全课优先度排行</button>
     </div>
     ${learnMode === 'chapter'
-      ? (ch.excludedFromExam
-          ? '<span class="prio-pill prio-off">本章不考 · 权重 0.0%</span>'
-          : `<span class="weight-pill">本章合计权重 ${pct(chWeight)}</span>`)
+      ? chapterWeightBadge(ch, chWeight)
       : `<small>按考频权重 × 个人薄弱度从高到低排列（必考 ${ranked.length} 个知识点，已排除不考章节）</small>`}
   </div>`;
   if (learnMode === 'priority') {
@@ -587,12 +611,7 @@ function renderLearn() {
   content.innerHTML = priorityCard(ranked) + modeBar + `<div class="chapters">${chapters.map(c => {
     const cw = c.points.reduce((sum, p) => sum + p.examWeight, 0);
     return `<button data-chapter="${c.id}" class="${c.excludedFromExam ? 'excluded' : ''}" aria-pressed="${chapter === c.id}">${escape(c.shortTitle)}<span class="ch-tag">${c.excludedFromExam ? '不考' : pct(cw)}</span></button>`;
-  }).join('')}</div>
-    <div class="chapter-head"><h2>第 ${ch.id} 章　${rich(ch.title)}</h2>${ch.excludedFromExam
-      ? '<span class="prio-pill prio-off">不考章节 · 0.0%</span>'
-      : `<span class="weight-pill">本章权重 ${pct(chWeight)}</span>`}</div>
-    ${ch.excludedFromExam ? '<p class="caution">本章节对应教材第 8–13 章不考范围，已从默认刷题与优先复习推荐中自动排除（内容保留供随时查阅）。</p>' : ''}
-    <p class="goal">${rich(ch.goal)}</p>${ch.points.map(p => pointCard(p, rankMap.get(p.id), ranked.length, false)).join('')}`;
+  }).join('')}</div><div id="chapterBody">${chapterBodyHtml(ch, chWeight, rankMap, ranked.length)}</div>`;
   const active = $('.chapters [aria-pressed="true"]');
   active.parentElement.scrollLeft = active.offsetLeft - 40;
 }
@@ -692,9 +711,16 @@ document.addEventListener('click', event => {
       view('learn', d.point);
     }
   } else if (d.chapter) {
+    const nextChapter = Number(d.chapter);
+    const inLearnChapter = state.lastView === 'learn' && learnMode === 'chapter' && !modal.open && $('#chapterBody');
     learnMode = 'chapter';
-    chapter = Number(d.chapter);
-    view('learn');
+    chapter = nextChapter;
+    if (inLearnChapter) {
+      updateChapterSection();
+    } else {
+      view('learn');
+      $('.chapters')?.scrollIntoView({ block: 'start' });
+    }
   } else if (d.drill) {
     const p = points.get(d.drill);
     start({ ids:p.relatedQuestionIds, label:p.section + ' ' + p.title });
