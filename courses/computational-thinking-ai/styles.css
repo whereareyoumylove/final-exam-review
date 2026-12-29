@@ -147,6 +147,25 @@ code { font-family:Consolas,"Courier New",monospace }
 #position b { color:var(--green); font-size:18px }
 .chapters { position:relative; display:flex; gap:8px; overflow:auto; padding:3px 0 8px; scrollbar-width:thin }
 .chapters button { flex:none }
+.priority { margin:18px 0 16px; background:linear-gradient(180deg,#fbfffd,#ffffff) }
+.priority-list { list-style:none; margin:14px 0 0; padding:0 }
+.priority-item { display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--border) }
+.rank { flex:none; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--green); background:var(--mint) }
+.priority-item:first-child .rank { background:var(--green); color:white }
+.priority-go { flex:1; min-width:0; border:0; background:none; padding:2px 0; min-height:0; text-align:left; font-weight:500 }
+.priority-go b { display:block; font-size:15px; line-height:1.45 }
+.priority-go small { display:block; margin-top:2px; font-size:13px }
+.priority-meta { display:flex; align-items:center; gap:8px; flex:none }
+.priority-drill { min-height:36px; padding:4px 8px; white-space:nowrap }
+.weight-pill { display:inline-block; font-size:13px; font-weight:650; padding:3px 9px; border-radius:6px; color:#8d4512; background:#fff3e3; white-space:nowrap }
+.share-pill { font-size:12px; color:var(--muted); white-space:nowrap }
+.learn-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:16px 0 12px }
+.mode-switch { display:inline-flex; gap:6px; padding:4px; border-radius:11px; background:#eaf2ee; border:1px solid var(--border) }
+.mode-switch button { border:0; background:transparent; min-height:36px; padding:6px 14px; border-radius:8px; font-size:14px; color:#4b645d }
+.mode-switch button[aria-pressed="true"] { background:white; color:var(--green); box-shadow:0 1px 4px #0f3a2e14 }
+.point-badges { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+.weight-reason { margin:6px 0 0; font-size:13px; color:var(--muted) }
+.chapter-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
 .point.highlight { border-color:#3c9d7e; box-shadow:0 0 0 3px #d4eee3 }
 em { font-style:normal; color:var(--green); margin-right:6px }
 .related { margin:16px 0 24px }
@@ -227,7 +246,12 @@ body:has(dialog[open]) { overflow:hidden }
   .topic { padding-bottom:12px; margin-bottom:15px }
   .meta, small, .status { font-size:12px }
   .meta, .row summary { gap:6px }
-  .chip, .python, .badge { font-size:12px; padding:2px 6px }
+  .chip, .python, .badge, .weight-pill { font-size:12px; padding:2px 6px }
+  .priority-item { flex-wrap:wrap; gap:8px; padding:10px 0 }
+  .priority-meta { width:100%; padding-left:42px; justify-content:space-between }
+  .rank { width:30px; height:30px; font-size:12px }
+  .mode-switch { width:100% }
+  .mode-switch button { flex:1; padding:6px 8px; font-size:13px }
   .actions input { flex-basis:100% }
   .actions button { flex:auto }
   .rule { grid-template-columns:1fr auto; gap:6px }

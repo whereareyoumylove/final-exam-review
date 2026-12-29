@@ -20,7 +20,7 @@ const normalize = s => s.normalize('NFKC').trim().toLowerCase();
 const list = (items, tag = 'ul') => `<${tag}>${items.map(s => `<li>${rich(s)}</li>`).join('')}</${tag}>`;
 const day = () => new Date().toLocaleDateString('sv-SE');
 let course, chapters, cheatsheet, roadmap, questions, byId, points, state;
-let chapter = 1, wrongChapter = '', deck = [], position = 0, filter = {};
+let chapter = 1, learnMode = 'chapter', wrongChapter = '', deck = [], position = 0, filter = {};
 const mastered = id => state.masteredIds.includes(id);
 const wrongIds = () => Object.keys(state.wrongMap);
 const current = () => deck[position];
@@ -217,6 +217,10 @@ function showResult(box, correct, selected) {
     $('.rowStatus', row).innerHTML = statusLabel(q.id);
     const point = row.closest('.point');
     if (point) $('.badge', point).textContent = badge(points.get(point.id));
+    if (state.lastView === 'learn') {
+      const boxEl = $('#priorityBox');
+      if (boxEl) boxEl.outerHTML = priorityCard(rankedPoints());
+    }
     if (state.lastView === 'wrong') {
       $('.times', row).textContent = correct ? '已移出' : '错 ' + state.wrongMap[q.id] + ' 次';
       $('[data-master]', row).hidden = correct;
@@ -436,14 +440,70 @@ function table({ headers, rows }) {
     <tbody>${rows.map(row => `<tr>${row.map(s => `<td>${rich(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
+const pct = n => n.toFixed(1) + '%';
+
 function badge(p) {
   return `已掌握 ${p.relatedQuestionIds.filter(mastered).length}/${p.relatedQuestionIds.length} 题`;
 }
 
-function pointCard(p) {
+function pointMetrics(p) {
+  const total = p.relatedQuestionIds.length;
+  const masteredCount = p.relatedQuestionIds.filter(mastered).length;
+  const unmastered = total - masteredCount;
+  const wrongCount = p.relatedQuestionIds.filter(id => state.wrongMap[id]).length;
+  const unmasteredRatio = total ? unmastered / total : 0;
+  const wrongBoost = 1 + 0.35 * wrongCount;
+  const score = p.examWeight * (0.25 + 0.75 * unmasteredRatio) * wrongBoost;
+  return { point: p, total, masteredCount, unmastered, wrongCount, score };
+}
+
+function rankedPoints() {
+  const items = [...points.values()].map(pointMetrics);
+  const totalScore = items.reduce((sum, item) => sum + item.score, 0) || 1;
+  items.sort((a, b) => (b.score - a.score) || (b.point.examWeight - a.point.examWeight) || (a.point.chapterId - b.point.chapterId));
+  return items.map((item, i) => ({ ...item, rank: i + 1, share: (item.score / totalScore) * 100 }));
+}
+
+function priorityCard(ranked) {
+  const top = ranked.slice(0, 5);
+  return `<section class="card priority" id="priorityBox" aria-label="优先复习推荐">
+    <div class="heading">
+      <div><h3>🔥 优先复习推荐（Top 5）</h3><small>综合考频权重 % 与你的未掌握/错题情况动态排序</small></div>
+      <span class="chip">考频总权 100.0%</span>
+    </div>
+    <ol class="priority-list">${top.map(item => {
+      const p = item.point;
+      const weak = item.wrongCount ? `错 ${item.wrongCount} 题` :
+        item.unmastered ? `未掌握 ${item.unmastered}/${item.total}` : '已全部掌握';
+      const weakClass = item.wrongCount ? 'bad' : item.unmastered ? '' : 'ok';
+      return `<li class="priority-item">
+        <span class="rank">#${item.rank}</span>
+        <button type="button" class="priority-go" data-point="${p.id}">
+          <b>${escape(p.section)} ${rich(p.title)}</b>
+          <small>第 ${p.chapterId} 章 · ${escape(p.weightReason)} · <span class="${weakClass}">${weak}</span></small>
+        </button>
+        <div class="priority-meta">
+          <span class="weight-pill" title="考试考频权重">考频 ${pct(p.examWeight)}</span>
+          <small class="share-pill" title="当前动态优先占比">推荐 ${pct(item.share)}</small>
+          <button type="button" class="link priority-drill" data-drill="${p.id}">▶ 专刷</button>
+        </div>
+      </li>`;
+    }).join('')}</ol>
+  </section>`;
+}
+
+function pointCard(p, rankInfo = null) {
   const ex = p.example;
   return `<article class="card point" id="${p.id}">
-    <div class="heading"><h2><em>${escape(p.section)}</em> ${rich(p.title)}</h2><span class="badge">${badge(p)}</span></div>
+    <div class="heading">
+      <h2><em>${escape(p.section)}</em> ${rich(p.title)}</h2>
+      <div class="point-badges">
+        ${rankInfo ? `<span class="chip">#${rankInfo.rank} · 第 ${p.chapterId} 章</span>` : ''}
+        <span class="weight-pill" title="${escape(p.weightReason)}">权重 ${pct(p.examWeight)}</span>
+        <span class="badge">${badge(p)}</span>
+      </div>
+    </div>
+    <p class="weight-reason">考频权重 ${pct(p.examWeight)}${rankInfo ? ` · 当前推荐占比 ${pct(rankInfo.share)}` : ''} · ${escape(p.weightReason)}</p>
     <section class="related"><div class="heading"><h3>关联练习</h3>
       <button class="link" data-drill="${p.id}">▶ 专刷本考点全部 ${p.relatedQuestionIds.length} 题</button></div>
       ${p.relatedQuestionIds.map(id => row(byId.get(id))).join('')}</section>
@@ -458,10 +518,26 @@ function pointCard(p) {
 }
 
 function renderLearn() {
+  const ranked = rankedPoints();
   const ch = chapters.find(item => item.id === chapter);
-  content.innerHTML = `<div class="chapters">${chapters.map(c =>
+  const chWeight = ch.points.reduce((sum, p) => sum + p.examWeight, 0);
+  const modeBar = `<div class="learn-bar">
+    <div class="mode-switch" role="group" aria-label="知识点浏览模式">
+      <button type="button" data-learn-mode="chapter" aria-pressed="${learnMode === 'chapter'}">按章节查看</button>
+      <button type="button" data-learn-mode="priority" aria-pressed="${learnMode === 'priority'}">按全课优先度排行</button>
+    </div>
+    ${learnMode === 'chapter'
+      ? `<span class="weight-pill">本章合计权重 ${pct(chWeight)}</span>`
+      : `<small>按考频权重 × 个人薄弱度从高到低排列（共 ${ranked.length} 个知识点）</small>`}
+  </div>`;
+  if (learnMode === 'priority') {
+    content.innerHTML = priorityCard(ranked) + modeBar + ranked.map(item => pointCard(item.point, item)).join('');
+    return;
+  }
+  content.innerHTML = priorityCard(ranked) + modeBar + `<div class="chapters">${chapters.map(c =>
     `<button data-chapter="${c.id}" aria-pressed="${chapter === c.id}">${escape(c.shortTitle)}</button>`).join('')}</div>
-    <h2>第 ${ch.id} 章　${rich(ch.title)}</h2><p class="goal">${rich(ch.goal)}</p>${ch.points.map(pointCard).join('')}`;
+    <div class="chapter-head"><h2>第 ${ch.id} 章　${rich(ch.title)}</h2><span class="weight-pill">本章权重 ${pct(chWeight)}</span></div>
+    <p class="goal">${rich(ch.goal)}</p>${ch.points.map(p => pointCard(p)).join('')}`;
   const active = $('.chapters [aria-pressed="true"]');
   active.parentElement.scrollLeft = active.offsetLeft - 40;
 }
@@ -529,8 +605,10 @@ function view(name, pointId) {
   window.scrollTo(0, 0);
   if (pointId) {
     const card = document.getElementById(pointId);
-    card.classList.add('highlight');
-    card.scrollIntoView();
+    if (card) {
+      card.classList.add('highlight');
+      card.scrollIntoView();
+    }
   }
 }
 
@@ -538,13 +616,29 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || !state) return;
   const d = button.dataset;
-  if (d.view && d.view !== state.lastView) {
+  if (d.learnMode && d.learnMode !== learnMode) {
+    learnMode = d.learnMode;
+    renderLearn();
+  } else if (d.view && d.view !== state.lastView) {
     if (d.view === 'wrong') wrongChapter = '';
     if (d.view === 'quiz' && filter.pending) buildDeck();
     view(d.view);
-  } else if (d.point || d.chapter) {
-    chapter = d.point ? points.get(d.point).chapterId : Number(d.chapter);
-    view('learn', d.point);
+  } else if (d.point) {
+    chapter = points.get(d.point).chapterId;
+    if (state.lastView === 'learn' && learnMode === 'priority' && !modal.open) {
+      $$('.point.highlight').forEach(el => el.classList.remove('highlight'));
+      const card = document.getElementById(d.point);
+      if (card) {
+        card.classList.add('highlight');
+        card.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      view('learn', d.point);
+    }
+  } else if (d.chapter) {
+    learnMode = 'chapter';
+    chapter = Number(d.chapter);
+    view('learn');
   } else if (d.drill) {
     const p = points.get(d.drill);
     start({ ids:p.relatedQuestionIds, label:p.section + ' ' + p.title });
@@ -576,7 +670,7 @@ function search() {
     if (key) {
       for (const p of points.values()) {
         if (normalize([p.title, p.intuition, ...p.summary].join(' ')).includes(key)) {
-          hits.push(`<button data-point="${p.id}"><small>知识点 · ${p.section}</small>${rich(p.title)}</button>`);
+          hits.push(`<button data-point="${p.id}"><small>知识点 · ${p.section} · 权重 ${pct(p.examWeight)}</small>${rich(p.title)}</button>`);
         }
       }
       for (const q of questions) {
@@ -592,6 +686,7 @@ function search() {
 function replaceState(data) {
   state = data;
   chapter = 1;
+  learnMode = 'chapter';
   wrongChapter = '';
   filter = {};
   buildDeck();
