@@ -4,10 +4,10 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `ready_for_review`
-- **Last updated by**: Codex
+- **State**: `done`
+- **Last updated by**: Antigravity (reviewed Codex V3 commits, verified desktop + mobile QA, merged to `main` and deployed to GitHub Pages)
 - **Updated at**: 2026-12-29
-- **Branch**: `feat/v3-mock-exams-glossary` (branched from `main` at `628ef2e`; live V2.2 remains untouched on `main`).
+- **Branch**: `main` (fast-forward merged from `feat/v3-mock-exams-glossary`, live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
 
 ## 1. Goal & User Requirements (V3: 3 Mock Exams + Detailed KP Explanations & Glossary)
 - **User request**:
@@ -39,7 +39,7 @@
     - Update course assertions to `248` total (`231` exam), `mock_1 === 24`, `mock_2 === 24`, `mock_3 === 24`, `100.0%` exam weight sum.
   - Run `node --check courses/computational-thinking-ai/app.js && node --check courses/computational-thinking-ai/sw.js && node --check scripts/validate_data.mjs && node scripts/validate_data.mjs` and confirm exit `0`.
   - Update `HANDOFF.md` to `ready_for_review` and push `feat/v3-mock-exams-glossary`.
-- [ ] **Antigravity Final Review & Deploy**: Review Codex commits on `feat/v3-mock-exams-glossary`, run desktop + `390x844` mobile browser QA, merge to `main`, and verify GitHub Pages build.
+- [x] **Antigravity Final Review & Deploy**: Reviewed Codex commits (`a4024c5..811e4b8`) on `feat/v3-mock-exams-glossary`, ran `node --check` + `node scripts/validate_data.mjs` + desktop (`1280x712`) & mobile (`390x844`) browser QA, fast-forward merged to `main`, and verified GitHub Pages build.
 
 ## 3. Files Changed on `feat/v3-mock-exams-glossary`
 
@@ -52,7 +52,7 @@
 - `courses/computational-thinking-ai/data/questions.json` — Added 72 mock exam questions (`q-m1-1..24`, `q-m2-1..24`, `q-m3-1..24`) with complete answers, explanations, rubrics, and 21 tested Python tutorials (`176 → 248` total).
 - `courses/computational-thinking-ai/data/knowledge.json` — Linked all 72 mock question IDs into `relatedQuestionIds` of their matching exam-required KPs.
 - `docs/SPEC.md` — Added Section 5 (V3 Specification).
-- `HANDOFF.md` — Updated for V3 Codex handoff.
+- `HANDOFF.md` — Updated for V3 Codex handoff and final release.
 
 ## 4. Verification / Commands Run & Results
 - Executed all 21 new `pythonTutorial.code` scripts and all choice `codeSnippet`s with Python 3.12 → **all 21 passed with exit 0**.
@@ -60,10 +60,10 @@
 - Codex ran `node --check` on `app.js`, `sw.js` and `scripts/validate_data.mjs`. All passed. `node scripts/validate_data.mjs` exited 0 with 14 chapters, 41 topics (36 required), 248 questions (231 required), 100.0% exam weight and 49 Python tutorials. All 47 deliberately invalid test fixtures exited 1.
 - Local Edge tests at 1366×844 and 390×844 under the Pages subpath passed without console or HTTP errors. Verified 181 rendered definitions, related-question order on all 41 cards, in-place switching for every chapter, priority mode and badge updates, excluded topics, search by term and definition, and links to highlighted entries. Checked all 72 mock IDs, answer panels, tutorial presence and order, each source filter, quick launch, inline practice, wrong-answer tracking and offline search.
 - A separate local test served V2.2 from `628ef2e`, recorded answers and one checked pitfall, then updated the same origin to `v8`. Cache `v7` was removed and offline reopening preserved mastered IDs, wrong counts, daily progress, the checklist and last view. The stored bank total updated from 176 to 248.
+- Antigravity independent browser QA (`1280x712` desktop & `390x844` mobile on local subpath server): verified `必考已掌握 0 / 231 题`, `模拟卷一/二/三` source filter & 1-click launch from `速查`, highlighted Python tutorial on `q-m1-20`, global glossary search (`感受野` → direct scroll + `.term-hit` highlight), `📖 专有名词解释` below `关联练习`, 0px scroll jump on chapter tab clicks, 0 horizontal overflow on mobile, and 0 console errors.
 
 ## 5. Immediate Next Action
-1. Review the commits after `2349d76` and rerun the data validator. Spot-check glossary searches such as “感受野”, “拉普拉斯平滑”, “CPI” and “RAG” and the three paper shortcuts.
-2. After review, merge and verify GitHub Pages on a physical phone, including an online update and offline relaunch. Codex did not modify `main` or publish V3.
+- V3 is complete, merged to `main`, and live on GitHub Pages. Ready for the user's next course or feature request (follow Mandatory Two-Step Pre-Work for any new feature/course).
 
 ## 6. Decisions, Gotchas & Dead Ends
 - **No markdown `**bold**` in JSON prose**: `rich()` in `app.js` only renders backticks `` `code` `` and `\n`, NOT `**...**`. Do not write `**...**` in `knowledge.json` explanations or glossary items (Python `**` power operator inside code is fine).
