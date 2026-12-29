@@ -8,8 +8,11 @@ const types = { single_choice: '单选', multi_choice: '多选', true_false: '�
 const categories = {
   choice: '选择题 (30分)', short: '简答题 (20分)', coding: '编程题 (30分)', comprehensive: '综合/AI大题 (20分)',
 };
+const mockPapers = {
+  mock_1: '模拟卷一（24题）', mock_2: '模拟卷二（24题）', mock_3: '模拟卷三（24题）',
+};
 const sources = {
-  official_sample: '官方样卷（必刷）', class_quiz: '课堂原题', pdf: 'PDF 原题',
+  official_sample: '官方样卷（必刷）', ...mockPapers, class_quiz: '课堂原题', pdf: 'PDF 原题',
   past_exam: '2026 深圳真题', python: '含 Python 教程', expanded: '考点扩展',
 };
 const views = ['quiz', 'learn', 'wrong', 'quick'];
@@ -532,6 +535,14 @@ function priorityCard(ranked) {
   </section>`;
 }
 
+function glossary(entries) {
+  if (!entries?.length) return '';
+  return `<section class="glossary"><h4>📖 专有名词解释</h4>
+    <dl>${entries.map(({term, explain}) => `<div>
+      <dt>${rich(term)}</dt><dd>${rich(explain)}</dd>
+    </div>`).join('')}</dl></section>`;
+}
+
 function pointCard(p, rankInfo = null, totalRanked = 0, showChapterTag = false) {
   const ex = p.example;
   const excluded = isExcludedChapter(p.chapterId) || !rankInfo;
@@ -554,6 +565,7 @@ function pointCard(p, rankInfo = null, totalRanked = 0, showChapterTag = false) 
       <button class="link" data-drill="${p.id}">▶ 专刷本考点全部 ${p.relatedQuestionIds.length} 题</button></div>
       ${p.relatedQuestionIds.map(id => row(byId.get(id))).join('')}</section>
     <section class="body"><h3>知识点速览</h3><p class="note">${rich(p.intuition)}</p>
+      ${glossary(p.glossary)}
       ${list(p.summary)}
       ${p.formulas ? `<div class="formula">${p.formulas.map(rich).join('<br>')}</div>` : ''}
       ${p.table ? table(p.table) : ''}
@@ -636,6 +648,10 @@ function renderQuick() {
   const sampleCount = questions.filter(q => q.source === 'official_sample').length;
   content.innerHTML = `<div class="heading section"><h2>考前速查</h2>
       <button class="primary" id="sample">▶ 刷全套官方样卷（${sampleCount}题）</button></div>
+    <div class="mock-papers" role="group" aria-label="整套模拟卷练习">
+      ${Object.entries(mockPapers).map(([source, label]) =>
+        `<button data-paper="${source}">▶ 刷${label}</button>`).join('')}
+    </div>
     <section class="card"><h2>公式与口诀速查表</h2>
       <input type="search" id="keyword" aria-label="过滤公式" placeholder="按关键词过滤公式与口诀">
       <div id="rules"></div></section>
@@ -653,6 +669,9 @@ function renderQuick() {
     <section class="card"><h2>复习路线建议</h2>
       ${roadmap.map(s => `<h4>${s.step}. ${rich(s.title)}</h4><p>${rich(s.tip)}</p>`).join('')}</section>`;
   $('#sample').onclick = () => start({ source:'official_sample' });
+  $$('[data-paper]', content).forEach(button => {
+    button.onclick = () => start({ source:button.dataset.paper });
+  });
   $('#test').onclick = () => start({ ids:cheatsheet.selfTestIds, label:'考前自测' });
   $('#keyword').oninput = event => {
     const key = normalize(event.target.value);
@@ -709,6 +728,11 @@ document.addEventListener('click', event => {
       }
     } else {
       view('learn', d.point);
+      if (d.term !== undefined) {
+        const entry = $$('.glossary dl > div', document.getElementById(d.point))[Number(d.term)];
+        entry.classList.add('term-hit');
+        entry.scrollIntoView({ block:'center' });
+      }
     }
   } else if (d.chapter) {
     const nextChapter = Number(d.chapter);
@@ -745,7 +769,7 @@ function openModal(title, body) {
 $('#close').onclick = () => modal.close();
 
 function search() {
-  openModal('全局搜索', `<input type="search" placeholder="搜索知识点、题干或解析" aria-label="搜索内容">
+  openModal('全局搜索', `<input type="search" placeholder="搜索知识点、专有名词、题干或解析" aria-label="搜索内容">
     <div id="results"></div>`);
   const rankMap = new Map(rankedPoints().map(item => [item.point.id, item]));
   const input = $('#panel input');
@@ -754,8 +778,16 @@ function search() {
     const key = normalize(input.value);
     const hits = [];
     if (key) {
+      const termHits = [];
       for (const p of points.values()) {
-        if (normalize([p.title, p.intuition, ...p.summary].join(' ')).includes(key)) {
+        const terms = p.glossary || [];
+        const matches = value => normalize(value.replaceAll('\x60', '')).includes(key);
+        let index = terms.findIndex(entry => matches(entry.term));
+        if (index < 0) index = terms.findIndex(entry => matches(entry.explain));
+        if (index >= 0) {
+          termHits.push(`<button data-point="${p.id}" data-term="${index}">
+            <small>专有名词 · ${escape(p.section)}　${rich(p.title)}</small>${rich(terms[index].term)}</button>`);
+        } else if (matches([p.title, p.intuition, ...p.summary].join(' '))) {
           const info = rankMap.get(p.id);
           const tag = isExcludedChapter(p.chapterId) || !info
             ? '不考 · 0.0%'
@@ -763,6 +795,7 @@ function search() {
           hits.push(`<button data-point="${p.id}"><small>知识点 · ${p.section} · ${tag}</small>${rich(p.title)}</button>`);
         }
       }
+      hits.unshift(...termHits);
       for (const q of questions) {
         if (normalize(q.prompt + ' ' + q.explanation).includes(key)) {
           const off = isExcludedChapter(q.chapterId) ? ' · 不考章节' : '';

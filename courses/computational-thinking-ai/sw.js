@@ -1,6 +1,6 @@
 const prefix = 'fer-ctai-' + self.registration.scope + '-';
 // Bump when the shell or any cached course data changes.
-const version = prefix + 'v7';
+const version = prefix + 'v8';
 const assets = [
   './', './index.html', './styles.css', './app.js', './diagrams.js',
   './manifest.webmanifest', './assets/icon.svg', './data/knowledge.json',
