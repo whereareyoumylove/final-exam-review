@@ -4,8 +4,8 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `ready_for_handoff`
-- **Last updated by**: Antigravity
+- **State**: `ready_for_review`
+- **Last updated by**: Codex
 - **Updated at**: 2026-12-29
 - **Branch**: `feat/v3-mock-exams-glossary` (branched from `main` at `628ef2e`; live V2.2 remains untouched on `main`).
 
@@ -21,11 +21,11 @@
 - [x] Branched `feat/v3-mock-exams-glossary` from `main` (`628ef2e`) (Antigravity).
 - [x] Extracted all 72 mock exam questions verbatim from the uploaded `.docx` (including code indentation, tables, answers, scoring rubrics, and 21 Python-verified `pythonTutorial` entries), merged into `courses/computational-thinking-ai/data/questions.json` (`176 → 248` total, `231` exam-required), and linked every question to its exam-required KP in `knowledge.json` (Antigravity).
 - [x] Updated `docs/SPEC.md` §5 with complete V3 schema, UI contract, and validator requirements (Antigravity).
-- [ ] **Codex Task 1 — Detailed KP Explanations & Glossary (`courses/computational-thinking-ai/data/knowledge.json`)**:
+- [x] **Codex Task 1 — Detailed KP Explanations & Glossary (`courses/computational-thinking-ai/data/knowledge.json`)**:
   - Enrich all **36 exam-required KPs** (`!ch.excludedFromExam`) with detailed, easy-to-understand explanations (`intuition` + `summary`) — making sure all mock-exam concepts are clearly explained (confusion matrix TP/FP/TN/FN, accuracy/precision/recall & class imbalance, OLS linear regression/residual/SSE/$R^2$/correlation vs causation, Naive Bayes conditional independence & Laplace smoothing, BMP/audio digitization & UTF-8, compile/assemble/link/bytecode/PVM, CPU time & CPI, virtual memory & process isolation, Tower of Hanoi complexity & explicit stack, CNN local connectivity/weight sharing/receptive field/pooling translation invariance, DBSCAN vs K-means, RNN vanishing gradient, Transformer Q/K/V self-attention parallelism, self-supervised pretraining vs fine-tuning vs catastrophic forgetting, 4-element Prompt, CoT, RAG & hallucination, `temperature`, Python `/` vs `//` floor division, list reference rebinding, Caesar cipher `ord/chr`, set symmetric difference `^`).
   - Add structured `glossary: [{ term, explain }]` (3–6 key terms per exam-required KP).
   - Do NOT use markdown `**bold**` asterisks in prose (`rich()` only renders backticks `` `code` `` and `\n`); do NOT alter `id`, `examWeight` (must stay exact `100.0%`), `excludedFromExam`, or `relatedQuestionIds`.
-- [ ] **Codex Task 2 — Frontend UI & Validator (`app.js`, `styles.css`, `sw.js`, `scripts/validate_data.mjs`)**:
+- [x] **Codex Task 2 — Frontend UI & Validator (`app.js`, `styles.css`, `sw.js`, `scripts/validate_data.mjs`)**:
   - `app.js` + `styles.css`:
     - Render `p.glossary` as a clean **「📖 专有名词解释」** block inside `<section class="body">` of `pointCard()` (strictly below `<section class="related">`).
     - Include `p.glossary` (`term` + `explain`) in global `search()` matching so searching any technical term jumps to its KP.
@@ -41,7 +41,14 @@
   - Update `HANDOFF.md` to `ready_for_review` and push `feat/v3-mock-exams-glossary`.
 - [ ] **Antigravity Final Review & Deploy**: Review Codex commits on `feat/v3-mock-exams-glossary`, run desktop + `390x844` mobile browser QA, merge to `main`, and verify GitHub Pages build.
 
-## 3. Files Changed on `feat/v3-mock-exams-glossary` (Committed by Antigravity)
+## 3. Files Changed on `feat/v3-mock-exams-glossary`
+
+### Codex changes after `2349d76`
+- `a4024c5` expands the intuition and worked explanations for all 36 exam topics and adds 181 glossary entries. A structural comparison with `2349d76` confirmed that only `intuition`, `summary` and `glossary` changed. Both excluded chapters are identical to the baseline.
+- `d04cf92` validates glossary size, uniqueness, required text and unsupported Markdown, and checks syllabus totals and paper composition. Each mock has 15 choice, 4 short, 3 coding and 2 comprehensive questions.
+- `9c284be` renders definitions below the related practice area, searches terms and explanations, highlights the matched definition, and adds the three papers to the source filter and quick review. The service worker uses cache `v8` with the existing network-first strategy and immediate activation.
+
+### Antigravity baseline
 - `courses/computational-thinking-ai/data/questions.json` — Added 72 mock exam questions (`q-m1-1..24`, `q-m2-1..24`, `q-m3-1..24`) with complete answers, explanations, rubrics, and 21 tested Python tutorials (`176 → 248` total).
 - `courses/computational-thinking-ai/data/knowledge.json` — Linked all 72 mock question IDs into `relatedQuestionIds` of their matching exam-required KPs.
 - `docs/SPEC.md` — Added Section 5 (V3 Specification).
@@ -50,13 +57,13 @@
 ## 4. Verification / Commands Run & Results
 - Executed all 21 new `pythonTutorial.code` scripts and all choice `codeSnippet`s with Python 3.12 → **all 21 passed with exit 0**.
 - Verified exact counts: `mock_1: 24`, `mock_2: 24`, `mock_3: 24`, total `248` questions (`231` exam-required, `17` excluded in Ch 8 & Ch 12), `0` mock questions mapped to excluded chapters, `0` broken KP references.
-- Note: `node scripts/validate_data.mjs` is NOT expected to pass until Codex updates it in Task 2 (because it currently still asserts V2 `176` total questions and does not yet include `mock_1/2/3` in `sources`).
+- Codex ran `node --check` on `app.js`, `sw.js` and `scripts/validate_data.mjs`. All passed. `node scripts/validate_data.mjs` exited 0 with 14 chapters, 41 topics (36 required), 248 questions (231 required), 100.0% exam weight and 49 Python tutorials. All 47 deliberately invalid test fixtures exited 1.
+- Local Edge tests at 1366×844 and 390×844 under the Pages subpath passed without console or HTTP errors. Verified 181 rendered definitions, related-question order on all 41 cards, in-place switching for every chapter, priority mode and badge updates, excluded topics, search by term and definition, and links to highlighted entries. Checked all 72 mock IDs, answer panels, tutorial presence and order, each source filter, quick launch, inline practice, wrong-answer tracking and offline search.
+- A separate local test served V2.2 from `628ef2e`, recorded answers and one checked pitfall, then updated the same origin to `v8`. Cache `v7` was removed and offline reopening preserved mastered IDs, wrong counts, daily progress, the checklist and last view. The stored bank total updated from 176 to 248.
 
 ## 5. Immediate Next Action
-1. `git fetch origin && git checkout feat/v3-mock-exams-glossary && git pull` (do NOT modify `main`).
-2. Read `HANDOFF.md` and `docs/SPEC.md` §5.
-3. Complete **Codex Task 1** (enrich all 36 exam-required KPs in `knowledge.json` with detailed explanations + structured `glossary`) and **Codex Task 2** (`app.js`, `styles.css`, `sw.js` `v8`, `scripts/validate_data.mjs`).
-4. Verify `node --check` + `node scripts/validate_data.mjs` exit `0`, update `HANDOFF.md` to `ready_for_review`, commit, and push `feat/v3-mock-exams-glossary`.
+1. Review the commits after `2349d76` and rerun the data validator. Spot-check glossary searches such as “感受野”, “拉普拉斯平滑”, “CPI” and “RAG” and the three paper shortcuts.
+2. After review, merge and verify GitHub Pages on a physical phone, including an online update and offline relaunch. Codex did not modify `main` or publish V3.
 
 ## 6. Decisions, Gotchas & Dead Ends
 - **No markdown `**bold**` in JSON prose**: `rich()` in `app.js` only renders backticks `` `code` `` and `\n`, NOT `**...**`. Do not write `**...**` in `knowledge.json` explanations or glossary items (Python `**` power operator inside code is fine).
