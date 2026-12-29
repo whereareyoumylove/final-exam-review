@@ -140,8 +140,8 @@
             "q-rb-21",
             "q-rb-33"
           ],
-          "examWeight": 1,
-          "weightReason": "基础高频小题",
+          "examWeight": 0.8,
+          "weightReason": "基础高频小题(位权与二进制转十进制)",
           "glossary": [
             {
               "term": "基数",
@@ -221,8 +221,8 @@
             "q-rb-22",
             "q-rb-23"
           ],
-          "examWeight": 3.5,
-          "weightReason": "样卷5分简答#4 + 课堂原题",
+          "examWeight": 4.5,
+          "weightReason": "2025真题5分(简答#4除基取余/乘基取整)",
           "glossary": [
             {
               "term": "商与余数",
@@ -278,8 +278,8 @@
             "q-rb-31",
             "q-rb-32"
           ],
-          "examWeight": 1,
-          "weightReason": "2026深圳真题高频",
+          "examWeight": 0.7,
+          "weightReason": "2026深圳真题高频(二/八/十六按组转换)",
           "glossary": [
             {
               "term": "分组换算",
@@ -365,8 +365,8 @@
             "q-rb-24",
             "q-rb-34"
           ],
-          "examWeight": 1,
-          "weightReason": "课堂原题(+66/-66补码)",
+          "examWeight": 0.9,
+          "weightReason": "课堂与模拟常考(原码/反码/补码求法)",
           "glossary": [
             {
               "term": "符号位",
@@ -419,8 +419,8 @@
             "q-st-2",
             "q-2-e3"
           ],
-          "examWeight": 0.7,
-          "weightReason": "考前自测(-128特例)",
+          "examWeight": 0.6,
+          "weightReason": "常考小题(补码还原十进制与-128特例)",
           "glossary": [
             {
               "term": "负位权",
@@ -495,8 +495,8 @@
             "q-rb-35",
             "q-rb-36"
           ],
-          "examWeight": 0.8,
-          "weightReason": "2026深圳真题(16位范围)",
+          "examWeight": 0.6,
+          "weightReason": "常考小题(补码表示范围与溢出)",
           "glossary": [
             {
               "term": "位宽",
@@ -608,8 +608,8 @@
             "q-rb-30",
             "q-rb-37"
           ],
-          "examWeight": 5,
-          "weightReason": "样卷5分简答#3(门电路) + 选择#12",
+          "examWeight": 6,
+          "weightReason": "2025真题7分(简答#3门电路真值表+选择#12)",
           "glossary": [
             {
               "term": "真值表",
@@ -673,8 +673,8 @@
             "q-cls-2-5",
             "q-cls-2-6"
           ],
-          "examWeight": 2.5,
-          "weightReason": "样卷选择#11(掩码) + 2道课堂原题",
+          "examWeight": 1.5,
+          "weightReason": "2025真题2分(选择#11位掩码按位与)",
           "glossary": [
             {
               "term": "按位运算",
@@ -737,8 +737,8 @@
             "q-4-e1",
             "q-4-e2"
           ],
-          "examWeight": 0.6,
-          "weightReason": "搜索顺序与等权最短",
+          "examWeight": 0.4,
+          "weightReason": "补充考点(DFS/BFS搜索顺序)",
           "glossary": [
             {
               "term": "深度优先搜索（DFS）",
@@ -827,8 +827,8 @@
             "q-4-e3",
             "q-4-e4"
           ],
-          "examWeight": 0.6,
-          "weightReason": "A* f=g+h 手算核心",
+          "examWeight": 0.4,
+          "weightReason": "补充考点(A* f=g+h启发式搜索)",
           "glossary": [
             {
               "term": "路径代价 g",
@@ -908,8 +908,8 @@
             "q-4-e5",
             "q-4-e6"
           ],
-          "examWeight": 0.4,
-          "weightReason": "全称蕴含/存在合取",
+          "examWeight": 0.3,
+          "weightReason": "补充考点(一阶谓词逻辑)",
           "glossary": [
             {
               "term": "谓词",
@@ -965,8 +965,8 @@
             "q-4-6",
             "q-4-e7"
           ],
-          "examWeight": 0.4,
-          "weightReason": "规则匹配与变量合一",
+          "examWeight": 0.3,
+          "weightReason": "补充考点(前向链接推理)",
           "glossary": [
             {
               "term": "事实",
@@ -1032,8 +1032,8 @@
             "q-5-e2",
             "q-rb-120"
           ],
-          "examWeight": 0.6,
-          "weightReason": "距离排序与投票三步",
+          "examWeight": 0.5,
+          "weightReason": "基础概念(KNN距离度量与投票)",
           "glossary": [
             {
               "term": "特征向量",
@@ -1099,8 +1099,8 @@
             "q-5-e4",
             "q-5-e5"
           ],
-          "examWeight": 0.4,
-          "weightReason": "K值大小与特征标准化",
+          "examWeight": 0.3,
+          "weightReason": "补充考点(KNN K值与特征标准化)",
           "glossary": [
             {
               "term": "标准化（Z-score）",
@@ -1168,8 +1168,8 @@
             "q-rb-110",
             "q-rb-119"
           ],
-          "examWeight": 0.5,
-          "weightReason": "无监督批量分配与更新",
+          "examWeight": 0.6,
+          "weightReason": "模拟常考(K-means与DBSCAN聚类)",
           "glossary": [
             {
               "term": "簇（Cluster）",
@@ -1246,8 +1246,8 @@
             "q-6-e3",
             "q-6-e4"
           ],
-          "examWeight": 0.5,
-          "weightReason": "KNN与K均值辨析",
+          "examWeight": 0.3,
+          "weightReason": "补充考点(KNN与K-means对比)",
           "glossary": [
             {
               "term": "监督学习",
@@ -1352,7 +1352,7 @@
             "q-rb-80"
           ],
           "examWeight": 5.5,
-          "weightReason": "样卷选择#2/#3/#4 + 5道课堂原题",
+          "weightReason": "2025真题6分(选择#2/#3/#4 CPU/PC/存储器容量)",
           "glossary": [
             {
               "term": "存储程序",
@@ -1464,8 +1464,8 @@
             "q-rb-39",
             "q-rb-40"
           ],
-          "examWeight": 1.5,
-          "weightReason": "课堂原题 + 必背ASCII锚点",
+          "examWeight": 1,
+          "weightReason": "课堂与模拟高频(ASCII/UTF-8/图像音频数字化)",
           "glossary": [
             {
               "term": "ASCII",
@@ -1567,8 +1567,8 @@
             "q-rb-65",
             "q-rb-66"
           ],
-          "examWeight": 2,
-          "weightReason": "样卷选择#1 + 指令跟踪手算",
+          "examWeight": 1.5,
+          "weightReason": "2025真题2分(选择#1机器指令操作码)",
           "glossary": [
             {
               "term": "操作码与地址码",
@@ -1726,8 +1726,8 @@
             "q-rb-131",
             "q-rb-139"
           ],
-          "examWeight": 1,
-          "weightReason": "2D卷积滑动与权重共享",
+          "examWeight": 0.7,
+          "weightReason": "模拟常考(2D卷积局部连接与权重共享)",
           "glossary": [
             {
               "term": "局部连接",
@@ -1788,8 +1788,8 @@
             "q-9-e4",
             "q-9-e5"
           ],
-          "examWeight": 1,
-          "weightReason": "卷积输出尺寸公式",
+          "examWeight": 0.7,
+          "weightReason": "模拟常考(卷积输出尺寸公式)",
           "glossary": [
             {
               "term": "步幅（Stride）",
@@ -1919,7 +1919,7 @@
             "q-m3-19"
           ],
           "examWeight": 1,
-          "weightReason": "参数计算与LeNet追踪",
+          "weightReason": "模拟卷高频(CNN卷积参数量与LeNet)",
           "glossary": [
             {
               "term": "卷积核（Filter）",
@@ -1993,8 +1993,8 @@
             "q-9-e9",
             "q-m1-18"
           ],
-          "examWeight": 1,
-          "weightReason": "过拟合曲线与减轻策略",
+          "examWeight": 0.7,
+          "weightReason": "模拟常考(过拟合曲线识别与缓解策略)",
           "glossary": [
             {
               "term": "泛化能力",
@@ -2087,8 +2087,8 @@
             "q-rb-19",
             "q-rb-20"
           ],
-          "examWeight": 2,
-          "weightReason": "4道课堂原题(小白鼠/偶校验)",
+          "examWeight": 1.2,
+          "weightReason": "课堂与模拟高频(计算思维/小白鼠/偶校验)",
           "glossary": [
             {
               "term": "抽象",
@@ -2151,8 +2151,8 @@
             "q-rb-52",
             "q-rb-58"
           ],
-          "examWeight": 3,
-          "weightReason": "样卷5分简答#1 + 4道课堂原题",
+          "examWeight": 4.5,
+          "weightReason": "2025真题5分(简答#1前缀运算组合式求值)",
           "glossary": [
             {
               "term": "前缀表示法",
@@ -2225,8 +2225,8 @@
             "q-rb-60",
             "q-rb-186"
           ],
-          "examWeight": 2.5,
-          "weightReason": "样卷选择#10(递归) + 迭代追踪",
+          "examWeight": 1.5,
+          "weightReason": "2025真题2分(选择#10 Python递归追踪)",
           "glossary": [
             {
               "term": "递归基",
@@ -2306,8 +2306,8 @@
             "q-rb-99",
             "q-rb-100"
           ],
-          "examWeight": 4,
-          "weightReason": "样卷选择#5/#9 + 4道课堂原题",
+          "examWeight": 3.5,
+          "weightReason": "2025真题4分(选择#5/#9操作系统作用与进程)",
           "glossary": [
             {
               "term": "进程（Process）",
@@ -2382,8 +2382,8 @@
             "q-rb-90",
             "q-rb-97"
           ],
-          "examWeight": 5.5,
-          "weightReason": "样卷选择#6/#7(磁盘容量) + 4道课堂题",
+          "examWeight": 3.5,
+          "weightReason": "2025真题4分(选择#6/#7磁盘容量与内外存)",
           "glossary": [
             {
               "term": "高速缓存（Cache）",
@@ -2430,13 +2430,14 @@
             "FAT 查链时：第 1 簇号在文件夹里，第 2 簇号在 FAT[第1簇号] 中，别看串行号。"
           ],
           "relatedQuestionIds": [
+            "q-smp-s2",
             "q-smp-c8",
             "q-cls-5-9",
             "q-11-e1",
             "q-rb-98"
           ],
-          "examWeight": 2.5,
-          "weightReason": "样卷选择#8 + FAT空间计算",
+          "examWeight": 6.5,
+          "weightReason": "2025真题7分(简答#2 FAT表5分+选择#8) · 必会手算",
           "glossary": [
             {
               "term": "簇（Cluster）",
@@ -2624,8 +2625,8 @@
             "q-rb-p2",
             "q-rb-p3"
           ],
-          "examWeight": 8,
-          "weightReason": "样卷10分编程#3(素数) + 课堂高频",
+          "examWeight": 9,
+          "weightReason": "2025真题10分(编程#3素数循环函数) · 高频必考",
           "glossary": [
             {
               "term": "标识符",
@@ -2720,8 +2721,8 @@
             "q-rb-p7",
             "q-rb-p8"
           ],
-          "examWeight": 9,
-          "weightReason": "样卷10分编程#1(矩阵) + 样卷选择#15",
+          "examWeight": 10.5,
+          "weightReason": "2025真题12分(编程#1矩阵+选择#15) · 核心最高权",
           "glossary": [
             {
               "term": "切片（Slice）",
@@ -2794,8 +2795,8 @@
             "q-rb-p9",
             "q-rb-p10"
           ],
-          "examWeight": 8,
-          "weightReason": "样卷10分编程#2(类继承) · 必背模板",
+          "examWeight": 9,
+          "weightReason": "2025真题10分(编程#2类继承) · 必背模板",
           "glossary": [
             {
               "term": "实例属性",
@@ -2866,8 +2867,8 @@
             "q-rb-p11",
             "q-rb-p12"
           ],
-          "examWeight": 7,
-          "weightReason": "样卷10分AI综合#2(PIL+NumPy)",
+          "examWeight": 8.5,
+          "weightReason": "2025真题10分(AI综合#2 PIL+NumPy通道) · 必背",
           "glossary": [
             {
               "term": "文本编码",
@@ -2966,8 +2967,8 @@
             "q-rb-136",
             "q-rb-140"
           ],
-          "examWeight": 3.5,
-          "weightReason": "样卷选择#14 + 5道课堂原题",
+          "examWeight": 2,
+          "weightReason": "2025真题2分(选择#14有/无监督) + 模拟ML高频",
           "glossary": [
             {
               "term": "混淆矩阵（TP、FP、TN、FN）",
@@ -3039,7 +3040,7 @@
             "q-rb-138"
           ],
           "examWeight": 8.5,
-          "weightReason": "样卷10分AI综合#1(前向传播手算)",
+          "weightReason": "2025真题10分(AI综合#1全连接前向传播手算)",
           "glossary": [
             {
               "term": "权重与偏置",
@@ -3126,8 +3127,8 @@
             "q-rb-165",
             "q-rb-166"
           ],
-          "examWeight": 4,
-          "weightReason": "样卷选择#13(Transformer) + 大模型核心",
+          "examWeight": 2,
+          "weightReason": "2025真题2分(选择#13 Transformer) + 模拟高频",
           "glossary": [
             {
               "term": "自注意力（Q/K/V）",

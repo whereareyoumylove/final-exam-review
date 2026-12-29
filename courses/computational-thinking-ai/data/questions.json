@@ -2301,9 +2301,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#1",
+      "sourceLabel": "2025真题 · 选择#1",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "机器指令",
         "操作码"
@@ -2337,9 +2338,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#2",
+      "sourceLabel": "2025真题 · 选择#2",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "CPU",
         "程序计数器"
@@ -2373,9 +2375,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#3",
+      "sourceLabel": "2025真题 · 选择#3",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "存储器容量"
       ],
@@ -2409,9 +2412,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#4",
+      "sourceLabel": "2025真题 · 选择#4",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "取指令"
       ],
@@ -2444,9 +2448,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#5",
+      "sourceLabel": "2025真题 · 选择#5",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "操作系统"
       ],
@@ -2479,9 +2484,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#6",
+      "sourceLabel": "2025真题 · 选择#6",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "内存与外存"
       ],
@@ -2514,9 +2520,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#7",
+      "sourceLabel": "2025真题 · 选择#7",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "磁盘容量计算"
       ],
@@ -2550,9 +2557,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#8",
+      "sourceLabel": "2025真题 · 选择#8",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "文件管理",
         "簇块"
@@ -2586,9 +2594,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#9",
+      "sourceLabel": "2025真题 · 选择#9",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "操作系统进程"
       ],
@@ -2621,9 +2630,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#10",
+      "sourceLabel": "2025真题 · 选择#10",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "递归",
         "Python阅读"
@@ -2659,9 +2669,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#11",
+      "sourceLabel": "2025真题 · 选择#11",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "按位掩码"
       ],
@@ -2694,9 +2705,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#12",
+      "sourceLabel": "2025真题 · 选择#12",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "逻辑等价"
       ],
@@ -2729,9 +2741,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#13",
+      "sourceLabel": "2025真题 · 选择#13",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "Transformer",
         "大模型"
@@ -2765,9 +2778,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#14",
+      "sourceLabel": "2025真题 · 选择#14",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "监督与无监督"
       ],
@@ -2800,9 +2814,10 @@
       "type": "single_choice",
       "examCategory": "choice",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 选择#15",
+      "sourceLabel": "2025真题 · 选择#15",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "列表推导式",
         "Python阅读"
@@ -2838,9 +2853,10 @@
       "type": "short_answer",
       "examCategory": "short",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 简答#1 (5分)",
+      "sourceLabel": "2025真题 · 简答#1 (5分)",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "运算组合式",
         "前缀表达式"
@@ -2850,15 +2866,36 @@
       "explanation": "前缀运算组合式遵循“由内向外、先求子组合式再代入外层运算符”的原则：\n第 1 步：识别外层运算符为 `+`，两个子操作数分别为 `(* 3 4)` 和 `(- 10 2)`；\n第 2 步：计算左子式 `(* 3 4) = 3 × 4 = 12`；\n第 3 步：计算右子式 `(- 10 2) = 10 - 2 = 8`；\n第 4 步：将结果代回外层得 `(+ 12 8) = 12 + 8 = 20`。"
     },
     {
+      "id": "q-smp-s2",
+      "chapterId": 11,
+      "knowledgePointId": "kp-11-3",
+      "type": "short_answer",
+      "examCategory": "short",
+      "source": "official_sample",
+      "sourceLabel": "2025真题 · 简答#2 (5分)",
+      "difficulty": 2,
+      "tags": [
+        "2025真题",
+        "FAT文件分配表",
+        "簇块链",
+        "文件管理"
+      ],
+      "prompt": "操作系统管理磁盘与文件的基本思路如下。目录中记录：文件 A 的起始簇块为 12，文件 B 的起始簇块未知，文件 E 的起始簇块为 22。文件分配表 FAT 和磁盘簇块示意如下（列标题为个位 9→0，行标题为十位 0→5）：\n\n已知 FAT 非空项：\nFAT[7]=END, FAT[8]=44, FAT[11]=58, FAT[12]=47, FAT[16]=42, FAT[20]=36, FAT[22]=30, FAT[30]=45, FAT[36]=53, FAT[39]=8, FAT[42]=END, FAT[44]=16, FAT[45]=39, FAT[47]=20, FAT[53]=11, FAT[58]=7\n\n磁盘簇块图中文件 B 各逻辑簇块位置：33(A)、5(B)、51(C)、27(D)、48(E)、25(F)、19(G)、13(H)。\n\n（1）请写出文件 A 在磁盘上的簇块存储次序。\n（2）文件 B 第 1 个簇块是第几号磁盘簇块？请在 FAT 中完善文件 B 的链接次序信息（已知文件 B 从起始到尾部的逻辑簇块依次为 A→B→C→D→E→F→G→H）。\n（3）请写出文件 E 对应簇块的字母编号（已知文件 E 从起始到尾部的逻辑簇块依次为 K→M→N→Q→P→W→X→Y）。",
+      "answer": "（1）文件 A 簇块链：12 → 47 → 20 → 36 → 53 → 11 → 58 → 7 → END。\n（2）文件 B 第 1 个簇块为 33 号（逻辑块 A 所在位置）。\nFAT 中补充：FAT[33]=5，FAT[5]=51，FAT[51]=27，FAT[27]=48，FAT[48]=25，FAT[25]=19，FAT[19]=13，FAT[13]=END。\n（3）文件 E 簇块链及标注：22(K) → 30(M) → 45(N) → 39(Q) → 8(P) → 44(W) → 16(X) → 42(Y) → END。",
+      "explanation": "FAT（文件分配表）按“当前簇块号 → 下一簇块号”串联离散磁盘簇块，直到遇到 END 结束：\n1. 文件 A 从目录记录的 12 号起步：查 FAT[12]=47 → FAT[47]=20 → FAT[20]=36 → FAT[36]=53 → FAT[53]=11 → FAT[11]=58 → FAT[58]=7 → FAT[7]=END。\n2. 文件 B 按逻辑顺序 A→B→C→D→E→F→G→H 在磁盘图中依次找到物理簇号 33→5→51→27→48→25→19→13，每格 FAT[当前]=下一个，最后一个 FAT[13]=END。\n3. 文件 E 从目录记录的 22 号起步：查 FAT[22]=30 → 45 → 39 → 8 → 44 → 16 → 42 → END，按序在磁盘簇块图 22、30、45、39、8、44、16、42 填入 K、M、N、Q、P、W、X、Y。",
+      "pitfall": "注意题目表格的列标题是从左到右 9→0 倒序排列的！读簇号时务必先看行（十位）再看列（个位），最后一个簇块的 FAT 表项别忘了写 END。"
+    },
+    {
       "id": "q-smp-s3",
       "chapterId": 3,
       "knowledgePointId": "kp-3-1",
       "type": "short_answer",
       "examCategory": "short",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 简答#3 (5分)",
+      "sourceLabel": "2025真题 · 简答#3 (5分)",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "门电路",
         "真值表"
@@ -2876,9 +2913,10 @@
       "type": "short_answer",
       "examCategory": "short",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 简答#4 (5分)",
+      "sourceLabel": "2025真题 · 简答#4 (5分)",
       "difficulty": 1,
       "tags": [
+        "2025真题",
         "官方样卷",
         "除基取余",
         "乘基取整"
@@ -2894,9 +2932,10 @@
       "type": "short_answer",
       "examCategory": "coding",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 编程#1 (10分)",
+      "sourceLabel": "2025真题 · 编程#1 (10分)",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "30分编程",
         "二维列表",
@@ -2925,9 +2964,10 @@
       "type": "short_answer",
       "examCategory": "coding",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 编程#2 (10分)",
+      "sourceLabel": "2025真题 · 编程#2 (10分)",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "30分编程",
         "面向对象",
@@ -2956,9 +2996,10 @@
       "type": "short_answer",
       "examCategory": "coding",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · 编程#3 (10分)",
+      "sourceLabel": "2025真题 · 编程#3 (10分)",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "30分编程",
         "素数函数",
@@ -2987,9 +3028,10 @@
       "type": "short_answer",
       "examCategory": "comprehensive",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · AI综合#1 (10分)",
+      "sourceLabel": "2025真题 · AI综合#1 (10分)",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "20分综合",
         "神经网络",
@@ -3018,9 +3060,10 @@
       "type": "short_answer",
       "examCategory": "comprehensive",
       "source": "official_sample",
-      "sourceLabel": "官方样卷 · AI综合#2 (10分)",
+      "sourceLabel": "2025真题 · AI综合#2 (10分)",
       "difficulty": 2,
       "tags": [
+        "2025真题",
         "官方样卷",
         "20分综合",
         "PIL",

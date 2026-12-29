@@ -5,14 +5,14 @@
 
 ## Status
 - **State**: `done`
-- **Last updated by**: Antigravity (V3.1 integrated 258-question review bank `03-复习题库（第1-10讲）`, verified Python tutorials & desktop/mobile QA, deployed to GitHub Pages)
+- **Last updated by**: Antigravity (V3.2 collapsible multi-select source picker, complete 24-question 2025 real exam with missing FAT Q2 restored, boosted 88.0% 2025 exam weights, sw v10)
 - **Updated at**: 2026-12-29
 - **Branch**: `main` (live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
 
-## 0. Latest Release Summary (V3.1 — Review Bank 258 Qs)
-- Added `review_bank` source (`q-rb-1..246` single-choice with topic explanations + `q-rb-p1..p12` coding questions with Python-verified `pythonTutorial` entries) into `questions.json` and linked into exam-required KPs in `knowledge.json`: total **506** questions (**489** exam-required, **17** excluded in Ch 8 & Ch 12), **61** Python tutorials, exact **100.0%** exam weight sum across 36 exam-required KPs.
-- Added `复习题库（258题）` to Quiz source filter and `▶ 刷复习题库（258题）` to Quick Review (`2×2` grid on mobile, 4-col on desktop), updated `scripts/validate_data.mjs` assertions, and bumped `sw.js` to `v9`.
-- Verified `node --check` + `node scripts/validate_data.mjs` (exit 0) + desktop (`1280x712`) & mobile (`390x844`) browser QA (0 console errors, 0 horizontal overflow, 0px chapter-click scroll jump).
+## 0. Latest Release Summary (V3.2 — Multi-Select Source Filter + Full 2025 Real Exam & Boosted Weights)
+- Restored missing 2025 real exam Short Answer #2 (`q-smp-s2`: FAT table 5 pts, mapped to `kp-11-3`) and relabeled `official_sample` as `2025 去年真题（24题·必刷）`: total **507** questions (**490** exam-required, **17** excluded in Ch 8 & Ch 12), **0** missing-option placeholders.
+- Rebalanced `examWeight` across the 36 exam-required KPs so the 17 KPs tested directly on the 2025 real exam carry **88.0%** (lifting `kp-11-3` FAT from `2.5%` → `6.5%` into Top 10 `#6`) and the remaining 19 supplementary exam KPs carry **12.0%** (exact total **100.0%**).
+- Upgraded Quiz `题目来源` filter to a collapsible multi-select checkbox dropdown (`#sourcePicker`, OR-union matching, live deck updates, `全部/清空`, `完成`, outside-click & Escape close), bumped `sw.js` to `v10`, and verified desktop + `390x844` mobile QA (0 errors, 0 overflow).
 
 ## 1. Goal & User Requirements (V3: 3 Mock Exams + Detailed KP Explanations & Glossary)
 - **User request**:

@@ -13,7 +13,7 @@ const mockPapers = {
 };
 const quickBanks = { ...mockPapers, review_bank: '复习题库（258题）' };
 const sources = {
-  official_sample: '官方样卷（必刷）', ...quickBanks, class_quiz: '课堂原题', pdf: 'PDF 原题',
+  official_sample: '2025 去年真题（24题·必刷）', ...quickBanks, class_quiz: '课堂原题', pdf: 'PDF 原题',
   past_exam: '2026 深圳真题', python: '含 Python 教程', expanded: '考点扩展',
 };
 const views = ['quiz', 'learn', 'wrong', 'quick'];
@@ -309,10 +309,42 @@ function filterSelect(id, label, options) {
   </select>`;
 }
 
-function matchesSource(q, source) {
+function selectedSources(source = filter.source) {
+  if (Array.isArray(source)) return source.filter(Boolean);
+  return source ? [source] : [];
+}
+
+function matchSingleSource(q, source) {
   if (source === 'pdf') return q.source === 'pdf_exercise' || q.source === 'pdf_selftest';
   if (source === 'python') return !!q.pythonTutorial;
-  return !source || q.source === source;
+  return q.source === source;
+}
+
+function matchesSource(q, source) {
+  const picked = selectedSources(source);
+  return !picked.length || picked.some(key => matchSingleSource(q, key));
+}
+
+function sourceSummaryLabel(picked) {
+  if (!picked.length) return '全部来源';
+  if (picked.length === 1) return sources[picked[0]] || picked[0];
+  return `来源（已选 ${picked.length} 项）`;
+}
+
+function sourcePickerHtml() {
+  const picked = selectedSources();
+  return `<details class="source-picker" id="sourcePicker">
+    <summary id="sourceSummary" class="${picked.length ? 'active' : ''}" aria-label="按来源多选筛选">
+      <span class="source-text">${escape(sourceSummaryLabel(picked))}</span>
+    </summary>
+    <div class="source-menu" role="group" aria-label="选择题目来源">
+      <div class="source-head"><small>可多选（合并刷题）</small><button type="button" class="link" id="clearSources">全部/清空</button></div>
+      <div class="source-opts">${Object.entries(sources).map(([key, name]) =>
+        `<label><input type="checkbox" name="source" value="${key}" ${picked.includes(key) ? 'checked' : ''}><span>${escape(name)}</span></label>`).join('')}
+      </div>
+      <div class="source-foot"><button type="button" class="primary" id="doneSources">完成</button></div>
+    </div>
+  </details>`;
 }
 
 function buildDeck() {
@@ -326,7 +358,8 @@ function buildDeck() {
 }
 
 function start(filterOptions = {}, target) {
-  filter = filterOptions;
+  filter = { ...filterOptions };
+  if ('source' in filter) filter.source = selectedSources(filter.source);
   buildDeck();
   if (target) position = Math.max(0, deck.findIndex(q => q.id === target));
   view('quiz');
@@ -336,21 +369,38 @@ function renderQuiz() {
   content.innerHTML = `<div class="filters">
     ${chapterSelect('chapter', filter.chapter, '全部必考章节')}
     ${filterSelect('category', '考试板块', categories)}
-    ${filterSelect('source', '来源', sources)}
+    ${sourcePickerHtml()}
     ${filterSelect('kind', '题型', types)}
     <label><input id="pending" type="checkbox">仅未掌握</label>
     <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>乱序</button>
     ${filter.label ? `<button id="remove" class="chip">${escape(filter.label)}　×</button>` : ''}
     </div><div class="layout"><div id="task" class="card"></div><aside class="card"></aside></div>`;
   $('#pending').checked = !!filter.pending;
+  const syncSources = () => {
+    const picked = $$('#sourcePicker input[name="source"]:checked').map(el => el.value);
+    filter.source = picked;
+    const summary = $('#sourceSummary');
+    if (summary) {
+      $('.source-text', summary).textContent = sourceSummaryLabel(picked);
+      summary.classList.toggle('active', picked.length > 0);
+    }
+    return picked;
+  };
   $('.filters').onchange = () => {
     Object.assign(filter, {
-      chapter: $('#chapter').value, category: $('#category').value, source: $('#source').value,
+      chapter: $('#chapter').value, category: $('#category').value, source: syncSources(),
       kind: $('#kind').value, pending: $('#pending').checked,
     });
     buildDeck();
     showQuestion();
   };
+  $('#clearSources').onclick = () => {
+    $$('#sourcePicker input[name="source"]').forEach(el => { el.checked = false; });
+    syncSources();
+    buildDeck();
+    showQuestion();
+  };
+  $('#doneSources').onclick = () => { $('#sourcePicker').open = false; };
   $('#remove')?.addEventListener('click', () => start());
   $('#shuffle').onclick = () => {
     for (let i = deck.length - 1; i > 0; i--) {
@@ -392,7 +442,7 @@ function showQuestion(index = 0) {
   $('#prev').disabled = index === 0;
   $('#next').disabled = index === deck.length - 1;
   $('#position').innerHTML = `<b>${index+1}</b> / ${deck.length}　▦`;
-  window.scrollTo(0, 0);
+  if (!$('#sourcePicker')?.open) window.scrollTo(0, 0);
 }
 
 $('#prev').onclick = () => showQuestion(position - 1);
@@ -402,6 +452,10 @@ $('#position').onclick = () => {
   $('#panel [aria-current="true"]').scrollIntoView({ block:'center' });
 };
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('#sourcePicker')?.open) {
+    $('#sourcePicker').open = false;
+    return;
+  }
   if (modal.open || !state || event.altKey || event.ctrlKey ||
       event.metaKey || event.target.closest('input,select,textarea,[contenteditable]')) return;
   const quiz = state.lastView === 'quiz';
@@ -648,7 +702,7 @@ function renderWrong() {
 function renderQuick() {
   const sampleCount = questions.filter(q => q.source === 'official_sample').length;
   content.innerHTML = `<div class="heading section"><h2>考前速查</h2>
-      <button class="primary" id="sample">▶ 刷全套官方样卷（${sampleCount}题）</button></div>
+      <button class="primary" id="sample">▶ 刷全套 2025 去年真题（${sampleCount}题）</button></div>
     <div class="mock-papers" role="group" aria-label="整套模拟卷与复习题库练习">
       ${Object.entries(quickBanks).map(([source, label]) =>
         `<button data-paper="${source}">▶ 刷${label}</button>`).join('')}
@@ -707,6 +761,8 @@ function view(name, pointId) {
 }
 
 document.addEventListener('click', event => {
+  const picker = $('#sourcePicker');
+  if (picker?.open && !picker.contains(event.target)) picker.open = false;
   const button = event.target.closest('button');
   if (!button || !state) return;
   const d = button.dataset;

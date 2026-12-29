@@ -150,7 +150,7 @@ function validate(course) {
   console.log(course.title + ' · ' + chapters.size + ' 章（不考 ' + excludedChapters.size + ' 章）· ' +
     points.size + ' 个知识点（必考 ' + (points.size - excludedPointCount) + '，不考 ' + excludedPointCount + '）· 总题数 ' +
     questions.size + '（必考 ' + examQuestionCount + '）· 必考权重合计 ' + weightSum.toFixed(1) + '%');
-  console.log('官方样卷 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz + ' · 复习题库 ' + counts.review_bank);
+  console.log('2025真题 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz + ' · 复习题库 ' + counts.review_bank);
   console.log(mocks.map((key,i) => '模拟卷' + '一二三'[i] + ' ' + counts[key]).join(' · '));
   console.log('PDF 原题 ' + pdf + '（练习 ' + counts.pdf_exercise + '，自测 ' + counts.pdf_selftest +
     '）· 2026 深圳真题 ' + counts.past_exam + ' · 扩展题 ' + counts.expanded + ' · Python 教程 ' + tutorials);
@@ -161,7 +161,7 @@ function validate(course) {
     check(excludedChapters.size === 2 && excludedChapters.has(8) && excludedChapters.has(12),
       'V3 仅第 8、12 章不考');
     check(points.size === 41 && excludedPointCount === 5, 'V3 应有 41 个知识点，其中必考 36 个');
-    check(questions.size === 506 && examQuestionCount === 489, 'V3.1 应有 506 道题，其中必考 489 道');
+    check(questions.size === 507 && examQuestionCount === 490, 'V3.2 应有 507 道题，其中必考 490 道');
     check(counts.review_bank === 258, '复习题库应有 258 题');
     for (const key of mocks) {
       const paper = bank.questions.filter(q => q.source === key);
@@ -171,8 +171,8 @@ function validate(course) {
           key + ' 的 ' + section + ' 应有 ' + count + ' 题');
       }
     }
-    check(counts.official_sample === 23 && counts.class_quiz === 39 && pdf === 40 &&
-      counts.past_exam === 3 && counts.expanded === 71, 'V3.1 各来源题量与规范不符');
+    check(counts.official_sample === 24 && counts.class_quiz === 39 && pdf === 40 &&
+      counts.past_exam === 3 && counts.expanded === 71, 'V3.2 各来源题量与规范不符');
   }
 }
 

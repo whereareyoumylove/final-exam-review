@@ -66,11 +66,40 @@ main { padding:calc(var(--header) + 24px) 0 calc(106px + env(safe-area-inset-bot
 #mistakes:hover { color:white; border-color:white }
 .filters, .section, .chapters { margin:22px 0 }
 .filters, .heading, .meta, .actions { flex-wrap:wrap }
-.filters select { flex:1 1 0; min-width:0 }
+.filters select, .filters .source-picker { flex:1 1 0; min-width:0 }
 .filters #chapter { flex-grow:1.25 }
 .filters #category { flex-grow:1.15 }
+.filters .source-picker { position:relative; flex-grow:1.2 }
 .filters #kind { flex-grow:.8 }
-.filters label { margin-left:auto; font-size:15px; gap:6px; margin-right:8px }
+.filters > label { margin-left:auto; font-size:15px; gap:6px; margin-right:8px }
+.source-picker summary {
+  list-style:none; display:flex; align-items:center; justify-content:space-between; gap:6px;
+  background:white; border:1px solid #d4e0db; border-radius:10px; padding:9px 12px;
+  min-height:44px; font-size:15px; line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis
+}
+.source-picker summary::-webkit-details-marker { display:none }
+.source-picker summary:hover, .source-picker[open] summary { color:var(--green); border-color:var(--green) }
+.source-picker summary.active { color:var(--green); background:var(--mint); border-color:#8cc8b1; font-weight:600 }
+.source-picker summary:after { content:'▾'; flex:none; font-size:12px; color:var(--muted) }
+.source-picker[open] summary:after { content:'▴'; color:var(--green) }
+.source-picker .source-text { min-width:0; overflow:hidden; text-overflow:ellipsis }
+.source-menu {
+  position:absolute; top:calc(100% + 6px); left:0; z-index:20;
+  width:min(310px, calc(100vw - 28px)); max-height:60vh; display:flex; flex-direction:column;
+  background:white; border:1px solid var(--border); border-radius:13px;
+  box-shadow:0 12px 30px #0f3a2e22; padding:10px 12px
+}
+.source-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:6px; border-bottom:1px solid var(--border) }
+.source-head .link { min-height:30px; font-size:13px; padding:2px 4px }
+.source-opts { overflow:auto; padding:6px 0; display:flex; flex-direction:column; gap:2px }
+.source-opts label {
+  display:flex; align-items:center; gap:9px; margin:0; padding:7px 8px; border-radius:8px;
+  font-size:14px; min-height:36px; width:100%
+}
+.source-opts label:hover { background:#f2f8f5 }
+.source-opts label:has(:checked) { color:var(--green); font-weight:600; background:#edf7f2 }
+.source-foot { display:flex; justify-content:flex-end; padding-top:8px; border-top:1px solid var(--border) }
+.source-foot button { min-height:36px; padding:6px 16px; font-size:14px }
 input[type=checkbox] { margin:0; width:17px; height:17px; flex:none }
 #shuffle { gap:6px }
 #remove { flex-basis:100%; text-align:left; padding:8px 12px }
@@ -228,8 +257,9 @@ body:has(dialog[open]) { overflow:hidden }
 .modalHead { position:sticky; top:0; background:white; padding:14px 0 5px; z-index:1 }
 #close { font-size:24px }
 @media(max-width:1000px) {
-  .filters select { flex-basis:calc(25% - 8px); padding:8px; font-size:14px }
-  .filters label { margin:0 auto 0 3px }
+  .filters select, .filters .source-picker { flex-basis:calc(25% - 8px) }
+  .filters select, .source-picker summary { padding:8px; font-size:14px }
+  .filters > label { margin:0 auto 0 3px }
 }
 @media(max-width:900px) {
   .layout { display:block }
@@ -260,14 +290,14 @@ body:has(dialog[open]) { overflow:hidden }
   #wave { opacity:.4 }
   .filters, .section, .chapters { margin:14px 0 }
   .filters { gap:8px }
-  .filters select { flex-basis:calc(50% - 4px) }
+  .filters select, .filters .source-picker { flex-basis:calc(50% - 4px) }
   .multi-actions button { padding-inline:6px; font-size:15px }
   .option[aria-pressed] { padding:11px; gap:10px; margin:9px 0 }
   #sample { font-size:14px; padding-inline:10px }
   .glossary dl > div { grid-template-columns:minmax(0,1fr); gap:4px; padding:10px 8px }
   .mock-papers { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px }
   .mock-papers button { padding:8px 6px; font-size:13px }
-  .filters label { margin:0 auto 0 3px; min-height:42px }
+  .filters > label { margin:0 auto 0 3px; min-height:42px }
   #shuffle { padding:6px 12px; min-height:39px }
   h2, .prompt { font-size:19px }
   .topic { padding-bottom:12px; margin-bottom:15px }
