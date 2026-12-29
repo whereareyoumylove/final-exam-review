@@ -56,19 +56,24 @@ function validate(course) {
   check(knowledge.courseId === course.id && bank.courseId === course.id, course.id + ' 课程 ID 不一致');
   const questions = index(bank.questions, 'questions');
   const chapters = new Set();
+  const excludedChapters = new Set();
   const points = index(knowledge.chapters.flatMap(ch => {
     check(Number.isInteger(ch.id) && !chapters.has(ch.id), '章节 ID 异常 ' + ch.id);
     chapters.add(ch.id);
-    return ch.points.map(point => ({ ...point, chapterId: ch.id }));
+    if (ch.excludedFromExam) excludedChapters.add(ch.id);
+    return ch.points.map(point => ({ ...point, chapterId: ch.id, excludedFromExam: !!ch.excludedFromExam }));
   }), 'points');
 
   let weightSum = 0;
+  let excludedPointCount = 0;
   for (const point of points.values()) {
     checkDiagram(point);
-    const validWeight = typeof point.examWeight === 'number' && Number.isFinite(point.examWeight) && point.examWeight > 0;
-    check(validWeight, point.id + ' examWeight 应为正数');
+    const validWeight = typeof point.examWeight === 'number' && Number.isFinite(point.examWeight) &&
+      (point.excludedFromExam ? point.examWeight === 0 : point.examWeight > 0);
+    check(validWeight, point.id + (point.excludedFromExam ? ' 不考知识点 examWeight 应为 0' : ' examWeight 应为正数'));
     check(nonempty(point.weightReason), point.id + ' 缺少 weightReason');
-    if (validWeight) weightSum += point.examWeight;
+    if (point.excludedFromExam) excludedPointCount++;
+    else if (validWeight) weightSum += point.examWeight;
     const ids = point.relatedQuestionIds;
     if (!Array.isArray(ids)) throw new Error(point.id + ' 缺少关联题目数组');
     check(ids.length >= 2 && new Set(ids).size === ids.length, point.id + ' 关联题目不足或重复');
@@ -76,7 +81,7 @@ function validate(course) {
       check(questions.get(id)?.knowledgePointId === point.id, point.id + ' 关联题不存在或不匹配 ' + id);
     }
   }
-  check(Math.abs(weightSum - 100) < 0.01, course.id + ' 考频权重之和应为 100%，当前为 ' + weightSum.toFixed(1) + '%');
+  check(Math.abs(weightSum - 100) < 0.01, course.id + ' 必考考频权重之和应为 100%，当前为 ' + weightSum.toFixed(1) + '%');
   for (const id of knowledge.cheatsheet.selfTestIds) check(questions.has(id), '未知自测题 ' + id);
 
   const counts = Object.fromEntries(sources.map(source => [source, 0]));
@@ -118,8 +123,10 @@ function validate(course) {
     }
   }
   const pdf = counts.pdf_exercise + counts.pdf_selftest;
-  console.log(course.title + ' · ' + chapters.size + ' 章 · ' + points.size + ' 个知识点 · 总题数 ' + questions.size +
-    ' · 考频权重合计 ' + weightSum.toFixed(1) + '%');
+  const examQuestionCount = [...questions.values()].filter(q => !excludedChapters.has(q.chapterId)).length;
+  console.log(course.title + ' · ' + chapters.size + ' 章（不考 ' + excludedChapters.size + ' 章）· ' +
+    points.size + ' 个知识点（必考 ' + (points.size - excludedPointCount) + '，不考 ' + excludedPointCount + '）· 总题数 ' +
+    questions.size + '（必考 ' + examQuestionCount + '）· 必考权重合计 ' + weightSum.toFixed(1) + '%');
   console.log('官方样卷 ' + counts.official_sample + ' · 课堂原题 ' + counts.class_quiz);
   console.log('PDF 原题 ' + pdf + '（练习 ' + counts.pdf_exercise + '，自测 ' + counts.pdf_selftest +
     '）· 2026 深圳真题 ' + counts.past_exam + ' · 扩展题 ' + counts.expanded + ' · Python 教程 ' + tutorials);

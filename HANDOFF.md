@@ -5,53 +5,48 @@
 
 ## Status
 - **State**: `done`
-- **Last updated by**: Antigravity (completed full V2.1 implementation, QA, and release after Codex quota ran out)
+- **Last updated by**: Antigravity (V2.2 textbook Ch 8–13 exclusion + explicit KP card priority tier badges + SW v6 network-first update)
 - **Updated at**: 2026-12-29
-- **Branch**: `main` (fast-forward merged from `feat/kp-priority-weights`, live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
+- **Branch**: `main` (live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
 
-## 1. Goal & User Requirements (V2.1 Knowledge Point Priority Recommendation & Weight %)
-- **User request**: Add a weight-based priority review recommendation and weight percentage display to Knowledge Points (`知识点`), combining:
-  1. **Static exam weight % (`examWeight`)** summing to exactly `100.0%` across all 41 KPs (calibrated from Prof. 孟文龙's 2026-12-30 official sample exam 30/20/30/20 score distribution + classroom quiz density), plus short `weightReason`.
-  2. **Dynamic personal weakness boost** computed in real time from `localStorage` (`masteredIds` and `wrongMap`), so high-weight unmastered/missed KPs rise to the top while mastered KPs drop down.
-  3. **UI layout (User chose Option 1)**:
-     - Keep the existing 14-chapter tab navigation in `知识点`.
-     - Add a compact **「🔥 优先复习推荐（Top 5）」** card at the top of `知识点` view (rank `#1~#5`, KP title clickable to jump/highlight, fixed `考频 X.X%`, dynamic `推荐 Y.Y%`, `weightReason` + mastery/wrong status, and 1-click `▶ 专刷` button).
-     - Show `权重 X.X%` badge on every KP card header (and chapter total weight `%` on chapter heading in chapter mode).
-     - Add a lightweight toggle in `知识点` view: **「按章节查看」（default） / 「按全课优先度排行」**.
-     - Keep `关联练习` strictly ABOVE `知识点速览` on every KP card!
+## 1. Goal & User Requirements (V2.2 Exam Scope Exclusion & Explicit KP Priority Badges)
+- **Textbook scope mapping** (from user's photographed TOC of《大学计算机——计算思维导论》, where textbook Ch 8–13 are NOT tested):
+  - Website Ch 8 (`贪心算法`, 2 KPs, 7 Qs — maps to textbook Ch 9) and Website Ch 12 (`计算机网络、TCP/IP 与互联网+`, 3 KPs, 10 Qs — maps to textbook Ch 12) are marked `excludedFromExam: true`, weight set to `0.0%`, excluded from Top 5 / priority ranking & default quiz deck (`全部必考章节`, 159 exam questions), while kept viewable manually.
+  - Website Ch 13 (`Python 程序设计`, 32.0%) is Prof. 孟文龙's 30-pt coding exam track and stays exam-required.
+  - Freed `2.5%` redistributed across top exam-confirmed KPs (`kp-13-1`, `kp-13-2`, `kp-14-2`, `kp-14-3`, `kp-11-2`) so all 36 exam-required KPs sum to exactly `100.0%`.
+- **Prominent Priority Display in `知识点` View**:
+  - Every exam-required KP card now displays a color-coded priority tier & rank badge (`🔥 高优先 #1–#10`, `⚡ 中优先 #11–#24`, `低优先 #25–#36`), `考频 X.X%`, `推荐 Y.Y%`, and `全课优先度 #N/36` in BOTH `按章节查看` and `按全课优先度排行` modes.
+  - Chapter pills in `知识点` show each chapter's weight % or `不考` tag.
+  - Upgraded `sw.js` to `v6` with `skipWaiting()` + network-first cache fallback and smooth `controllerchange` auto-reload in `app.js` so users immediately get updates online.
 
 ## 2. Step Checklist
-- [x] V2 full-syllabus (14 chapters, 41 KPs, 176 questions, 12 SVGs) merged to `main` and live on GitHub Pages (`75f494d`).
-- [x] Calibrated `examWeight` (exact total = `100.0%` across all 41 KPs) and `weightReason` in `courses/computational-thinking-ai/data/knowledge.json`.
-- [x] Updated `docs/SPEC.md` §3.2 View B & §4 with exact priority formula, UI contract, validator rules, and `sw.js` `v5` requirement.
-- [x] Updated `scripts/validate_data.mjs` to validate `examWeight > 0`, non-empty `weightReason`, and `Math.abs(sum - 100) < 0.01`, logging `考频权重合计 100.0%`.
-- [x] Implemented dynamic priority scoring, Top 5 priority recommendation card, `按章节查看 / 按全课优先度排行` toggle, KP & chapter weight badges, live `#priorityBox` update on inline grading, search-result weight display, and `sw.js` cache bump (`v4` → `v5`) in `app.js`, `styles.css`, and `sw.js`.
-- [x] Verified syntax checks, data validation, and full desktop + `390x844` mobile browser QA (0 console errors, 0 horizontal overflow, live re-ranking confirmed).
-- [x] Merged `feat/kp-priority-weights` into `main`, pushed to `origin`, and verified GitHub Pages build.
+- [x] Marked Website Ch 8 & Ch 12 `excludedFromExam: true` (`examWeight: 0`) and rebalanced 36 exam-required KPs to `100.0%` in `courses/computational-thinking-ai/data/knowledge.json`.
+- [x] Updated `scripts/validate_data.mjs` to enforce `examWeight === 0` on excluded chapters, `examWeight > 0` on exam chapters, and exact `100.0%` sum.
+- [x] Updated `courses/computational-thinking-ai/app.js` and `styles.css`: default quiz skips excluded chapters (`159` exam Qs), hero progress tracks exam-required mastery, chapter pills display weight/`不考`, every KP card displays priority tier/rank/weight/share in both modes with live refresh on inline grading, and search supports excluded KPs/questions cleanly.
+- [x] Upgraded `courses/computational-thinking-ai/sw.js` to `v6` (`skipWaiting()` + network-first with offline cache fallback) and added auto-update reload in `app.js`.
+- [x] Verified `node --check`, `node scripts/validate_data.mjs`, and full desktop + `390x844` mobile browser QA (0 console errors, 0 horizontal overflow).
+- [x] Committed and pushed to `main` and verified GitHub Pages deployment.
 
-## 3. Files Changed in V2.1 (`feat/kp-priority-weights` → `main`)
-- `courses/computational-thinking-ai/data/knowledge.json` — Added `examWeight` (exact sum = `100.0%`) and `weightReason` to all 41 KPs.
-- `courses/computational-thinking-ai/app.js` — Added dynamic priority scoring (`pointMetrics`, `rankedPoints`), Top 5 card (`priorityCard`), `按章节查看 / 按全课优先度排行` mode toggle, KP & chapter weight badges, live `#priorityBox` refresh on inline practice, and search weight pill.
-- `courses/computational-thinking-ai/styles.css` — Added desktop and mobile (`<=700px`) styles for `.priority`, `.learn-bar`, `.mode-switch`, `.weight-pill`, `.share-pill`, `.point-badges`, `.weight-reason`, and `.chapter-head`.
-- `courses/computational-thinking-ai/sw.js` — Bumped cache version from `v4` to `v5`.
-- `scripts/validate_data.mjs` — Added `examWeight` & `weightReason` validation and `100.0%` total weight assertion.
-- `docs/SPEC.md` — Documented V2.1 priority formula, UI behavior, validator rules, and `sw.js` `v5`.
-- `HANDOFF.md` — Updated with V2.1 completion & QA evidence.
+## 3. Files Changed in V2.2
+- `courses/computational-thinking-ai/data/knowledge.json` — Added `excludedFromExam: true` and `examWeight: 0` on Ch 8 & Ch 12; rebalanced 36 exam KPs to `100.0%`.
+- `courses/computational-thinking-ai/app.js` — Added `excludedChapters`, exam-pool progress/quiz filtering, `priorityTier()`, `refreshLearnPriority()`, chapter pill weight/`不考` tags, full-card priority badges in both modes, search tag updates, and SW auto-update.
+- `courses/computational-thinking-ai/styles.css` — Added `.prio-pill` (`.prio-high`/`.prio-mid`/`.prio-low`/`.prio-off`), `.card-share`, `.chapters .ch-tag`, `.chapters button.excluded`, and `.point.excluded`.
+- `courses/computational-thinking-ai/sw.js` — Upgraded to `v6` with `self.skipWaiting()` and network-first with cache fallback.
+- `scripts/validate_data.mjs` — Added `excludedFromExam` weight checks and exam/excluded count logging.
+- `HANDOFF.md` — Updated for V2.2 release.
 
 ## 4. Verification / Commands Run & Results
-- `node --check courses/computational-thinking-ai/app.js && node --check courses/computational-thinking-ai/sw.js && node --check scripts/validate_data.mjs && node scripts/validate_data.mjs` → **exit 0** (`14 章 · 41 个知识点 · 总题数 176 · 考频权重合计 100.0% · 数据校验通过`).
-- Browser QA on local HTTP server (`/final-exam-review/courses/computational-thinking-ai/`):
-  - Desktop (`1280x712`) & Mobile (`390x844`): 0 console errors, 0 horizontal overflow (`scrollWidth <= innerWidth`).
-  - Top 5 initial order verified (`13.2` 8.5%, `13.3` 8.0%, `14.2` 8.0%, `13.1` 7.5%, `13.4` 7.0%), `考频总权 100.0%`.
-  - Clicking Top 5 `#1` switched to Chapter 13 (`本章权重 31.0%`) and highlighted `#kp-13-2`; answering an inline choice question wrong immediately updated `#priorityBox` live (`未掌握 4/4` → `错 1 题`, dynamic `推荐 8.5%` → `11.1%`).
-  - `按全课优先度排行` rendered all 41 KPs sorted with rank/chapter tags and `当前推荐占比 %`; clicking Top 5 `#2` highlighted `#kp-13-3` in place; `▶ 专刷` filtered Quiz deck to 3 questions for KP 13.3.
-  - Confirmed `关联练习` remains strictly above `知识点速览` on KP cards.
+- `node --check courses/computational-thinking-ai/app.js && node --check courses/computational-thinking-ai/sw.js && node --check scripts/validate_data.mjs && node scripts/validate_data.mjs` → **exit 0** (`14 章（不考 2 章）· 41 个知识点（必考 36，不考 5）· 总题数 176（必考 159）· 必考权重合计 100.0% · 数据校验通过`).
+- Browser QA (`1280x712` desktop & `390x844` mobile):
+  - Quiz defaults to `全部必考章节` (`159` questions) and hero shows `必考已掌握 0 / 159 题`; selecting `8. 贪心算法（不考）` loads its 7 questions.
+  - Knowledge view Top 5 (`必考总权 100.0%`) and `按全课优先度排行` (`36` cards) exclude Ch 8 & Ch 12 completely.
+  - Every exam KP card in `按章节查看` shows `🔥 高优先` / `⚡ 中优先` / `低优先` + `考频 %` + `推荐 %`; inline answering updates BOTH `#priorityBox` and the visible KP card live (`推荐 9.0%` → `11.8%`).
+  - 0 console errors, 0 horizontal overflow on mobile.
 
 ## 5. Immediate Next Action
-- V2.1 is complete and deployed on `main`. Ready for the user's next course or feature request (remember to follow the Mandatory Two-Step Pre-Work protocol for any new feature/course).
+- V2.2 is live on `main`. Ready for any next course or user request (follow Mandatory Two-Step Pre-Work for any new feature/course).
 
 ## 6. Decisions, Gotchas & Dead Ends
-- **Top 5 jump behavior**: Clicking a Top 5 recommendation item in「按章节查看」mode switches `chapter` to that KP's `chapterId` and scrolls/highlights that card; in「按全课优先度排行」mode, it scrolls/highlights that card in place.
-- **No `localStorage` schema break**: All priority scores are computed dynamically from existing `masteredIds` and `wrongMap`; `storageKey` (`fer_v1_computational-thinking-ai`) and backup JSON format remain 100% compatible.
-- **PWA cache refresh**: Remind users with already-open tabs to close and reopen the course page once online so `sw.js` `v5` activates.
+- **Why users previously missed V2.1 priority UI**: Older `sw.js` (`v4`/`v5`) was cache-first without `skipWaiting()`, keeping open tabs on stale assets. Switching `sw.js` `v6` to `skipWaiting()` + network-first with offline cache fallback ensures online reloads always pick up new deployments immediately while preserving offline PWA functionality.
+- **No `localStorage` schema break**: `state.masteredIds` and `state.wrongMap` keep all IDs (including any legacy Ch 8/12 history) without breaking backup import/export.
 

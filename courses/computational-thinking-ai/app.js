@@ -20,10 +20,13 @@ const normalize = s => s.normalize('NFKC').trim().toLowerCase();
 const list = (items, tag = 'ul') => `<${tag}>${items.map(s => `<li>${rich(s)}</li>`).join('')}</${tag}>`;
 const day = () => new Date().toLocaleDateString('sv-SE');
 let course, chapters, cheatsheet, roadmap, questions, byId, points, state;
+let excludedChapters = new Set();
 let chapter = 1, learnMode = 'chapter', wrongChapter = '', deck = [], position = 0, filter = {};
 const mastered = id => state.masteredIds.includes(id);
 const wrongIds = () => Object.keys(state.wrongMap);
 const current = () => deck[position];
+const isExcludedChapter = id => excludedChapters.has(Number(id));
+const examQuestions = () => questions.filter(q => !isExcludedChapter(q.chapterId));
 
 function initial() {
   return {
@@ -62,10 +65,12 @@ function save() {
   } catch {
     $('#warning').textContent = '无法写入本机存储，请在离开页面前导出备份。';
   }
-  const percent = Math.round(100 * state.masteredIds.length / questions.length);
+  const examPool = examQuestions();
+  const masteredExam = examPool.filter(q => mastered(q.id)).length;
+  const percent = examPool.length ? Math.round(100 * masteredExam / examPool.length) : 0;
   $('.ring').style.setProperty('--value', percent + '%');
   $('#percent').textContent = percent + '%';
-  $('#total').textContent = `已掌握 ${state.masteredIds.length} / ${questions.length} 题`;
+  $('#total').textContent = `必考已掌握 ${masteredExam} / ${examPool.length} 题`;
   $('#today').textContent = state.todayCount;
   $('#mistakes').textContent = `错题  ${wrongIds().length}  ›`;
 }
@@ -217,10 +222,7 @@ function showResult(box, correct, selected) {
     $('.rowStatus', row).innerHTML = statusLabel(q.id);
     const point = row.closest('.point');
     if (point) $('.badge', point).textContent = badge(points.get(point.id));
-    if (state.lastView === 'learn') {
-      const boxEl = $('#priorityBox');
-      if (boxEl) boxEl.outerHTML = priorityCard(rankedPoints());
-    }
+    if (state.lastView === 'learn') refreshLearnPriority();
     if (state.lastView === 'wrong') {
       $('.times', row).textContent = correct ? '已移出' : '错 ' + state.wrongMap[q.id] + ' 次';
       $('[data-master]', row).hidden = correct;
@@ -291,9 +293,9 @@ content.addEventListener('click', async event => {
   }
 });
 
-function chapterSelect(id, selected) {
-  return `<select id="${id}" aria-label="按章节筛选"><option value="">全部章节</option>${chapters.map(ch =>
-    `<option value="${ch.id}" ${selected == ch.id ? 'selected' : ''}>${escape(ch.shortTitle)}</option>`).join('')}</select>`;
+function chapterSelect(id, selected, allLabel = '全部章节') {
+  return `<select id="${id}" aria-label="按章节筛选"><option value="">${allLabel}</option>${chapters.map(ch =>
+    `<option value="${ch.id}" ${selected == ch.id ? 'selected' : ''}>${escape(ch.shortTitle)}${ch.excludedFromExam ? '（不考）' : ''}</option>`).join('')}</select>`;
 }
 
 function filterSelect(id, label, options) {
@@ -311,7 +313,9 @@ function matchesSource(q, source) {
 
 function buildDeck() {
   const pool = filter.ids ? filter.ids.map(id => byId.get(id)) : questions;
-  deck = pool.filter(q => (!filter.chapter || filter.chapter == q.chapterId) &&
+  deck = pool.filter(q =>
+    (filter.ids || filter.chapter || !isExcludedChapter(q.chapterId)) &&
+    (!filter.chapter || filter.chapter == q.chapterId) &&
     (!filter.category || q.examCategory === filter.category) && matchesSource(q, filter.source) &&
     (!filter.kind || q.type === filter.kind) && (!filter.pending || !mastered(q.id)));
   position = 0;
@@ -326,7 +330,7 @@ function start(filterOptions = {}, target) {
 
 function renderQuiz() {
   content.innerHTML = `<div class="filters">
-    ${chapterSelect('chapter', filter.chapter)}
+    ${chapterSelect('chapter', filter.chapter, '全部必考章节')}
     ${filterSelect('category', '考试板块', categories)}
     ${filterSelect('source', '来源', sources)}
     ${filterSelect('kind', '题型', types)}
@@ -446,6 +450,12 @@ function badge(p) {
   return `已掌握 ${p.relatedQuestionIds.filter(mastered).length}/${p.relatedQuestionIds.length} 题`;
 }
 
+function priorityTier(rank) {
+  if (rank <= 10) return { cls: 'prio-high', label: `🔥 高优先 #${rank}` };
+  if (rank <= 24) return { cls: 'prio-mid', label: `⚡ 中优先 #${rank}` };
+  return { cls: 'prio-low', label: `低优先 #${rank}` };
+}
+
 function pointMetrics(p) {
   const total = p.relatedQuestionIds.length;
   const masteredCount = p.relatedQuestionIds.filter(mastered).length;
@@ -458,18 +468,48 @@ function pointMetrics(p) {
 }
 
 function rankedPoints() {
-  const items = [...points.values()].map(pointMetrics);
+  const items = [...points.values()]
+    .filter(p => !isExcludedChapter(p.chapterId) && p.examWeight > 0)
+    .map(pointMetrics);
   const totalScore = items.reduce((sum, item) => sum + item.score, 0) || 1;
   items.sort((a, b) => (b.score - a.score) || (b.point.examWeight - a.point.examWeight) || (a.point.chapterId - b.point.chapterId));
   return items.map((item, i) => ({ ...item, rank: i + 1, share: (item.score / totalScore) * 100 }));
+}
+
+function reasonLine(p, rankInfo, totalRanked) {
+  if (isExcludedChapter(p.chapterId) || !rankInfo) {
+    return `不考范围 · 默认刷题与优先推荐已自动跳过（仍可查阅） · ${p.weightReason}`;
+  }
+  return `全课优先度 #${rankInfo.rank}/${totalRanked} · 考频权重 ${pct(p.examWeight)} · 动态推荐 ${pct(rankInfo.share)} · ${p.weightReason}`;
+}
+
+function refreshLearnPriority() {
+  const ranked = rankedPoints();
+  const boxEl = $('#priorityBox');
+  if (boxEl) boxEl.outerHTML = priorityCard(ranked);
+  const rankMap = new Map(ranked.map(item => [item.point.id, item]));
+  for (const card of $$('.point', content)) {
+    const info = rankMap.get(card.id);
+    if (!info) continue;
+    const tier = priorityTier(info.rank);
+    const pill = $('.prio-pill', card);
+    if (pill) {
+      pill.className = 'prio-pill ' + tier.cls;
+      pill.textContent = tier.label;
+    }
+    const shareEl = $('.card-share', card);
+    if (shareEl) shareEl.textContent = `推荐 ${pct(info.share)}`;
+    const reasonEl = $('.weight-reason', card);
+    if (reasonEl) reasonEl.textContent = reasonLine(info.point, info, ranked.length);
+  }
 }
 
 function priorityCard(ranked) {
   const top = ranked.slice(0, 5);
   return `<section class="card priority" id="priorityBox" aria-label="优先复习推荐">
     <div class="heading">
-      <div><h3>🔥 优先复习推荐（Top 5）</h3><small>综合考频权重 % 与你的未掌握/错题情况动态排序</small></div>
-      <span class="chip">考频总权 100.0%</span>
+      <div><h3>🔥 优先复习推荐（Top 5）</h3><small>综合考频权重 % 与个人薄弱度动态排序 · 仅含必考 ${ranked.length} 个知识点（已排除不考章节）</small></div>
+      <span class="chip">必考总权 100.0%</span>
     </div>
     <ol class="priority-list">${top.map(item => {
       const p = item.point;
@@ -492,18 +532,24 @@ function priorityCard(ranked) {
   </section>`;
 }
 
-function pointCard(p, rankInfo = null) {
+function pointCard(p, rankInfo = null, totalRanked = 0, showChapterTag = false) {
   const ex = p.example;
-  return `<article class="card point" id="${p.id}">
+  const excluded = isExcludedChapter(p.chapterId) || !rankInfo;
+  const tier = excluded ? null : priorityTier(rankInfo.rank);
+  return `<article class="card point${excluded ? ' excluded' : ''}" id="${p.id}">
     <div class="heading">
       <h2><em>${escape(p.section)}</em> ${rich(p.title)}</h2>
       <div class="point-badges">
-        ${rankInfo ? `<span class="chip">#${rankInfo.rank} · 第 ${p.chapterId} 章</span>` : ''}
-        <span class="weight-pill" title="${escape(p.weightReason)}">权重 ${pct(p.examWeight)}</span>
+        ${excluded
+          ? '<span class="prio-pill prio-off" title="教材不考范围">不考 · 0.0%</span>'
+          : `<span class="prio-pill ${tier.cls}" title="全课动态复习优先级">${tier.label}</span>
+             ${showChapterTag ? `<span class="chip">第 ${p.chapterId} 章</span>` : ''}
+             <span class="weight-pill" title="${escape(p.weightReason)}">考频 ${pct(p.examWeight)}</span>
+             <span class="share-pill card-share" title="当前动态推荐占比">推荐 ${pct(rankInfo.share)}</span>`}
         <span class="badge">${badge(p)}</span>
       </div>
     </div>
-    <p class="weight-reason">考频权重 ${pct(p.examWeight)}${rankInfo ? ` · 当前推荐占比 ${pct(rankInfo.share)}` : ''} · ${escape(p.weightReason)}</p>
+    <p class="weight-reason">${escape(reasonLine(p, rankInfo, totalRanked))}</p>
     <section class="related"><div class="heading"><h3>关联练习</h3>
       <button class="link" data-drill="${p.id}">▶ 专刷本考点全部 ${p.relatedQuestionIds.length} 题</button></div>
       ${p.relatedQuestionIds.map(id => row(byId.get(id))).join('')}</section>
@@ -519,6 +565,7 @@ function pointCard(p, rankInfo = null) {
 
 function renderLearn() {
   const ranked = rankedPoints();
+  const rankMap = new Map(ranked.map(item => [item.point.id, item]));
   const ch = chapters.find(item => item.id === chapter);
   const chWeight = ch.points.reduce((sum, p) => sum + p.examWeight, 0);
   const modeBar = `<div class="learn-bar">
@@ -527,17 +574,25 @@ function renderLearn() {
       <button type="button" data-learn-mode="priority" aria-pressed="${learnMode === 'priority'}">按全课优先度排行</button>
     </div>
     ${learnMode === 'chapter'
-      ? `<span class="weight-pill">本章合计权重 ${pct(chWeight)}</span>`
-      : `<small>按考频权重 × 个人薄弱度从高到低排列（共 ${ranked.length} 个知识点）</small>`}
+      ? (ch.excludedFromExam
+          ? '<span class="prio-pill prio-off">本章不考 · 权重 0.0%</span>'
+          : `<span class="weight-pill">本章合计权重 ${pct(chWeight)}</span>`)
+      : `<small>按考频权重 × 个人薄弱度从高到低排列（必考 ${ranked.length} 个知识点，已排除不考章节）</small>`}
   </div>`;
   if (learnMode === 'priority') {
-    content.innerHTML = priorityCard(ranked) + modeBar + ranked.map(item => pointCard(item.point, item)).join('');
+    content.innerHTML = priorityCard(ranked) + modeBar +
+      ranked.map(item => pointCard(item.point, item, ranked.length, true)).join('');
     return;
   }
-  content.innerHTML = priorityCard(ranked) + modeBar + `<div class="chapters">${chapters.map(c =>
-    `<button data-chapter="${c.id}" aria-pressed="${chapter === c.id}">${escape(c.shortTitle)}</button>`).join('')}</div>
-    <div class="chapter-head"><h2>第 ${ch.id} 章　${rich(ch.title)}</h2><span class="weight-pill">本章权重 ${pct(chWeight)}</span></div>
-    <p class="goal">${rich(ch.goal)}</p>${ch.points.map(p => pointCard(p)).join('')}`;
+  content.innerHTML = priorityCard(ranked) + modeBar + `<div class="chapters">${chapters.map(c => {
+    const cw = c.points.reduce((sum, p) => sum + p.examWeight, 0);
+    return `<button data-chapter="${c.id}" class="${c.excludedFromExam ? 'excluded' : ''}" aria-pressed="${chapter === c.id}">${escape(c.shortTitle)}<span class="ch-tag">${c.excludedFromExam ? '不考' : pct(cw)}</span></button>`;
+  }).join('')}</div>
+    <div class="chapter-head"><h2>第 ${ch.id} 章　${rich(ch.title)}</h2>${ch.excludedFromExam
+      ? '<span class="prio-pill prio-off">不考章节 · 0.0%</span>'
+      : `<span class="weight-pill">本章权重 ${pct(chWeight)}</span>`}</div>
+    ${ch.excludedFromExam ? '<p class="caution">本章节对应教材第 8–13 章不考范围，已从默认刷题与优先复习推荐中自动排除（内容保留供随时查阅）。</p>' : ''}
+    <p class="goal">${rich(ch.goal)}</p>${ch.points.map(p => pointCard(p, rankMap.get(p.id), ranked.length, false)).join('')}`;
   const active = $('.chapters [aria-pressed="true"]');
   active.parentElement.scrollLeft = active.offsetLeft - 40;
 }
@@ -625,6 +680,7 @@ document.addEventListener('click', event => {
     view(d.view);
   } else if (d.point) {
     chapter = points.get(d.point).chapterId;
+    if (isExcludedChapter(chapter)) learnMode = 'chapter';
     if (state.lastView === 'learn' && learnMode === 'priority' && !modal.open) {
       $$('.point.highlight').forEach(el => el.classList.remove('highlight'));
       const card = document.getElementById(d.point);
@@ -648,7 +704,10 @@ document.addEventListener('click', event => {
   } else if (d.pos !== undefined) {
     if (modal.open) modal.close();
     showQuestion(Number(d.pos));
-  } else if (d.jump) start({}, d.jump);
+  } else if (d.jump) {
+    const q = byId.get(d.jump);
+    start(q && isExcludedChapter(q.chapterId) ? { chapter: q.chapterId } : {}, d.jump);
+  }
 });
 
 function openModal(title, body) {
@@ -662,6 +721,7 @@ $('#close').onclick = () => modal.close();
 function search() {
   openModal('全局搜索', `<input type="search" placeholder="搜索知识点、题干或解析" aria-label="搜索内容">
     <div id="results"></div>`);
+  const rankMap = new Map(rankedPoints().map(item => [item.point.id, item]));
   const input = $('#panel input');
   input.focus();
   input.oninput = () => {
@@ -670,12 +730,17 @@ function search() {
     if (key) {
       for (const p of points.values()) {
         if (normalize([p.title, p.intuition, ...p.summary].join(' ')).includes(key)) {
-          hits.push(`<button data-point="${p.id}"><small>知识点 · ${p.section} · 权重 ${pct(p.examWeight)}</small>${rich(p.title)}</button>`);
+          const info = rankMap.get(p.id);
+          const tag = isExcludedChapter(p.chapterId) || !info
+            ? '不考 · 0.0%'
+            : `${priorityTier(info.rank).label} · 考频 ${pct(p.examWeight)}`;
+          hits.push(`<button data-point="${p.id}"><small>知识点 · ${p.section} · ${tag}</small>${rich(p.title)}</button>`);
         }
       }
       for (const q of questions) {
         if (normalize(q.prompt + ' ' + q.explanation).includes(key)) {
-          hits.push(`<button data-jump="${q.id}"><small>${escape(q.sourceLabel)}</small>${rich(q.prompt)}</button>`);
+          const off = isExcludedChapter(q.chapterId) ? ' · 不考章节' : '';
+          hits.push(`<button data-jump="${q.id}"><small>${escape(q.sourceLabel)}${off}</small>${rich(q.prompt)}</button>`);
         }
       }
     }
@@ -735,6 +800,7 @@ async function init() {
   ]);
   course = catalog.courses.find(c => c.id === knowledge.courseId);
   ({ chapters, cheatsheet, roadmap } = knowledge);
+  excludedChapters = new Set(chapters.filter(c => c.excludedFromExam).map(c => c.id));
   questions = bank.questions;
   byId = new Map(questions.map(q => [q.id, q]));
   points = new Map(chapters.flatMap(c => c.points.map(p => [p.id, { ...p, chapterId:c.id }])));
@@ -757,9 +823,19 @@ async function init() {
     if (!document.hidden && state.date !== day()) save();
   });
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      $('#warning').textContent = '离线缓存未启用，联网时仍可正常练习。';
+    let reloading = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloading) {
+        reloading = true;
+        location.reload();
+      }
     });
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => reg.update().catch(() => {}))
+      .catch(() => {
+        $('#warning').textContent = '离线缓存未启用，联网时仍可正常练习。';
+      });
   }
 }
 
