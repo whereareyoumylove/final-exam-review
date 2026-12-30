@@ -1,0 +1,18 @@
+{
+  "name": "习思想 65 条 · 划重点背诵台",
+  "short_name": "习概65条",
+  "description": "对照手写《习思想简答题惊鸿一瞥》65条打造的极简离线背诵与关联题速查台",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9f6f0",
+  "theme_color": "#9e2a2b",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

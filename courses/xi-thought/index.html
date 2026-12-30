@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9e2a2b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="习概65条" />
+  <title>习思想 65 条 · 划重点背诵台</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="../../" class="portal-link" title="返回期末复习门户" aria-label="返回期末复习门户">← 门户</a>
+        <button type="button" class="brand" id="brandHomeBtn">
+          <span class="brand-mark">习</span>
+          <span class="brand-copy">
+            <strong>65条背诵台</strong>
+            <small id="countdownText">距 12.31 10:00</small>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button type="button" class="nav-tab active" data-view="list">65条清单</button>
+        <button type="button" class="nav-tab" data-view="cards">翻卡背诵</button>
+        <button type="button" class="nav-tab" data-view="compare">防串台</button>
+        <button type="button" class="nav-tab" data-view="questions">关联题 <span class="nav-count" id="navQCount">259</span></button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="设置与进度备份" aria-label="设置与进度备份">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 视图 1：65 条划重点清单 ==================== -->
+    <section id="view-list" class="view active">
+      <div class="hero">
+        <div class="hero-main">
+          <div class="ring-wrap">
+            <div class="progress-ring" id="heroRing" style="--pct:0%">
+              <span id="heroPct">0%</span>
+            </div>
+          </div>
+          <div class="hero-info">
+            <h1>习思想 65 条 · 划重点背诵</h1>
+            <p class="hero-sub">已背 <strong id="heroMastered">0</strong> / 65 条　·　<span id="heroBreakdown">△○ 最重点 0/10 · 重点 0/41 · 次重点 0/24</span></p>
+            <div class="hero-bar"><div class="hero-bar-fill" id="heroBarFill"></div></div>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-light" id="jumpKeyCardsBtn">▶ 翻卡冲 △○ 最重点</button>
+          <button type="button" class="btn btn-ghost-light" id="jumpUnmasteredBtn">续背未会 (<span id="heroPending">65</span>)</button>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="chip-row" id="listScopeChips" role="tablist" aria-label="范围筛选">
+          <button type="button" class="chip active" data-scope="all">全部 65</button>
+          <button type="button" class="chip chip-key" data-scope="keyRed">△○ 红笔最重点 10</button>
+          <button type="button" class="chip" data-scope="focus">1–41 重点</button>
+          <button type="button" class="chip" data-scope="secondary">42–65 次重点</button>
+          <button type="button" class="chip" data-scope="essayGroup">论述群 31–41</button>
+          <button type="button" class="chip" data-scope="unmastered">未背/待复背</button>
+        </div>
+
+        <div class="chip-row sub-chips" id="listGroupChips" hidden>
+          <button type="button" class="chip sm active" data-group="all">全部论述群</button>
+          <button type="button" class="chip sm" data-group="经济">经济</button>
+          <button type="button" class="chip sm" data-group="文化">文化</button>
+          <button type="button" class="chip sm" data-group="民生">民生</button>
+          <button type="button" class="chip sm" data-group="生态">生态</button>
+          <button type="button" class="chip sm" data-group="安全">安全</button>
+          <button type="button" class="chip sm" data-group="外交">外交</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="listSearchInput" class="search-input" placeholder="搜编号（如 14、17）、标题或关键词..." />
+          <label class="toggle-pill"><input type="checkbox" id="hideAnswerToggle" /><span>隐答案自测</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="listClozeToggle" /><span>挖空关键词</span></label>
+          <span class="result-count" id="listCountLabel">显示 65 条</span>
+        </div>
+      </div>
+
+      <div id="itemList" class="item-list"></div>
+
+      <details class="bonus-box" id="bonusBox">
+        <summary>
+          <span>📌 原图底部红笔补记（2 条选看，不计入 65 条总数）</span>
+          <small>划掉的一条已排除</small>
+        </summary>
+        <div id="bonusList" class="bonus-list"></div>
+      </details>
+
+      <footer class="note-footer" id="dataDisclaimer"></footer>
+    </section>
+
+    <!-- ==================== 视图 2：65 条专属 3D 翻卡 ==================== -->
+    <section id="view-cards" class="view">
+      <div class="fc-head">
+        <div class="chip-row" id="fcScopeChips">
+          <button type="button" class="chip active" data-scope="all">全部 65</button>
+          <button type="button" class="chip chip-key" data-scope="keyRed">△○ 最重点</button>
+          <button type="button" class="chip" data-scope="focus">1–41 重点</button>
+          <button type="button" class="chip" data-scope="secondary">42–65 次重点</button>
+          <button type="button" class="chip" data-scope="essayGroup">论述群</button>
+          <button type="button" class="chip" data-scope="unmastered">未背/待复背</button>
+        </div>
+
+        <div class="fc-controls">
+          <span class="fc-counter" id="fcCounter">1 / 65</span>
+          <span class="fc-status-pill" id="fcStatusPill">已背 0</span>
+          <div class="fc-toggles">
+            <label class="toggle-pill sm"><input type="checkbox" id="fcClozeToggle" /><span>挖空</span></label>
+            <label class="toggle-pill sm"><input type="checkbox" id="fcHintToggle" /><span>首字提示</span></label>
+            <button type="button" class="btn-chip" id="fcShuffleBtn" title="乱序洗牌">🔀 乱序</button>
+          </div>
+        </div>
+        <div class="thin-bar"><div id="fcBarFill"></div></div>
+      </div>
+
+      <div class="fc-stage" id="fcStage" tabindex="0" aria-label="点击或按空格翻转卡片">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-face-top">
+              <div class="fc-badges" id="fcFrontBadges"></div>
+              <span class="fc-meta" id="fcFrontMeta"></span>
+            </div>
+            <div class="fc-front-body">
+              <div class="fc-num-big" id="fcFrontNum">#14</div>
+              <h2 class="fc-title" id="fcFrontTitle">加载中...</h2>
+              <div class="fc-hint-row" id="fcHintRow" hidden></div>
+              <p class="fc-handnote" id="fcFrontHandNote" hidden></p>
+            </div>
+            <div class="fc-face-foot">点击卡片 / 按空格翻面看要点　·　左右滑切卡</div>
+          </div>
+
+          <div class="fc-face fc-back">
+            <div class="fc-face-top">
+              <div class="fc-badges" id="fcBackBadges"></div>
+              <button type="button" class="btn-chip sm" id="fcBackQBtn">关联题</button>
+            </div>
+            <div class="fc-back-body">
+              <div class="fc-back-title" id="fcBackTitle"></div>
+              <p class="fc-core" id="fcBackCore"></p>
+              <ul class="point-list" id="fcBackPoints"></ul>
+              <div class="callout mnemonic" id="fcBackMnemonic" hidden></div>
+              <div class="callout pitfall" id="fcBackPitfall" hidden></div>
+              <div class="callout essay-tip" id="fcBackEssayTip" hidden></div>
+            </div>
+            <div class="fc-face-foot">点击标题或按空格翻回正面</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-actions">
+        <button type="button" class="btn btn-outline fc-nav" id="fcPrevBtn" aria-label="上一张">‹</button>
+        <button type="button" class="rate-btn bad" id="fcRateWrong">✕ 没记住</button>
+        <button type="button" class="rate-btn mid" id="fcRateFuzzy">△ 模糊</button>
+        <button type="button" class="rate-btn ok" id="fcRateOk">✓ 已背</button>
+        <button type="button" class="btn btn-outline fc-nav" id="fcNextBtn" aria-label="下一张">›</button>
+      </div>
+      <p class="kbd-hint">快捷键：空格 翻面 · ←/→ 切卡 · 1 没记住（3张后回流）· 2 模糊 · 3 已背</p>
+      <p class="requeue-tip" id="fcRequeueTip" hidden></p>
+    </section>
+
+    <!-- ==================== 视图 3：数字题 / 易混概念防串台 ==================== -->
+    <section id="view-compare" class="view">
+      <div class="panel-head">
+        <div>
+          <h2>高频防串台速查表</h2>
+          <p class="muted">考场最易写混的“两个X / 四个X / 五个X / 现代化学说 / 全面深化改革 / 外交三组”横向对照。</p>
+        </div>
+        <label class="toggle-pill"><input type="checkbox" id="cmpClozeToggle" /><span>遮住内容自测</span></label>
+      </div>
+      <div id="compareGrid" class="compare-grid"></div>
+    </section>
+
+    <!-- ==================== 视图 4：保留的相关题目（关联 #1–#65） ==================== -->
+    <section id="view-questions" class="view">
+      <div class="panel-head">
+        <div>
+          <h2>关联题库（已精简至 65 条相关题）</h2>
+          <p class="muted">保留原冲刺台中与这 65 条直接相关的真题与练习，支持按条目编号或题型检索、自测与错题回看。</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="chip-row" id="qDeckChips">
+          <button type="button" class="chip active" data-deck="all">全部 <span id="qCountAll">259</span></button>
+          <button type="button" class="chip" data-deck="short">简答</button>
+          <button type="button" class="chip" data-deck="essay">论述</button>
+          <button type="button" class="chip" data-deck="analysis">辨析</button>
+          <button type="button" class="chip" data-deck="material">材料</button>
+          <button type="button" class="chip" data-deck="single">单选</button>
+          <button type="button" class="chip" data-deck="multi">多选</button>
+        </div>
+
+        <div class="toolbar">
+          <select id="qItemSelect" class="search-select" aria-label="按条目筛选">
+            <option value="all">全部 65 条相关题</option>
+          </select>
+          <input type="search" id="qSearchInput" class="search-input" placeholder="搜题干或解析关键词..." />
+          <label class="toggle-pill"><input type="checkbox" id="qWrongOnlyToggle" /><span>仅错题 (<span id="qWrongCount">0</span>)</span></label>
+          <span class="result-count" id="qCountLabel">共 259 题</span>
+        </div>
+      </div>
+
+      <div id="questionList" class="question-list"></div>
+      <div class="load-more-wrap" id="qLoadMoreWrap" hidden>
+        <button type="button" class="btn btn-outline" id="qLoadMoreBtn">加载更多题目</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 设置与备份弹窗 -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle">设置与进度备份</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">进度保存在当前浏览器本地（键名 <code>fer_v1_xi-thought</code>），与期末复习门户首页实时同步。</p>
+        <div class="setting-row">
+          <span>默认在清单中显示「口诀」与「防坑」</span>
+          <input type="checkbox" id="showTipsToggle" checked />
+        </div>
+        <div class="setting-actions">
+          <button type="button" class="btn btn-outline" id="exportBtn">导出进度 JSON</button>
+          <button type="button" class="btn btn-outline" id="importBtn">导入进度 JSON</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        </div>
+        <hr class="sep" />
+        <button type="button" class="btn btn-danger full" id="resetBtn">清空本课程背诵与错题记录</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

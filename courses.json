@@ -25,6 +25,18 @@
       "tags": ["7大章432题", "17题全真模考", "LaTeX公式", "交互可视化"],
       "status": "active",
       "storageKey": "fer_v1_linear-algebra"
+    },
+    {
+      "id": "xi-thought",
+      "title": "习近平新时代中国特色社会主义思想概论（65条冲刺）",
+      "shortTitle": "习概65条",
+      "term": "2026 秋",
+      "description": "对照手写《习思想简答题惊鸿一瞥》65 条打造的专注背诵台：完整还原红笔 △ 最重点、○ 红圈重点、1–41 重点 / 42–65 次重点及六大论述群（经济/文化/民生/生态/安全/外交），内置 3D 翻卡挖空、防串台对比表，并保留 259 道直接相关真题与练习。",
+      "path": "./courses/xi-thought/",
+      "accent": "#9e2a2b",
+      "tags": ["65条精准背诵", "红笔重点标记", "防串台对比", "259道关联题"],
+      "status": "active",
+      "storageKey": "fer_v1_xi-thought"
     }
   ]
 }
