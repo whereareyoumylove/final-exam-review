@@ -13,6 +13,18 @@
       "tags": ["9章考点", "刷题+错题本", "Python教程内嵌", "PWA离线"],
       "status": "active",
       "storageKey": "fer_v1_computational-thinking-ai"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "代数与几何（线性代数）",
+      "shortTitle": "代数与几何",
+      "term": "2026 秋",
+      "description": "哈工大（深圳）期末全范围冲刺：7 大章 24 核心考点 + 30 份资料全量 432 题（2023/2024 期末原卷、历年期中、课1-6与14-16周习题课、线性变换专题），支持离线 LaTeX 公式、正式 17 题模考与交互式几何/矩阵可视化。",
+      "path": "./courses/linear-algebra/",
+      "accent": "#1e4b8f",
+      "tags": ["7大章432题", "17题全真模考", "LaTeX公式", "交互可视化"],
+      "status": "active",
+      "storageKey": "fer_v1_linear-algebra"
     }
   ]
 }

@@ -1,0 +1,1839 @@
+{
+  "courseId": "linear-algebra",
+  "courseTitle": "代数与几何（线性代数）",
+  "shortTitle": "代数与几何",
+  "subtitle": "哈工大（深圳）期末全范围冲刺 · 7 大章 24 核心考点 · 30 份资料全量 432 题 · 正式 17 题模考",
+  "examFormat": {
+    "totalQuestions": 17,
+    "durationMinutes": 120,
+    "breakdown": [
+      {
+        "type": "fill_blank",
+        "label": "填空题",
+        "count": 5
+      },
+      {
+        "type": "single_choice",
+        "label": "单选题",
+        "count": 5
+      },
+      {
+        "type": "multi_choice",
+        "label": "不定项选择",
+        "count": 2
+      },
+      {
+        "type": "short_answer",
+        "label": "解答/证明大题",
+        "count": 5
+      }
+    ]
+  },
+  "roadmap": [
+    {
+      "step": 1,
+      "title": "先拿下期末两大高分板块（41.0%）",
+      "chapters": [
+        3,
+        5
+      ],
+      "tip": "先刷第 3 章空间解析几何与第 5 章特征值/实对称正交对角化，这两章在历年期末卷合计占超 4 成题量。"
+    },
+    {
+      "step": 2,
+      "title": "打通方程组与二次型压轴链（29.0%）",
+      "chapters": [
+        4,
+        6
+      ],
+      "tip": "用“秩”串联向量组、含参方程组通解，再攻克正交变换化二次型标准形、正定矩阵与二次曲面识别。"
+    },
+    {
+      "step": 3,
+      "title": "夯实行列式、矩阵与线性变换（30.0%）",
+      "chapters": [
+        1,
+        2,
+        7
+      ],
+      "tip": "速刷伴随矩阵三段论、分块行列式、过渡矩阵与不同基下相似变换 $B=P^{-1}AP$，消灭选填小分漏洞。"
+    },
+    {
+      "step": 4,
+      "title": "按正式 17 题格式全真模考冲刺",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tip": "进入「模考」依次完成 2023/2024 两套原卷与智能随机 17 题卷（5 填空 + 5 单选 + 2 不定项 + 5 大题），清空错题本。"
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "code": "ch01",
+      "title": "行列式：几何缩放与线性可逆的标尺",
+      "shortTitle": "行列式",
+      "goal": "掌握逆序数、行列式性质与展开、爪形/范德蒙德/三对角等高频特殊行列式，以及分块行列式与克拉默法则。",
+      "points": [
+        {
+          "id": "kp-1-1",
+          "section": "1.1",
+          "title": "逆序数、行列式定义与基本性质",
+          "examWeight": 3.0,
+          "weightReason": "选填高频基础题，常结合数乘、转置、行变换考符号与倍数",
+          "intuition": "n 阶行列式衡量线性变换对 n 维体积的有向缩放倍数：倍数为 0 说明空间被压扁（矩阵不可逆），负号说明定向翻转。",
+          "summary": [
+            "排列的逆序数 $\\tau(j_1j_2\\cdots j_n)$ 决定展开项符号 $(-1)^{\\tau}$；对换任意两元素，排列奇偶性必改变。",
+            "转置不变性：$|A^T| = |A|$，因此行性质对列完全对称成立。",
+            "初等行变换对行列式的影响：互换两行变号；某行乘 $k$ 则行列式乘 $k$；某行 $k$ 倍加到另一行值不变。",
+            "数乘公式最易丢幂次：对 $n$ 阶矩阵有 $|kA| = k^n |A|$，而非 $k|A|$。",
+            "乘积公式：$|AB| = |A||B|$，推得 $|A^{-1}| = |A|^{-1}$、$|A^m| = |A|^m$。"
+          ],
+          "glossary": [
+            {
+              "term": "逆序数（Inversion Number）",
+              "explain": "排列中排在前面但数值更大的数对总数，决定行列式展开项的正负号。"
+            },
+            {
+              "term": "奇排列与偶排列",
+              "explain": "逆序数为奇数的排列称奇排列（项前取负号），逆序数为偶数称偶排列（项前取正号）。"
+            },
+            {
+              "term": "数乘行列式公式",
+              "explain": "$|kA|=k^n|A|$，因矩阵数乘 $k$ 等价于每一行都提出一个公因子 $k$，共提出 $n$ 次。"
+            }
+          ],
+          "formulas": [
+            "$|kA| = k^n |A|$",
+            "$|AB| = |A|\\cdot|B|,\\quad |A^T| = |A|,\\quad |A^{-1}| = \\frac{1}{|A|}$",
+            "$\\det(A) = \\sum_{(j_1\\cdots j_n)} (-1)^{\\tau(j_1\\cdots j_n)} a_{1j_1}a_{2j_2}\\cdots a_{nj_n}$"
+          ],
+          "visualId": "det-area",
+          "example": {
+            "title": "求 $4$ 阶行列式数乘与逆矩阵的组合值",
+            "steps": [
+              "已知 $4$ 阶矩阵 $A$ 满足 $|A|=2$，求 $|(2A)^{-1} - 0|$ 与 $|2A^T|$。",
+              "先提数乘：$|2A| = 2^4 |A| = 16 \\times 2 = 32$。",
+              "再取逆：$| (2A)^{-1} | = \\frac{1}{|2A|} = \\frac{1}{32}$。"
+            ],
+            "result": "$|(2A)^{-1}| = \\frac{1}{32}$，切记先对 $n$ 阶矩阵提 $k^n$ 再求倒数。"
+          },
+          "pitfalls": [
+            "把 $|kA|$ 错写成 $k|A|$，忘记 $n$ 阶矩阵要提出 $k^n$。",
+            "把 $|A+B|$ 错拆成 $|A|+|B|$（行列式仅对单行/单列具线性性，整体不可直接拆分）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-001",
+            "la-mid-029",
+            "la-mid-045",
+            "la-mid-079",
+            "la-mid-087",
+            "la-les-006",
+            "la-les-007",
+            "la-les-008",
+            "la-les-018",
+            "la-les-019",
+            "la-les-021",
+            "la-les-022",
+            "la-les-023",
+            "la-les-024",
+            "la-les-026",
+            "la-les-062",
+            "la-les-096",
+            "la-les-097",
+            "la-les-098",
+            "la-les-100",
+            "la-les-106",
+            "la-les-108",
+            "la-les-109",
+            "la-les-124",
+            "la-les-159",
+            "la-les-172",
+            "la-les-173",
+            "la-les-184",
+            "la-les-185",
+            "la-les-189"
+          ]
+        },
+        {
+          "id": "kp-1-2",
+          "section": "1.2",
+          "title": "按行展开、代数余子式组合与特殊行列式",
+          "examWeight": 3.5,
+          "weightReason": "期末与期中必考计算技巧，含代数余子式替换求和、爪形/行和相等/范德蒙德/三对角",
+          "intuition": "把某行元素换成另一组系数再与原代数余子式相乘，等价于直接替换原行列式的该行后重新求值。",
+          "summary": [
+            "按第 $i$ 行展开：$|A| = \\sum_{j=1}^n a_{ij}A_{ij}$；异行乘积恒为零：$\\sum_{j=1}^n a_{kj}A_{ij} = 0\\ (k\\neq i)$。",
+            "余子式与代数余子式关系：$A_{ij} = (-1)^{i+j} M_{ij}$，求 $\\sum c_j M_{ij}$ 时务必先补回 $(-1)^{i+j}$ 转成 $A_{ij}$ 再换行替换。",
+            "行和相等型（含各行同构对称阵）：将第 $2\\sim n$ 列全加到第 $1$ 列，提出公因子后化为上三角。",
+            "爪形/箭形行列式：用对角线元素把第一行或第一列消成零，直接化为三角形。",
+            "范德蒙德行列式 $V(x_1,\\dots,x_n)=\\prod_{1\\le i<j\\le n}(x_j-x_i)$；缺项范德蒙德可升阶加边后对比多项式系数。",
+            "三对角行列式：按第一行展开建立二阶线性递推 $D_n = a D_{n-1} - bc D_{n-2}$。"
+          ],
+          "glossary": [
+            {
+              "term": "余子式 $M_{ij}$",
+              "explain": "划去行列式第 $i$ 行和第 $j$ 列后剩下的 $n-1$ 阶行列式。"
+            },
+            {
+              "term": "代数余子式 $A_{ij}$",
+              "explain": "带位置符号的余子式，$A_{ij} = (-1)^{i+j} M_{ij}$，仅取决于划去行和列之外的元素。"
+            },
+            {
+              "term": "范德蒙德行列式",
+              "explain": "第 $k$ 行为 $x_1^{k-1},\\dots,x_n^{k-1}$ 的行列式，结果为所有后项减前项之差的连乘积。"
+            }
+          ],
+          "formulas": [
+            "$\\sum_{j=1}^n a_{kj}A_{ij} = |A|\\,\\delta_{ki}$",
+            "$V(x_1,\\dots,x_n) = \\prod_{1\\le i<j\\le n}(x_j - x_i)$",
+            "$A_{ij} = (-1)^{i+j} M_{ij}$"
+          ],
+          "example": {
+            "title": "利用换行替换法求代数余子式线性组合",
+            "steps": [
+              "要求第 $3$ 行代数余子式之和 $A_{31}+A_{32}+A_{33}+A_{34}$，本质是系数 $(1,1,1,1)$ 与第 $3$ 行 $A_{3j}$ 点积。",
+              "将原行列式第 $3$ 行直接替换为 $(1,1,1,1)$，其余各行不变，构造新行列式 $D'$。",
+              "用初等行变换计算 $D'$ 即可直接得到 $A_{31}+A_{32}+A_{33}+A_{34}$。"
+            ],
+            "result": "无需逐个计算 4 个 3 阶子式，一步换行化简即可出结果。"
+          },
+          "pitfalls": [
+            "题目问余子式 $M_{ij}$ 却直接当成 $A_{ij}$ 换行替换，漏掉 $(-1)^{i+j}$ 交替正负号。",
+            "范德蒙德行列式方向看反：必须是后列减前列 $(x_j - x_i)\\ (j>i)$，否则会多出 $(-1)^{n(n-1)/2}$。"
+          ],
+          "relatedQuestionIds": [
+            "la-f24-001",
+            "la-top-011",
+            "la-mid-002",
+            "la-mid-011",
+            "la-mid-023",
+            "la-mid-043",
+            "la-mid-051",
+            "la-mid-066",
+            "la-mid-074",
+            "la-les-001",
+            "la-les-002",
+            "la-les-003",
+            "la-les-004",
+            "la-les-005",
+            "la-les-009",
+            "la-les-010",
+            "la-les-014",
+            "la-les-015",
+            "la-les-016",
+            "la-les-017",
+            "la-les-020",
+            "la-les-027",
+            "la-les-028",
+            "la-les-029",
+            "la-les-030",
+            "la-les-050",
+            "la-les-120",
+            "la-les-121",
+            "la-les-160",
+            "la-les-163",
+            "la-les-178"
+          ]
+        },
+        {
+          "id": "kp-1-3",
+          "section": "1.3",
+          "title": "分块行列式、拉普拉斯展开与克拉默法则",
+          "examWeight": 2.5,
+          "weightReason": "期末选填与矩阵综合大题高频工具，副对角分块符号和 Schur 补极易出坑",
+          "intuition": "分块三角阵像大号三角阵一样直接取对角块行列式之积，但副对角分块必须数清行交换次数 $(-1)^{mn}$。",
+          "summary": [
+            "准上/下三角分块行列式：$\\begin{vmatrix}A&B\\\\O&D\\end{vmatrix} = \\begin{vmatrix}A&O\\\\C&D\\end{vmatrix} = |A||D|$。",
+            "副对角分块行列式：若 $A$ 为 $m$ 阶、$D$ 为 $n$ 阶，则 $\\begin{vmatrix}O&A\\\\D&O\\end{vmatrix} = (-1)^{mn}|A||D|$。",
+            "Schur 补公式：当 $A$ 可逆时，$\\begin{vmatrix}A&B\\\\C&D\\end{vmatrix} = |A|\\cdot|D - CA^{-1}B|$；切勿把一般分块误写成 $|AD-BC|$（仅当 $A,C$ 可交换或 $C,D$ 可交换等特殊条件才成立）。",
+            "克拉默法则：对 $n$ 阶方阵方程 $Ax=b$，当且仅当 $|A|\\neq 0$ 时有唯一解 $x_j = \\frac{|A_j|}{|A|}$；齐次方程 $Ax=0$ 有非零解 $\\Leftrightarrow |A|=0$。"
+          ],
+          "glossary": [
+            {
+              "term": "Schur 补（舒尔补）",
+              "explain": "分块矩阵中消去左上可逆块 $A$ 后在右下角留下的矩阵 $D - CA^{-1}B$，用于降阶求行列式与求逆。"
+            },
+            {
+              "term": "克拉默法则（Cramer's Rule）",
+              "explain": "系数行列式非零时，用常数列替换第 $j$ 列所得行列式与系数行列式之比即第 $j$ 个未知数的唯一解。"
+            }
+          ],
+          "formulas": [
+            "$\\begin{vmatrix}O & A_{m\\times m}\\\\ D_{n\\times n} & O\\end{vmatrix} = (-1)^{mn}|A||D|$",
+            "$\\begin{vmatrix}A & B\\\\ C & D\\end{vmatrix} = |A|\\,|D - CA^{-1}B|\\quad (A\\text{ 可逆})$"
+          ],
+          "example": {
+            "title": "判断副对角分块行列式的符号",
+            "steps": [
+              "设 $A$ 为 $3$ 阶阵（$|A|=2$），$B$ 为 $2$ 阶阵（$|B|=5$），求 $\\begin{vmatrix}O & A\\\\ B & O\\end{vmatrix}$。",
+              "确定阶数乘积：$m=3, n=2 \\Rightarrow mn = 6$（偶数）。",
+              "代入公式：$(-1)^6 \\cdot 2 \\cdot 5 = 10$；若 $A,B$ 均为 $3$ 阶则 $(-1)^9 = -1$。"
+            ],
+            "result": "副对角分块先算 $(-1)^{mn}$，再乘 $|A||B|$。"
+          },
+          "pitfalls": [
+            "把副对角分块行列式一律写成 $-|A||B|$，忽略 $(-1)^{mn}$ 取决于两块阶数之积的奇偶性。",
+            "直接套用二阶标量公式把分块矩阵行列式误算为 $|AD-BC|$。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-005",
+            "la-mid-005",
+            "la-mid-015",
+            "la-mid-018",
+            "la-mid-055",
+            "la-mid-065",
+            "la-mid-076",
+            "la-les-011",
+            "la-les-012",
+            "la-les-013",
+            "la-les-025",
+            "la-les-031",
+            "la-les-053",
+            "la-les-054",
+            "la-les-055",
+            "la-les-056",
+            "la-les-057",
+            "la-les-176",
+            "la-les-186"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "ch02",
+      "title": "矩阵：运算规则、逆与伴随、初等变换与秩",
+      "shortTitle": "矩阵与秩",
+      "goal": "吃透矩阵不可交换性与零因子反例、伴随矩阵三段论、初等矩阵左行右列法则以及贯穿全书的矩阵秩与不等式。",
+      "points": [
+        {
+          "id": "kp-2-1",
+          "section": "2.1",
+          "title": "矩阵运算、特殊矩阵与可逆性判定",
+          "examWeight": 3.0,
+          "weightReason": "期中期末概念辨析重灾区，不定项选择题常考乘法不交换、零因子与可逆等价条件",
+          "intuition": "矩阵乘法本质是线性变换的复合：先做右边的变换、再做左边的变换，因此一般不可交换，且两个非零矩阵相乘也能得零矩阵。",
+          "summary": [
+            "矩阵乘法三大反直觉陷阱：$AB\\neq BA$；$AB=O$ 不推 $A=O$ 或 $B=O$；$AB=AC$ 且 $A\\neq O$ 不推 $B=C$（除非 $A$ 可逆或列满秩）。",
+            "转置与逆的穿脱法则：$(AB)^T = B^T A^T$，$(AB)^{-1} = B^{-1}A^{-1}$，$(A^T)^{-1}=(A^{-1})^T$。",
+            "对称阵 $A^T=A$、反对称阵 $A^T=-A$（奇数阶反对称阵行列式必为 $0$）、正交阵 $A^TA=E$（$|A|=\\pm 1$）。",
+            "秩一矩阵高次幂：$A=\\alpha\\beta^T$ 时 $A^2=(\\beta^T\\alpha)A = \\operatorname{tr}(A)\\cdot A$，故 $A^k = (\\operatorname{tr} A)^{k-1} A$。"
+          ],
+          "glossary": [
+            {
+              "term": "零因子（Zero Divisor）",
+              "explain": "满足 $AB=O$ 但 $A\\neq O, B\\neq O$ 的矩阵，说明矩阵乘法不满足标量的零积性质。"
+            },
+            {
+              "term": "正交矩阵（Orthogonal Matrix）",
+              "explain": "满足 $Q^T Q = E$（即 $Q^{-1}=Q^T$）的实方阵，其列向量组是标准正交基，行列式只能为 $\\pm 1$。"
+            },
+            {
+              "term": "秩一矩阵（Rank-1 Matrix）",
+              "explain": "可写成列向量乘行向量 $\\alpha\\beta^T$ 的非零矩阵，其幂次满足 $A^k = (\\beta^T\\alpha)^{k-1} A$。"
+            }
+          ],
+          "formulas": [
+            "$(AB)^T = B^T A^T,\\quad (AB)^{-1} = B^{-1}A^{-1}$",
+            "$A=\\alpha\\beta^T \\implies A^k = (\\beta^T\\alpha)^{k-1} A$"
+          ],
+          "example": {
+            "title": "快速计算秩一矩阵的 10 次幂",
+            "steps": [
+              "设 $A=\\alpha\\beta^T$，其中 $\\alpha=(1,2,3)^T,\\ \\beta=(1,-1,1)^T$。",
+              "先算内积标量 $\\beta^T\\alpha = 1\\times 1 + (-1)\\times 2 + 1\\times 3 = 2$。",
+              "由 $A^k = (\\beta^T\\alpha)^{k-1} A$ 直接写出 $A^{10} = 2^9 A = 512 A$。"
+            ],
+            "result": "$A^{10} = 512\\,\\alpha\\beta^T$，避免硬乘 10 次矩阵。"
+          },
+          "pitfalls": [
+            "在 $A,B$ 未说明可交换时误用 $(A+B)^2 = A^2+2AB+B^2$ 或 $(AB)^k = A^k B^k$。",
+            "认为“$A,B$ 对称则 $AB$ 对称”：实际上 $AB$ 对称当且仅当 $AB=BA$。"
+          ],
+          "relatedQuestionIds": [
+            "la-mid-009",
+            "la-les-033",
+            "la-les-035",
+            "la-les-038",
+            "la-les-051",
+            "la-les-052",
+            "la-les-060",
+            "la-les-083",
+            "la-les-089",
+            "la-les-091",
+            "la-les-093",
+            "la-les-094",
+            "la-les-099",
+            "la-les-107",
+            "la-les-180"
+          ]
+        },
+        {
+          "id": "kp-2-2",
+          "section": "2.2",
+          "title": "伴随矩阵 $A^*$、逆矩阵与多项式求逆",
+          "examWeight": 3.0,
+          "weightReason": "历年真题必考核心恒等式 $AA^*=|A|E$、$|A^*|=|A|^{n-1}$ 与伴随秩三段论",
+          "intuition": "伴随矩阵 $A^*$ 是把每个位置的代数余子式填进去再转置，它与 $A$ 相乘正好凑出对角线上全为 $|A|$ 的数乘阵。",
+          "summary": [
+            "核心恒等式：$AA^* = A^*A = |A|E$（无论 $A$ 是否可逆都成立！）；当 $|A|\\neq 0$ 时 $A^{-1} = \\frac{1}{|A|}A^*$。",
+            "伴随矩阵高频衍生公式（$n\\ge 2$）：$|A^*|=|A|^{n-1}$，$(A^*)^{-1}=\\frac{1}{|A|}A$，$(kA)^*=k^{n-1}A^*$，$(A^*)^* = |A|^{n-2}A$。",
+            "伴随矩阵的秩三段论：$r(A)=n \\Rightarrow r(A^*)=n$；$r(A)=n-1 \\Rightarrow r(A^*)=1$；$r(A)\\le n-2 \\Rightarrow r(A^*)=0$。",
+            "矩阵多项式求逆：若 $A^2+aA+bE=O\\ (b\\neq 0)$，移项提公因子 $A(A+aE)=-bE$，立得 $A^{-1}=-\\frac{1}{b}(A+aE)$；求 $(A+cE)^{-1}$ 则配凑因式 $(A+cE)(A+dE)=kE$。"
+          ],
+          "glossary": [
+            {
+              "term": "伴随矩阵 $A^*$（Adjugate Matrix）",
+              "explain": "由代数余子式构成的矩阵的转置，即 $(A^*)_{ij}=A_{ji}$，恒满足 $AA^*=A^*A=|A|E$。"
+            },
+            {
+              "term": "伴随秩三段论",
+              "explain": "$n$ 阶矩阵 $A^*$ 的秩只可能取 $n, 1, 0$ 三个值，分别对应 $r(A)=n$、$n-1$ 和 $\\le n-2$。"
+            }
+          ],
+          "formulas": [
+            "$AA^* = A^*A = |A|E$",
+            "$|A^*| = |A|^{n-1},\\quad (kA)^* = k^{n-1}A^*,\\quad (A^*)^* = |A|^{n-2}A$",
+            "$r(A^*) = \\begin{cases} n, & r(A)=n \\\\ 1, & r(A)=n-1 \\\\ 0, & r(A)\\le n-2 \\end{cases}$"
+          ],
+          "example": {
+            "title": "由矩阵方程 $A^2 - 3A + 2E = O$ 求 $(A+E)^{-1}$",
+            "steps": [
+              "用多项式除法或配凑：把 $A^2 - 3A + 2E$ 凑出因子 $(A+E)$。",
+              "$(A+E)(A-4E) = A^2 - 3A - 4E = (A^2 - 3A + 2E) - 6E = -6E$。",
+              "两边同除以 $-6$ 得 $(A+E)\\left[-\\frac{1}{6}(A-4E)\\right] = E$。"
+            ],
+            "result": "$(A+E)^{-1} = -\\frac{1}{6}(A - 4E)$。"
+          },
+          "pitfalls": [
+            "写伴随矩阵元素时忘记转置：第 $i$ 行第 $j$ 列应放 $A_{ji}$ 而不是 $A_{ij}$。",
+            "把 $(kA)^*$ 误写成 $k^n A^*$（正确是 $k^{n-1}A^*$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-mid-021",
+            "la-mid-022",
+            "la-mid-024",
+            "la-mid-033",
+            "la-mid-048",
+            "la-mid-050",
+            "la-mid-060",
+            "la-mid-067",
+            "la-mid-068",
+            "la-mid-080",
+            "la-mid-085",
+            "la-mid-086",
+            "la-les-034",
+            "la-les-041",
+            "la-les-042",
+            "la-les-043",
+            "la-les-044",
+            "la-les-047",
+            "la-les-048",
+            "la-les-049",
+            "la-les-070",
+            "la-les-071",
+            "la-les-072",
+            "la-les-073",
+            "la-les-084",
+            "la-les-086",
+            "la-les-087",
+            "la-les-088",
+            "la-les-092",
+            "la-les-095",
+            "la-les-115",
+            "la-les-122",
+            "la-les-123",
+            "la-les-161",
+            "la-les-177",
+            "la-les-187",
+            "la-les-188",
+            "la-les-192",
+            "la-les-194",
+            "la-les-203"
+          ]
+        },
+        {
+          "id": "kp-2-3",
+          "section": "2.3",
+          "title": "初等变换、初等矩阵与矩阵方程",
+          "examWeight": 3.0,
+          "weightReason": "左行右列法则与增广初等行变换求解 $AX=B$ 是期末计算标配",
+          "intuition": "对矩阵做一次初等行变换，等价于在左边乘上把单位阵做同样行变换得到的初等矩阵；列变换则乘在右边。",
+          "summary": [
+            "左行右列口诀：初等矩阵左乘做行变换，右乘做列变换。",
+            "三类初等矩阵的逆：交换阵 $E(i,j)^{-1}=E(i,j)$；倍乘阵 $E(i(k))^{-1}=E(i(k^{-1}))$；倍加阵 $E(i,j(k))^{-1}=E(i,j(-k))$。",
+            "初等行变换求逆与解矩阵方程：$(A\\mid E)\\xrightarrow{\\text{行变换}}(E\\mid A^{-1})$；$(A\\mid B)\\xrightarrow{\\text{行变换}}(E\\mid A^{-1}B)$。",
+            "解右乘方程 $XA=B$ 时，先两边转置化为 $A^T X^T = B^T$，再用行变换 $(A^T\\mid B^T)\\to(E\\mid X^T)$，避免列变换出错。"
+          ],
+          "glossary": [
+            {
+              "term": "初等矩阵（Elementary Matrix）",
+              "explain": "由单位矩阵经过一次初等变换得到的矩阵，必然可逆，且任何可逆阵都可分解为初等矩阵之积。"
+            },
+            {
+              "term": "矩阵等价（Matrix Equivalence）",
+              "explain": "存在可逆矩阵 $P,Q$ 使 $PAQ=B$，充要条件是同型矩阵 $A,B$ 具有相同的秩。"
+            }
+          ],
+          "formulas": [
+            "$(A \\mid B) \\xrightarrow{\\text{初等行变换}} (E \\mid A^{-1}B)$",
+            "$XA = B \\iff A^T X^T = B^T$"
+          ],
+          "example": {
+            "title": "化简并求解矩阵方程 $AX + 2X = B$",
+            "steps": [
+              "先提取公因式（注意补单位阵 $E$）：$(A+2E)X = B$。",
+              "构造增广矩阵 $(A+2E \\mid B)$，仅做初等行变换将左块化为 $E$。",
+              "右块即为唯一解 $X = (A+2E)^{-1}B$。"
+            ],
+            "result": "先提公因式合并成 $CX=B$ 再增广行变换，比先求逆再相乘更省计算量。"
+          },
+          "pitfalls": [
+            "把 $AX + 2X$ 错写成 $(A+2)X$（矩阵与常数不能直接相加，必须写成 $A+2E$）。",
+            "在 $(A\\mid B)$ 中混用行变换和列变换导致答案完全错误。"
+          ],
+          "relatedQuestionIds": [
+            "la-f24-014",
+            "la-wk-031",
+            "la-mid-014",
+            "la-mid-019",
+            "la-mid-036",
+            "la-mid-041",
+            "la-mid-044",
+            "la-mid-059",
+            "la-mid-063",
+            "la-mid-073",
+            "la-mid-084",
+            "la-mid-088",
+            "la-les-032",
+            "la-les-036",
+            "la-les-037",
+            "la-les-039",
+            "la-les-040",
+            "la-les-045",
+            "la-les-046",
+            "la-les-058",
+            "la-les-061",
+            "la-les-069",
+            "la-les-074",
+            "la-les-090",
+            "la-les-113",
+            "la-les-118",
+            "la-les-127",
+            "la-les-162",
+            "la-les-169",
+            "la-les-174",
+            "la-les-181",
+            "la-les-196",
+            "la-les-202",
+            "la-les-227"
+          ]
+        },
+        {
+          "id": "kp-2-4",
+          "section": "2.4",
+          "title": "分块矩阵与矩阵的秩及秩不等式",
+          "examWeight": 3.0,
+          "weightReason": "秩是线性代数的灵魂，证明题与不定项选择高频考查保秩定理与秩不等式",
+          "intuition": "矩阵的秩就是它化为行阶梯形后真正独立的非零行数，也是这个线性变换输出空间的维度。",
+          "summary": [
+            "秩的等价定义：非零子式的最高阶数 = 行阶梯形非零行数 = 行秩 = 列秩。",
+            "保秩性质：初等变换不改变秩；左/右乘可逆矩阵不改变秩；列满秩阵左乘不改变秩，行满秩阵右乘不改变秩。",
+            "高频秩不等式：$r(AB)\\le \\min\\{r(A),r(B)\\}$；$r(A+B)\\le r(A)+r(B)$；Sylvester 不等式 $r(AB)\\ge r(A)+r(B)-n$；特别当 $AB=O$ 时 $r(A)+r(B)\\le n$。",
+            "分块对角阵求逆：$\\operatorname{diag}(A,B)^{-1}=\\operatorname{diag}(A^{-1},B^{-1})$；副对角分块 $\\begin{pmatrix}O&A\\\\B&O\\end{pmatrix}^{-1}=\\begin{pmatrix}O&B^{-1}\\\\A^{-1}&O\\end{pmatrix}$。",
+            "Gram 阵保秩：$r(A^T A) = r(A A^T) = r(A)$（实矩阵）。"
+          ],
+          "glossary": [
+            {
+              "term": "矩阵的秩（Rank）",
+              "explain": "矩阵中线性无关的行（或列）的最大个数，也等于最高阶非零子式的阶数。"
+            },
+            {
+              "term": "Sylvester 秩不等式",
+              "explain": "对 $A_{m\\times n}, B_{n\\times s}$ 有 $r(AB)\\ge r(A)+r(B)-n$；当 $AB=O$ 时立得 $r(A)+r(B)\\le n$。"
+            },
+            {
+              "term": "Frobenius 秩不等式",
+              "explain": "$r(ABC) \\ge r(AB) + r(BC) - r(B)$，常用于抽象矩阵秩的证明题。"
+            }
+          ],
+          "formulas": [
+            "$r(A)+r(B)-n \\le r(AB) \\le \\min\\{r(A),r(B)\\}$",
+            "$AB = O \\implies r(A) + r(B) \\le n$",
+            "$r(A^T A) = r(A)\\quad (A\\in\\mathbb{R}^{m\\times n})$"
+          ],
+          "example": {
+            "title": "利用 $A^2=A$ 证明 $r(A)+r(E-A)=n$",
+            "steps": [
+              "一方面，由秩的次可加性：$n = r(E) = r(A + (E-A)) \\le r(A) + r(E-A)$。",
+              "另一方面，由 $A(E-A) = A - A^2 = O$ 及 $AB=O\\Rightarrow r(A)+r(B)\\le n$ 得 $r(A)+r(E-A)\\le n$。",
+              "两面夹逼即得 $r(A)+r(E-A)=n$。"
+            ],
+            "result": "幂等矩阵 $A^2=A$ 必满足 $r(A)+r(E-A)=n$，这是最经典的夹逼秩证明模板。"
+          },
+          "pitfalls": [
+            "求副对角分块矩阵 $\\begin{pmatrix}O&A\\\\B&O\\end{pmatrix}$ 的逆时忘记交换 $A^{-1}$ 与 $B^{-1}$ 的位置。",
+            "误以为 $r(A^T A)=r(A)$ 对复矩阵也成立（复矩阵需用共轭转置 $A^H A$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-007",
+            "la-f23-008",
+            "la-f24-010",
+            "la-wk-032",
+            "la-top-012",
+            "la-mid-004",
+            "la-mid-006",
+            "la-mid-007",
+            "la-mid-016",
+            "la-mid-017",
+            "la-mid-020",
+            "la-mid-026",
+            "la-mid-027",
+            "la-mid-028",
+            "la-mid-031",
+            "la-mid-037",
+            "la-mid-038",
+            "la-mid-046",
+            "la-mid-047",
+            "la-mid-052",
+            "la-mid-053",
+            "la-mid-056",
+            "la-mid-058",
+            "la-mid-061",
+            "la-mid-062",
+            "la-mid-064",
+            "la-mid-069",
+            "la-mid-072",
+            "la-mid-078",
+            "la-mid-082",
+            "la-les-059",
+            "la-les-063",
+            "la-les-064",
+            "la-les-065",
+            "la-les-066",
+            "la-les-067",
+            "la-les-068",
+            "la-les-075",
+            "la-les-076",
+            "la-les-077",
+            "la-les-078",
+            "la-les-079",
+            "la-les-080",
+            "la-les-081",
+            "la-les-082",
+            "la-les-085",
+            "la-les-101",
+            "la-les-102",
+            "la-les-103",
+            "la-les-104",
+            "la-les-105",
+            "la-les-110",
+            "la-les-111",
+            "la-les-112",
+            "la-les-114",
+            "la-les-116",
+            "la-les-117",
+            "la-les-119",
+            "la-les-126",
+            "la-les-128",
+            "la-les-164",
+            "la-les-165",
+            "la-les-166",
+            "la-les-167",
+            "la-les-168",
+            "la-les-175",
+            "la-les-182",
+            "la-les-183",
+            "la-les-193",
+            "la-les-195",
+            "la-les-197",
+            "la-les-200",
+            "la-les-201"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "ch03",
+      "title": "几何向量与空间解析几何：期末必考重头戏",
+      "shortTitle": "空间解析几何",
+      "goal": "熟练掌握向量点积/叉积/混合积、平面与直线方程、平面束、夹角距离投影、旋转曲面与七类二次曲面识别。",
+      "points": [
+        {
+          "id": "kp-3-1",
+          "section": "3.1",
+          "title": "空间向量点积、叉积、混合积与共面面积体积",
+          "examWeight": 5.0,
+          "weightReason": "期末必考几何基石，垂直/平行/面积/体积/共面判定高频出选填与大题第一步",
+          "intuition": "点积测投影与垂直，叉积造公垂法向量并测平行四边形面积，混合积测三向量撑起的平行六面体有向体积。",
+          "summary": [
+            "点积（数量积）：$\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}||\\mathbf{b}|\\cos\\theta = a_xb_x+a_yb_y+a_zb_z$；垂直充要条件 $\\mathbf{a}\\cdot\\mathbf{b}=0$。",
+            "叉积（向量积）：$\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\a_x&a_y&a_z\\\\b_x&b_y&b_z\\end{vmatrix}$，方向同时垂直于 $\\mathbf{a},\\mathbf{b}$；模长 $|\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}||\\mathbf{b}|\\sin\\theta$ 为平行四边形面积（三角形面积取一半）。",
+            "混合积：$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}=\\det(\\mathbf{a},\\mathbf{b},\\mathbf{c})$；三向量共面（四点共面）$\\Leftrightarrow [\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=0$；四面体体积 $V=\\frac{1}{6}|[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]|$。",
+            "拉格朗日恒等式：$|\\mathbf{a}\\times\\mathbf{b}|^2 + (\\mathbf{a}\\cdot\\mathbf{b})^2 = |\\mathbf{a}|^2|\\mathbf{b}|^2$。"
+          ],
+          "glossary": [
+            {
+              "term": "数量积 / 点积（Dot Product）",
+              "explain": "两向量相乘得标量，用于求夹角、投影与判定垂直（$\\mathbf{a}\\cdot\\mathbf{b}=0$）。"
+            },
+            {
+              "term": "向量积 / 叉积（Cross Product）",
+              "explain": "两空间向量相乘得同时垂直二者的向量，模长为平行四边形面积，共线时为零向量。"
+            },
+            {
+              "term": "混合积（Scalar Triple Product）",
+              "explain": "$(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}$，等于三向量坐标组成的 3 阶行列式，为零等价于三向量共面。"
+            }
+          ],
+          "formulas": [
+            "$\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta,\\quad S_{\\triangle} = \\frac{1}{2}|\\mathbf{a}\\times\\mathbf{b}|$",
+            "$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}] = \\begin{vmatrix}a_x&a_y&a_z\\\\b_x&b_y&b_z\\\\c_x&c_y&c_z\\end{vmatrix},\\quad V_{\\text{四面体}} = \\frac{1}{6}|[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]|$"
+          ],
+          "visualId": "vector-cross-plane",
+          "example": {
+            "title": "求空间四点共面条件与三角形面积",
+            "steps": [
+              "给定点 $A,B,C,D$，先构造以同一点为起点的三个向量 $\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}$。",
+              "四点共面 $\\iff$ 行列式 $\\det(\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}) = 0$。",
+              "$\\triangle ABC$ 面积为 $\\frac{1}{2}|\\overrightarrow{AB}\\times\\overrightarrow{AC}|$。"
+            ],
+            "result": "牢记三角形面积除以 2，四面体体积除以 6。"
+          },
+          "pitfalls": [
+            "叉积反交换：$\\mathbf{b}\\times\\mathbf{a} = -(\\mathbf{a}\\times\\mathbf{b})$，写错顺序会导致法向量反向。",
+            "计算四面体体积时忘记乘 $\\frac{1}{6}$（平行六面体体积才是不除以 6 的 $|[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]|$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-mid-001",
+            "la-mid-010",
+            "la-mid-075",
+            "la-les-130",
+            "la-les-131",
+            "la-les-132",
+            "la-les-133",
+            "la-les-170"
+          ]
+        },
+        {
+          "id": "kp-3-2",
+          "section": "3.2",
+          "title": "空间平面与直线方程、平面束及位置关系",
+          "examWeight": 6.5,
+          "weightReason": "2023/2024 期末卷连年必考！平面束、三平面交于一直线、线面平行与两直线共面是核心得分点",
+          "intuition": "确定平面找“一点 + 一法向量 $\\mathbf{n}$”，确定直线找“一点 + 一方向向量 $\\mathbf{s}$”；凡是过已知交线的平面一律用平面束一步搞定。",
+          "summary": [
+            "平面方程：点法式 $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$，法向量 $\\mathbf{n}=(A,B,C)$。",
+            "直线方程：对称式 $\\frac{x-x_0}{m}=\\frac{y-y_0}{n}=\\frac{z-z_0}{p}$、参数式 $x=x_0+mt$ 等；一般式（两平面交线）的方向向量为 $\\mathbf{s}=\\mathbf{n}_1\\times\\mathbf{n}_2$。",
+            "平面束方程：过交线 $\\Pi_1=0, \\Pi_2=0$ 的平面束为 $\\Pi_1 + \\lambda \\Pi_2 = 0$（注意：此写法不包含 $\\Pi_2=0$ 本身，若解不出 $\\lambda$ 需单独检验 $\\Pi_2$）。",
+            "线面关系：直线 $\\mathbf{s}$ 与平面 $\\mathbf{n}$ 平行 $\\Leftrightarrow \\mathbf{s}\\cdot\\mathbf{n}=0$（且直线上一点不在平面内）；垂直 $\\Leftrightarrow \\mathbf{s}\\parallel\\mathbf{n}$。",
+            "两直线共面判定：取两直线上各一点 $M_1,M_2$，共面 $\\Leftrightarrow [\\overrightarrow{M_1M_2}\\,\\mathbf{s}_1\\,\\mathbf{s}_2]=0$；否则异面。",
+            "三平面位置关系与方程组秩：三平面交于一直线 $\\Leftrightarrow r(A)=r(A\\mid b)=2$。"
+          ],
+          "glossary": [
+            {
+              "term": "平面束（Pencil of Planes）",
+              "explain": "所有经过同一条空间直线的平面集合，用 $\\Pi_1+\\lambda\\Pi_2=0$（或 $\\mu\\Pi_1+\\lambda\\Pi_2=0$）表示。"
+            },
+            {
+              "term": "方向向量与法向量",
+              "explain": "直线沿其延伸的非零向量称方向向量 $\\mathbf{s}$；垂直于平面的非零向量称法向量 $\\mathbf{n}$。"
+            }
+          ],
+          "formulas": [
+            "平面束：$(A_1x+B_1y+C_1z+D_1) + \\lambda(A_2x+B_2y+C_2z+D_2) = 0$",
+            "两直线共面 $\\iff \\begin{vmatrix}x_2-x_1 & y_2-y_1 & z_2-z_1\\\\ m_1&n_1&p_1\\\\ m_2&n_2&p_2\\end{vmatrix} = 0$"
+          ],
+          "example": {
+            "title": "用平面束求过直线 $L$ 且垂直于平面 $\\Pi_3$ 的平面",
+            "steps": [
+              "设所求平面为 $\\Pi_1 + \\lambda \\Pi_2 = 0$，整理出其法向量 $\\mathbf{n}(\\lambda) = \\mathbf{n}_1 + \\lambda \\mathbf{n}_2$。",
+              "由所求平面垂直于 $\\Pi_3$，列正交条件 $\\mathbf{n}(\\lambda)\\cdot \\mathbf{n}_3 = 0$，解出唯一参数 $\\lambda$。",
+              "代回平面束方程化简即得目标平面（若 $\\mathbf{n}_2\\cdot\\mathbf{n}_3=0$ 则需检查 $\\Pi_2=0$ 本身）。"
+            ],
+            "result": "平面束免去了先求直线一点与方向向量的繁琐步骤。"
+          },
+          "pitfalls": [
+            "判定直线与平面平行时误用 $\\mathbf{s}\\parallel\\mathbf{n}$（平行应是 $\\mathbf{s}\\perp\\mathbf{n}$，即点积为 0！）。",
+            "忘记验证“直线平行于平面”还是“直线落在平面内”（需代入直线上一点检验是否满足平面方程）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-002",
+            "la-f23-015",
+            "la-f24-009",
+            "la-mid-003",
+            "la-mid-008",
+            "la-mid-012",
+            "la-mid-013",
+            "la-mid-025",
+            "la-mid-030",
+            "la-mid-032",
+            "la-mid-049",
+            "la-mid-071",
+            "la-mid-077",
+            "la-les-125",
+            "la-les-129",
+            "la-les-134",
+            "la-les-135",
+            "la-les-136",
+            "la-les-137",
+            "la-les-138",
+            "la-les-139",
+            "la-les-140",
+            "la-les-143",
+            "la-les-146",
+            "la-les-148",
+            "la-les-150",
+            "la-les-171",
+            "la-les-179",
+            "la-les-190",
+            "la-les-191"
+          ]
+        },
+        {
+          "id": "kp-3-3",
+          "section": "3.3",
+          "title": "夹角、距离、正交投影与异面直线公垂线",
+          "examWeight": 4.5,
+          "weightReason": "期末高频选填与解答题，点面距离、异面直线距离、直线在平面上的投影几乎必考其一",
+          "intuition": "点到平面的距离是向量在单位法向量上的投影长度；异面直线距离则是两线上连线向量在公垂方向 $\\mathbf{s}_1\\times\\mathbf{s}_2$ 上的投影长度。",
+          "summary": [
+            "夹角公式（均取锐角或直角）：两直线 $\\cos\\theta=\\frac{|\\mathbf{s}_1\\cdot\\mathbf{s}_2|}{|\\mathbf{s}_1||\\mathbf{s}_2|}$；两平面 $\\cos\\theta=\\frac{|\\mathbf{n}_1\\cdot\\mathbf{n}_2|}{|\\mathbf{n}_1||\\mathbf{n}_2|}$；线面角用正弦 $\\sin\\varphi=\\frac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}$。",
+            "点 $M_0(x_0,y_0,z_0)$ 到平面距离：$d = \\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$。",
+            "点 $M_0$ 到直线 $L(M_1,\\mathbf{s})$ 距离：$d = \\frac{|\\overrightarrow{M_1M_0}\\times\\mathbf{s}|}{|\\mathbf{s}|}$。",
+            "两异面直线距离：$d = \\frac{|[\\overrightarrow{M_1M_2}\\,\\mathbf{s}_1\\,\\mathbf{s}_2]|}{|\\mathbf{s}_1\\times\\mathbf{s}_2|}$。",
+            "直线 $L$ 在平面 $\\Pi$ 上的投影直线：先作过 $L$ 且垂直于 $\\Pi$ 的投影平面 $\\Pi'$（平面束法），投影直线即为 $\\Pi'$ 与 $\\Pi$ 的交线。"
+          ],
+          "glossary": [
+            {
+              "term": "线面角（Angle between Line and Plane）",
+              "explain": "直线与其在平面内正交投影的夹角 $\\varphi\\in[0,\\frac{\\pi}{2}]$，与直线方向和法向夹角互余，故用 $\\sin\\varphi$。"
+            },
+            {
+              "term": "公垂线（Common Perpendicular）",
+              "explain": "同时垂直并与两条异面直线相交的唯一一条直线，其方向向量为 $\\mathbf{s}_1\\times\\mathbf{s}_2$。"
+            }
+          ],
+          "formulas": [
+            "$d_{\\text{点面}} = \\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}},\\quad d_{\\text{点线}} = \\frac{|\\overrightarrow{M_1M_0}\\times\\mathbf{s}|}{|\\mathbf{s}|}$",
+            "$d_{\\text{异面}} = \\frac{|[\\overrightarrow{M_1M_2}\\,\\mathbf{s}_1\\,\\mathbf{s}_2]|}{|\\mathbf{s}_1\\times\\mathbf{s}_2|}$",
+            "线面角：$\\sin\\varphi = \\frac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}$"
+          ],
+          "example": {
+            "title": "求两异面直线的距离",
+            "steps": [
+              "分别读出两条直线的已知点 $M_1, M_2$ 和方向向量 $\\mathbf{s}_1, \\mathbf{s}_2$。",
+              "计算公垂方向 $\\mathbf{n} = \\mathbf{s}_1\\times\\mathbf{s}_2$ 及其模长 $|\\mathbf{n}|$。",
+              "代入投影距离公式 $d = \\frac{|\\overrightarrow{M_1M_2}\\cdot\\mathbf{n}|}{|\\mathbf{n}|}$。"
+            ],
+            "result": "无需先求公垂足坐标，直接混合积除以叉积模长一步出距离。"
+          },
+          "pitfalls": [
+            "求线面夹角时错用 $\\cos\\varphi = \\frac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}$（那是直线与法向量的夹角，与线面角互余！）。",
+            "求两平行平面距离前未将两平面 $x,y,z$ 的系数化为完全一致。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-009",
+            "la-f24-002",
+            "la-mid-034",
+            "la-mid-040",
+            "la-mid-054",
+            "la-mid-081",
+            "la-mid-083",
+            "la-les-141",
+            "la-les-142",
+            "la-les-144",
+            "la-les-145",
+            "la-les-149",
+            "la-les-151",
+            "la-les-198"
+          ]
+        },
+        {
+          "id": "kp-3-4",
+          "section": "3.4",
+          "title": "旋转曲面、柱面、空间曲线投影与二次曲面识别",
+          "examWeight": 4.5,
+          "weightReason": "2023/2024 期末卷连年考查投影柱面/投影曲线及结合二次型识别二次曲面名称",
+          "intuition": "投影柱面就是“消掉目标坐标轴对应的变量”，旋转曲面则是“绕哪轴转哪个坐标不动，另两坐标换根号平方和”。",
+          "summary": [
+            "空间曲线在 $xOy$ 面上的投影：联立曲线两方程消去 $z$ 得投影柱面 $H(x,y)=0$，投影曲线必须写成方程组 $\\begin{cases}H(x,y)=0\\\\z=0\\end{cases}$！",
+            "坐标轴旋转曲面：$yOz$ 面曲线 $f(y,z)=0$ 绕 $z$ 轴旋转，保持 $z$ 不变，将 $y$ 换为 $\\pm\\sqrt{x^2+y^2}$。",
+            "斜轴旋转曲面：若曲线绕过原点的直线（单位方向 $\\mathbf{e}$）旋转，动点 $P(x,y,z)$ 与母线点 $P_0$ 满足两守恒量：$|\\overrightarrow{OP}|^2=|\\overrightarrow{OP_0}|^2$ 且 $\\overrightarrow{OP}\\cdot\\mathbf{e}=\\overrightarrow{OP_0}\\cdot\\mathbf{e}$。",
+            "七类标准二次曲面快速识别：椭球面（三正 $=1$）、单叶双曲面（两正一负 $=1$）、双叶双曲面（一正两负 $=1$）、椭圆锥面（两正一负 $=0$）、椭圆抛物面（同号两平方 $=z$）、双曲抛物面/马鞍面（异号两平方 $=z$）、二次柱面（缺某一变量）。"
+          ],
+          "glossary": [
+            {
+              "term": "投影柱面（Projecting Cylinder）",
+              "explain": "母线平行于某坐标轴且经过空间曲线的柱面，方程中不含该坐标轴变量。"
+            },
+            {
+              "term": "单叶双曲面与双叶双曲面",
+              "explain": "标准形右端为 $1$ 时，左端两正一负为单叶（连通），一正两负为双叶（两片分离）。"
+            }
+          ],
+          "formulas": [
+            "绕 $z$ 轴旋转：$f(y,z)=0 \\longrightarrow f\\left(\\pm\\sqrt{x^2+y^2},\\, z\\right)=0$",
+            "投影曲线（$xOy$ 面）：$\\begin{cases}H(x,y)=0\\\\ z=0\\end{cases}$"
+          ],
+          "table": {
+            "headers": [
+              "标准方程（$a,b,c>0$）",
+              "曲面名称",
+              "特征口诀"
+            ],
+            "rows": [
+              [
+                "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$",
+                "椭球面",
+                "三正等于 1"
+              ],
+              [
+                "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$",
+                "单叶双曲面",
+                "两正一负等于 1"
+              ],
+              [
+                "$\\frac{x^2}{a^2}-\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$",
+                "双叶双曲面",
+                "一正两负等于 1"
+              ],
+              [
+                "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=0$",
+                "椭圆锥面",
+                "两正一负等于 0"
+              ],
+              [
+                "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=z$",
+                "椭圆抛物面",
+                "两正等于一次项"
+              ],
+              [
+                "$\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=z$",
+                "双曲抛物面（马鞍面）",
+                "一正一负等于一次项"
+              ]
+            ]
+          },
+          "example": {
+            "title": "求曲线 $\\begin{cases}x^2+y^2+z^2=4\\\\ x+y+z=2\\end{cases}$ 在 $xOy$ 面上的投影曲线",
+            "steps": [
+              "由平面方程解出 $z = 2 - x - y$。",
+              "代入球面方程消去 $z$：$x^2+y^2+(2-x-y)^2=4$，化简得 $x^2+xy+y^2-2x-2y=0$（投影柱面）。",
+              "联立 $z=0$ 写出投影曲线方程组。"
+            ],
+            "result": "$\\begin{cases}x^2+xy+y^2-2x-2y=0\\\\ z=0\\end{cases}$（漏写 $z=0$ 只得投影柱面分）。"
+          },
+          "pitfalls": [
+            "题目问“投影曲线方程”时只写了消元后的柱面方程，忘记联立坐标平面（如 $z=0$）。",
+            "把双叶双曲面与单叶双曲面的负号个数记混：右端化为 $+1$ 后，1 个负号是单叶，2 个负号是双叶。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-004",
+            "la-f24-004",
+            "la-les-147",
+            "la-les-152",
+            "la-les-153",
+            "la-les-154",
+            "la-les-155",
+            "la-les-156",
+            "la-les-157",
+            "la-les-158",
+            "la-les-199"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "ch04",
+      "title": "n 维向量与线性方程组：相关性、秩与通解结构",
+      "shortTitle": "向量与方程组",
+      "goal": "打通向量线性相关性、极大无关组、向量组等价与齐次/非齐次线性方程组解结构的完整等价链。",
+      "points": [
+        {
+          "id": "kp-4-1",
+          "section": "4.1",
+          "title": "向量组的线性相关、线性无关与线性表示",
+          "examWeight": 4.0,
+          "weightReason": "期末选择题与证明题常客，替换引理、部分相关推整体相关、增维保无关高频考查",
+          "intuition": "线性相关意味着向量组里至少有一个“多余的跟班”能被其他向量线性凑出来；线性无关则是人人不可替代。",
+          "summary": [
+            "等价判定：$\\alpha_1,\\dots,\\alpha_s$ 线性相关 $\\Leftrightarrow$ 齐次方程 $x_1\\alpha_1+\\dots+x_s\\alpha_s=0$ 有非零解 $\\Leftrightarrow r(\\alpha_1,\\dots,\\alpha_s)<s$；方阵情形下 $\\Leftrightarrow |\\alpha_1,\\dots,\\alpha_n|=0$。",
+            "四大铁律口诀：部分相关则整体相关；整体无关则部分无关；向量个数大于维数（$s>n$）必相关；低维无关则高维（接长）必无关，高维相关则低维（截短）必相关。",
+            "线性表示判定：$\\beta$ 可由 $\\alpha_1,\\dots,\\alpha_s$ 线性表示 $\\Leftrightarrow r(A)=r(A\\mid\\beta)$；唯一表示 $\\Leftrightarrow r(A)=r(A\\mid\\beta)=s$。",
+            "正交的非零向量组必线性无关（只需用内积与每个向量点乘即证系数全为 0）。"
+          ],
+          "glossary": [
+            {
+              "term": "线性相关（Linearly Dependent）",
+              "explain": "存在不全为零的标量 $k_1,\\dots,k_s$ 使 $k_1\\alpha_1+\\dots+k_s\\alpha_s=\\mathbf{0}$。"
+            },
+            {
+              "term": "线性表示（Linear Combination）",
+              "explain": "存在标量使 $\\beta = k_1\\alpha_1+\\dots+k_s\\alpha_s$，等价于非齐次方程 $Ax=\\beta$ 有解。"
+            }
+          ],
+          "formulas": [
+            "$\\alpha_1,\\dots,\\alpha_s\\text{ 线性无关} \\iff r(\\alpha_1,\\dots,\\alpha_s)=s$",
+            "$\\beta\\text{ 可由 }A\\text{ 列线性表示} \\iff r(A)=r(A\\mid\\beta)$"
+          ],
+          "example": {
+            "title": "经典反例排查“线性表示唯一性”",
+            "steps": [
+              "若 $\\alpha_1,\\dots,\\alpha_s$ 线性无关，而 $\\alpha_1,\\dots,\\alpha_s,\\beta$ 线性相关，则 $\\beta$ 必可由 $\\alpha_1,\\dots,\\alpha_s$ 唯一线性表示。",
+              "反之若仅知 $\\alpha_1,\\dots,\\alpha_s,\\beta$ 相关但未说前 $s$ 个无关，则 $\\beta$ 未必能由前 $s$ 个表示（例如 $\\alpha_1=\\alpha_2=(1,0)^T,\\ \\beta=(0,1)^T$）。"
+            ],
+            "result": "做概念选择题时，用 $2$ 维简单向量举反例是最快的验真工具。"
+          },
+          "pitfalls": [
+            "误把“接长/增维”和“添向量”混为一谈：给每个向量增加分量（增维）保持无关，但往组里新加向量会破坏无关性。",
+            "忽略零向量：任何包含零向量的向量组必线性相关。"
+          ],
+          "relatedQuestionIds": [
+            "la-mid-035",
+            "la-mid-039",
+            "la-les-204",
+            "la-les-205",
+            "la-les-206",
+            "la-les-209",
+            "la-les-210",
+            "la-les-211",
+            "la-les-212",
+            "la-les-213",
+            "la-les-214",
+            "la-les-222",
+            "la-les-223",
+            "la-les-224",
+            "la-les-225",
+            "la-les-226",
+            "la-les-228"
+          ]
+        },
+        {
+          "id": "kp-4-2",
+          "section": "4.2",
+          "title": "极大无关组、向量组的秩与向量组等价",
+          "examWeight": 3.5,
+          "weightReason": "第 14–15 周与期末高频计算大题，求极大无关组并用其线性表示其余向量有固定模板",
+          "intuition": "把列向量拼成矩阵只做初等行变换，不改变列之间的线性关系——因此化为行最简形后，主元列直接给出极大无关组，非主元列的数值直接就是线性表示系数。",
+          "summary": [
+            "求极大无关组与线性表示标准模板：将列向量排成矩阵 $A=(\\alpha_1,\\dots,\\alpha_s)$，只能做初等行变换化为行最简形 $R$；主元所在列对应的原向量构成一个极大无关组，非主元列在 $R$ 中的分量直接是对应表示系数。",
+            "向量组等价（可互相线性表示）充要条件：$r(A)=r(B)=r(A\\mid B)$。",
+            "矩阵等价 vs 向量组等价：同型矩阵等价只需 $r(A)=r(B)$；列向量组等价要求更强，必须满足 $r(A)=r(B)=r(A\\mid B)$。",
+            "以少表多推论：若向量组 $I$ 可由向量组 $II$ 线性表示且 $I$ 线性无关，则 $I$ 的向量个数 $\\le II$ 的个数（进而 $r(I)\\le r(II)$）。"
+          ],
+          "glossary": [
+            {
+              "term": "极大线性无关组",
+              "explain": "向量组中线性无关、且再添入组内任意其他向量都会线性相关的子组，其含向量个数即向量组的秩。"
+            },
+            {
+              "term": "向量组等价",
+              "explain": "两个同维向量组可以互相线性表示，等价于它们张成同一个子空间，即 $r(A)=r(B)=r(A\\mid B)$。"
+            }
+          ],
+          "formulas": [
+            "向量组 $A,B$ 等价 $\\iff r(A) = r(B) = r(A\\mid B)$",
+            "$I$ 可由 $II$ 线性表示 $\\implies r(I) \\le r(II)$"
+          ],
+          "example": {
+            "title": "行最简形一步读出极大无关组与表示式",
+            "steps": [
+              "将 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 按列排成 $A$，做初等行变换化为行最简形 $R$。",
+              "若第 $1,2$ 列是主元列，且第 $3$ 列在 $R$ 中为 $(2,-1,0)^T$，则 $\\alpha_1,\\alpha_2$ 是极大无关组，且直接读出 $\\alpha_3 = 2\\alpha_1 - \\alpha_2$。"
+            ],
+            "result": "切忌写成行最简形的列向量，答案必须写原向量 $\\alpha_1,\\alpha_2$。"
+          },
+          "pitfalls": [
+            "对列向量组做了初等列变换，破坏了列之间的线性表示系数。",
+            "误以为“秩相等的同维向量组一定等价”（还必须 $r(A\\mid B)=r(A)$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-006",
+            "la-f24-012",
+            "la-wk-020",
+            "la-top-013",
+            "la-les-215",
+            "la-les-216",
+            "la-les-217",
+            "la-les-220",
+            "la-les-221"
+          ]
+        },
+        {
+          "id": "kp-4-3",
+          "section": "4.3",
+          "title": "齐次线性方程组解空间与基础解系",
+          "examWeight": 3.5,
+          "weightReason": "解空间维数公式 $n-r(A)$、同解方程组判定和构造基础解系在期末选填和大题高频出现",
+          "intuition": "矩阵的秩 $r(A)$ 是独立约束方程的个数，每多一个独立约束就少一个自由度，因此解空间维度恰好是 $n - r(A)$。",
+          "summary": [
+            "解空间维数定理：$m\\times n$ 齐次方程 $Ax=0$ 的解空间维数为 $n - r(A)$；仅有零解 $\\Leftrightarrow r(A)=n$；有非零解 $\\Leftrightarrow r(A)<n$。",
+            "求基础解系步骤：将 $A$ 行变换为行最简形 $\\to$ 确定 $n-r$ 个自由未知量 $\\to$ 依次令一个自由未知量为 $1$、其余为 $0$ 回代主未知量。",
+            "基础解系的三个充要条件：均为 $Ax=0$ 的解、线性无关、个数恰好等于 $n-r(A)$。",
+            "同解方程组判定：$Ax=0$ 与 $Bx=0$ 同解 $\\Leftrightarrow A,B$ 行向量组等价 $\\Leftrightarrow r(A)=r(B)=r\\begin{pmatrix}A\\\\B\\end{pmatrix}$。"
+          ],
+          "glossary": [
+            {
+              "term": "基础解系（Fundamental System of Solutions）",
+              "explain": "齐次线性方程组解空间的一组基，包含 $n-r(A)$ 个线性无关的解向量。"
+            },
+            {
+              "term": "自由未知量",
+              "explain": "行最简形中非主元列对应的未知量，可任意取实数值来参数化全部解。"
+            }
+          ],
+          "formulas": [
+            "$\\dim N(A) = n - r(A)$",
+            "$Ax=0$ 与 $Bx=0$ 同解 $\\iff r(A)=r(B)=r\\begin{pmatrix}A\\\\B\\end{pmatrix}$"
+          ],
+          "visualId": "rank-solution-space",
+          "example": {
+            "title": "已知 $AB=O$ 时从列向量构造基础解系",
+            "steps": [
+              "若 $A_{4\\times 4}$ 满足 $r(A)=2$，且 $B$ 的两列 $\\beta_1,\\beta_2$ 线性无关并满足 $AB=O$。",
+              "则 $\\beta_1,\\beta_2$ 都是 $Ax=0$ 的解，且个数 $2 = 4 - r(A)$。",
+              "故 $\\beta_1,\\beta_2$ 直接构成 $Ax=0$ 的基础解系，通解为 $k_1\\beta_1 + k_2\\beta_2$。"
+            ],
+            "result": "凑齐“是解 + 无关 + 个数等于 $n-r(A)$”三要素即可秒定基础解系。"
+          },
+          "pitfalls": [
+            "求基础解系时忘记自由未知量本身的分量（漏填 $1$ 或 $0$）。",
+            "把 $AB=O$ 误以为 $B$ 的列一定是基础解系（需先核对 $r(B)$ 是否等于 $n-r(A)$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-012",
+            "la-wk-006",
+            "la-wk-007",
+            "la-wk-008",
+            "la-wk-009",
+            "la-wk-011",
+            "la-wk-017",
+            "la-wk-018",
+            "la-wk-021",
+            "la-wk-033",
+            "la-wk-034",
+            "la-wk-035",
+            "la-wk-036",
+            "la-mid-042",
+            "la-les-207",
+            "la-les-208",
+            "la-les-229"
+          ]
+        },
+        {
+          "id": "kp-4-4",
+          "section": "4.4",
+          "title": "非齐次线性方程组解的判定、含参讨论与通解",
+          "examWeight": 4.0,
+          "weightReason": "期末必考大题之一：含参数线性方程组分类讨论（无解/唯一解/无穷解）与通解构造",
+          "intuition": "非齐次方程的通解 = 一个定位点（特解 $\\eta^*$） + 整个平移方向空间（导出组通解 $\\sum k_i\\xi_i$）。",
+          "summary": [
+            "解的存在与唯一性判据：无解 $\\Leftrightarrow r(A)<r(A\\mid b)$；唯一解 $\\Leftrightarrow r(A)=r(A\\mid b)=n$；无穷多解 $\\Leftrightarrow r(A)=r(A\\mid b)<n$。",
+            "解的线性性质：两非齐次解之差 $\\eta_1-\\eta_2$ 是齐次导出组 $Ax=0$ 的解；若干非齐次解的线性组合 $\\sum c_i\\eta_i$ 仍为非齐次解 $\\Leftrightarrow \\sum c_i = 1$（为齐次解 $\\Leftrightarrow \\sum c_i = 0$）。",
+            "含参方程组分类讨论黄金流程：方阵优先算 $|A|=0$ 找临界参数（非方阵直接对 $(A\\mid b)$ 做初等行变换，避免除以含参因式），再逐个把临界值代回增广矩阵判 $r(A)$ 与 $r(A\\mid b)$，无穷解时务必写出完整通解。"
+          ],
+          "glossary": [
+            {
+              "term": "增广矩阵 $(A\\mid b)$",
+              "explain": "在系数矩阵 $A$ 右侧拼接常数列向量 $b$ 所得矩阵，用于同步做行变换判定有解性。"
+            },
+            {
+              "term": "导出组（Associated Homogeneous System）",
+              "explain": "将非齐次方程 $Ax=b$ 右端改为零所得的 $Ax=0$，决定通解的自由度与方向。"
+            }
+          ],
+          "formulas": [
+            "通解结构：$x = \\eta^* + k_1\\xi_1 + \\dots + k_{n-r}\\xi_{n-r}\\ (k_i\\in\\mathbb{R})$",
+            "$\\sum c_i\\eta_i$ 为 $Ax=b$ 的解 $\\iff \\sum c_i = 1$"
+          ],
+          "example": {
+            "title": "已知非齐次方程的 3 个特解构造通解",
+            "steps": [
+              "设 4 元方程 $Ax=b$ 满足 $r(A)=2$，已知 3 个特解 $\\eta_1,\\eta_2,\\eta_3$ 且 $\\eta_2-\\eta_1$ 与 $\\eta_3-\\eta_1$ 线性无关。",
+              "导出组解空间维数为 $4-2=2$，故 $\\xi_1=\\eta_2-\\eta_1,\\ \\xi_2=\\eta_3-\\eta_1$ 恰为基础解系。",
+              "写出通解 $x = \\eta_1 + k_1(\\eta_2-\\eta_1) + k_2(\\eta_3-\\eta_1)$。"
+            ],
+            "result": "差值是齐次解，系数和为 1 才是原方程解。"
+          },
+          "pitfalls": [
+            "含参消元时随手两边同除含参因子 $(a-1)$，漏掉 $a=1$ 的分支讨论。",
+            "已知 $r(A)=n-1$ 有两不同特解 $\\eta_1,\\eta_2$ 时，把通解错写成 $k_1\\eta_1 + k_2\\eta_2$（必须满足 $k_1+k_2=1$ 或写成 $\\eta_1+k(\\eta_2-\\eta_1)$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f24-006",
+            "la-f24-015",
+            "la-wk-001",
+            "la-wk-002",
+            "la-wk-003",
+            "la-wk-004",
+            "la-wk-005",
+            "la-wk-010",
+            "la-wk-012",
+            "la-wk-013",
+            "la-wk-014",
+            "la-wk-015",
+            "la-wk-016",
+            "la-wk-019",
+            "la-wk-028",
+            "la-wk-029",
+            "la-wk-030",
+            "la-wk-037",
+            "la-wk-038",
+            "la-top-014",
+            "la-top-015",
+            "la-les-218",
+            "la-les-219"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "ch05",
+      "title": "特征值、特征向量与相似对角化：期末最高频压轴模块",
+      "shortTitle": "特征值与对角化",
+      "goal": "掌握特征值/特征向量求法、相似不变性、可对角化充要条件、实对称矩阵正交对角化以及秩一矩阵与 $AB/BA$ 高频技巧。",
+      "points": [
+        {
+          "id": "kp-5-1",
+          "section": "5.1",
+          "title": "特征值与特征向量的求法及核心性质",
+          "examWeight": 5.5,
+          "weightReason": "2023/2024 期末卷占比极高！多项式特征值、迹与行列式恒等式几乎每套必考多题",
+          "intuition": "特征向量是在矩阵变换 $Ax$ 下方向保持不变（只伸缩或反向）的特殊非零向量，伸缩倍数就是特征值 $\\lambda$。",
+          "summary": [
+            "定义：$A\\alpha = \\lambda\\alpha$（$\\alpha \\neq \\mathbf{0}$）；特征多项式 $f(\\lambda) = |\\lambda E - A| = 0$ 的根即特征值，对应特征向量是 $(\\lambda E - A)x = 0$ 的非零解。",
+            "两大不变量：所有特征值之和等于迹 $\\sum \\lambda_i = \\operatorname{tr}(A)$；所有特征值之积等于行列式 $\\prod \\lambda_i = |A|$。",
+            "矩阵多项式与逆的特征值：若 $A\\alpha=\\lambda\\alpha$，则 $f(A)\\alpha=f(\\lambda)\\alpha$；$A$ 可逆时 $A^{-1}$ 特征值为 $\\lambda^{-1}$，$A^*$ 特征值为 $\\frac{|A|}{\\lambda}$（特征向量完全相同！）。",
+            "线性无关定理：属于不同特征值的特征向量必线性无关；属于同一特征值的特征向量的非零线性组合仍是该特征值的特征向量（不同特征值的特征向量相加则不再是特征向量！）。"
+          ],
+          "glossary": [
+            {
+              "term": "特征值与特征向量",
+              "explain": "满足 $A\\alpha=\\lambda\\alpha$（$\\alpha\\neq\\mathbf{0}$）的标量 $\\lambda$ 与非零向量 $\\alpha$。"
+            },
+            {
+              "term": "矩阵的迹（Trace）",
+              "explain": "方阵主对角线元素之和 $\\operatorname{tr}(A)=\\sum a_{ii}$，恒等于全部特征值之和（计重数）。"
+            }
+          ],
+          "formulas": [
+            "$\\sum_{i=1}^n \\lambda_i = \\operatorname{tr}(A),\\quad \\prod_{i=1}^n \\lambda_i = |A|$",
+            "$A\\alpha=\\lambda\\alpha \\implies f(A)\\alpha=f(\\lambda)\\alpha,\\quad A^*\\alpha=\\frac{|A|}{\\lambda}\\alpha$"
+          ],
+          "visualId": "eigen-invariance",
+          "example": {
+            "title": "求矩阵多项式 $B = A^2 - 2A + 3E$ 的行列式",
+            "steps": [
+              "已知 $3$ 阶阵 $A$ 的特征值为 $1, -1, 2$。",
+              "将各特征值代入多项式 $f(\\lambda)=\\lambda^2-2\\lambda+3$，得 $B$ 的特征值为 $2, 6, 3$。",
+              "直接相乘：$|B| = 2 \\times 6 \\times 3 = 36$。"
+            ],
+            "result": "求多项式矩阵的行列式或迹，优先用特征值映射法。"
+          },
+          "pitfalls": [
+            "忘记特征向量必须是非零向量（解空间中的零向量不是特征向量）。",
+            "误把属于不同特征值的特征向量线性组合也当成特征向量。"
+          ],
+          "relatedQuestionIds": [
+            "la-wk-039",
+            "la-wk-050",
+            "la-wk-051",
+            "la-wk-054",
+            "la-wk-059",
+            "la-wk-060",
+            "la-wk-062",
+            "la-top-017"
+          ]
+        },
+        {
+          "id": "kp-5-2",
+          "section": "5.2",
+          "title": "矩阵相似、可对角化条件与矩阵高次幂",
+          "examWeight": 5.5,
+          "weightReason": "期末必考计算与概念辨析：相似不变量、几何重数=代数重数、利用 $A=P\\Lambda P^{-1}$ 求 $A^k$",
+          "intuition": "相似对角化 $P^{-1}AP=\\Lambda$ 就是换到由特征向量构成的坐标系下看变换，此时复杂矩阵瞬间变成只做各轴独立伸缩的对角阵。",
+          "summary": [
+            "相似必要条件（四同）：若 $P^{-1}AP=B$，则 $A,B$ 具有相同的特征多项式、特征值、迹、行列式和秩；但反之仅四同未必相似（需看是否均可对角化或 Jordan 结构）。",
+            "可对角化充要条件：$A$ 有 $n$ 个线性无关的特征向量 $\\Leftrightarrow$ 对每个 $k_i$ 重特征值 $\\lambda_i$，都有 $n - r(\\lambda_i E - A) = k_i$（几何重数 = 代数重数）。",
+            "充分条件：$A$ 有 $n$ 个互异特征值，或 $A$ 为实对称矩阵，则必可相似对角化。",
+            "求高次幂 $A^k$ 或 $A^k\\beta$：先求 $A=P\\Lambda P^{-1}$ 得 $A^k = P\\Lambda^k P^{-1}$；若求 $A^k\\beta$，直接把 $\\beta$ 写成特征向量线性组合 $\\beta=\\sum c_i\\alpha_i$，则 $A^k\\beta=\\sum c_i\\lambda_i^k\\alpha_i$（无需算 $P^{-1}$！）。"
+          ],
+          "glossary": [
+            {
+              "term": "矩阵相似（Similar Matrices）",
+              "explain": "存在可逆矩阵 $P$ 使 $P^{-1}AP=B$，表示同一线性变换在不同基下的矩阵。"
+            },
+            {
+              "term": "代数重数与几何重数",
+              "explain": "代数重数是特征方程根的重数 $k_i$；几何重数是对应特征子空间维数 $n-r(\\lambda_i E-A)$，恒有几何重数 $\\le$ 代数重数。"
+            }
+          ],
+          "formulas": [
+            "$P^{-1}AP = \\Lambda \\implies A^k = P\\Lambda^k P^{-1}$",
+            "$\\text{可对角化} \\iff \\forall\\,\\lambda_i,\\; n - r(\\lambda_i E - A) = k_i$"
+          ],
+          "example": {
+            "title": "含参矩阵可对角化的参数判定",
+            "steps": [
+              "先由 $|\\lambda E-A|=0$ 求出全部特征值，锁定重根 $\\lambda_0$（设重数为 $2$）。",
+              "列出方程 $r(\\lambda_0 E - A) = n - 2$。",
+              "对 $\\lambda_0 E - A$ 做初等行变换，令多余行全为零即可解出参数。"
+            ],
+            "result": "单根自动提供 $1$ 个特征向量，只需检查重根是否凑够 $k_i$ 个无关特征向量。"
+          },
+          "pitfalls": [
+            "构造 $P=(\\alpha_1,\\dots,\\alpha_n)$ 时列顺序与对角阵 $\\Lambda=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$ 的顺序未一一对应。",
+            "把必要条件（迹、行列式、特征值相同）误当成相似的充分条件。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-003",
+            "la-f23-014",
+            "la-f24-003",
+            "la-f24-005",
+            "la-f24-008",
+            "la-f24-011",
+            "la-wk-040",
+            "la-wk-041",
+            "la-wk-047",
+            "la-wk-048",
+            "la-wk-049",
+            "la-wk-053",
+            "la-wk-057",
+            "la-wk-061",
+            "la-top-016"
+          ]
+        },
+        {
+          "id": "kp-5-3",
+          "section": "5.3",
+          "title": "实对称矩阵的正交对角化与施密特正交化",
+          "examWeight": 6.0,
+          "weightReason": "期末绝对压轴大题！实对称阵求正交阵 $Q$、反求矩阵 $A$ 与施密特正交化连年必考",
+          "intuition": "实对称矩阵不仅总能对角化，而且不同特征值的特征方向天然互相垂直，因此总能找到刚体旋转/反射（正交矩阵 $Q$）把它掰成对角阵。",
+          "summary": [
+            "实对称矩阵四大黄金定理：特征值全为实数；不同特征值的特征向量自动正交；必存在正交矩阵 $Q$ 使 $Q^T AQ = Q^{-1}AQ = \\Lambda$；同特征值的重根只需在子空间内做施密特正交化。",
+            "正交对角化标准 4 步：求特征值 $\\to$ 求各特征向量 $\\to$ 对重根的特征向量做施密特正交化 $\\to$ 全部单位化拼成正交阵 $Q$。",
+            "反求实对称矩阵 $A$：已知部分特征值与特征向量时，利用“不同特征值对应特征向量正交”求出剩余特征向量，再由 $A = Q\\Lambda Q^T$（或 $A = \\sum \\lambda_i u_i u_i^T$）还原 $A$。",
+            "施密特正交化公式：$\\beta_1=\\alpha_1$，$\\beta_2=\\alpha_2 - \\frac{(\\alpha_2,\\beta_1)}{(\\beta_1,\\beta_1)}\\beta_1$，逐项减去在前面已正交向量上的投影，最后统一单位化。"
+          ],
+          "glossary": [
+            {
+              "term": "正交对角化",
+              "explain": "寻找正交矩阵 $Q$（$Q^TQ=E$）使 $Q^TAQ=\\Lambda$，对实矩阵而言这充要于 $A$ 为实对称矩阵。"
+            },
+            {
+              "term": "施密特正交化（Gram-Schmidt）",
+              "explain": "将线性无关向量组逐步扣除投影化为两两正交向量组，再除以各自模长化为规范正交基的标准算法。"
+            }
+          ],
+          "formulas": [
+            "$Q^T A Q = \\Lambda,\\quad A = Q\\Lambda Q^T = \\sum_{i=1}^n \\lambda_i u_i u_i^T$",
+            "$\\beta_k = \\alpha_k - \\sum_{j=1}^{k-1} \\frac{(\\alpha_k,\\beta_j)}{(\\beta_j,\\beta_j)}\\beta_j,\\quad \\gamma_k = \\frac{\\beta_k}{\\|\\beta_k\\|}$"
+          ],
+          "example": {
+            "title": "已知 3 阶实对称阵特征值与两特征向量反求 $A$",
+            "steps": [
+              "已知 $\\lambda_1=1$ 对应 $\\alpha_1=(1,1,0)^T$，$\\lambda_2=2$ 对应 $\\alpha_2=(1,-1,1)^T$，$\\lambda_3=0$。",
+              "由实对称阵不同特征值特征向量正交，解 $\\alpha_1^T x=0, \\alpha_2^T x=0$（或直接叉积 $\\alpha_1\\times\\alpha_2$）得 $\\alpha_3=(1,-1,-2)^T$。",
+              "单位化得 $u_1,u_2,u_3$ 拼成 $Q$，由 $A = Q\\operatorname{diag}(1,2,0)Q^T = 1\\cdot u_1u_1^T + 2\\cdot u_2u_2^T$ 速算 $A$。"
+            ],
+            "result": "利用谱分解 $A=\\sum \\lambda_i u_i u_i^T$，当含零特征值时少算一项，极不易出错。"
+          },
+          "pitfalls": [
+            "对重根的特征向量忘记先正交化就直接单位化，导致 $Q$ 不是正交矩阵。",
+            "施密特正交化中途忘记除以内积 $(\\beta_j,\\beta_j)$（尤其当 $\\beta_j$ 尚未单位化时）。"
+          ],
+          "relatedQuestionIds": [
+            "la-wk-042",
+            "la-wk-043",
+            "la-wk-044",
+            "la-wk-045",
+            "la-wk-046",
+            "la-wk-052",
+            "la-wk-055",
+            "la-wk-056",
+            "la-top-019"
+          ]
+        },
+        {
+          "id": "kp-5-4",
+          "section": "5.4",
+          "title": "秩一矩阵与 $AB/BA$ 特征值综合技巧",
+          "examWeight": 3.5,
+          "weightReason": "2023/2024 期末卷及第 16 周习题课高频拔高题，掌握秒杀结论可省 10 分钟",
+          "intuition": "秩一矩阵只把整个空间压到一条直线上，因此必有 $n-1$ 个零特征值，唯一可能非零的特征值就是它的迹。",
+          "summary": [
+            "秩一矩阵 $A=\\alpha\\beta^T$ 的特征值：必为 $\\operatorname{tr}(A)=\\beta^T\\alpha$（1 个）与 $0$（$n-1$ 个）。",
+            "秩一矩阵可对角化充要条件：$\\operatorname{tr}(A)=\\beta^T\\alpha \\neq 0$（若 $\\beta^T\\alpha=0$ 则特征值全为 $0$ 但 $A\\neq O$，不可对角化！）。",
+            "$AB$ 与 $BA$ 特征值定理：对 $A_{m\\times n}, B_{n\\times m}$，矩阵 $AB$ 与 $BA$ 具有完全相同的非零特征值（含重数），两者特征多项式仅相差因子 $\\lambda^{|m-n|}$；当 $A,B$ 均为同阶方阵时，$AB$ 与 $BA$ 特征多项式完全相同。"
+          ],
+          "glossary": [
+            {
+              "term": "谱分解（Spectral Decomposition）",
+              "explain": "实对称矩阵可写成 $A=\\sum \\lambda_i u_i u_i^T$，即若干正交秩一投影阵的加权和。"
+            }
+          ],
+          "formulas": [
+            "$A=\\alpha\\beta^T \\implies \\lambda(A) = \\{\\beta^T\\alpha,\\, 0,\\dots,0\\}$",
+            "$|\\lambda E_m - AB| = \\lambda^{m-n}|\\lambda E_n - BA|\\quad (m\\ge n)$"
+          ],
+          "example": {
+            "title": "秒求秩一矩阵加单位阵 $|kE + \\alpha\\beta^T|$",
+            "steps": [
+              "$\\alpha\\beta^T$ 的特征值为 $\\beta^T\\alpha, 0, \\dots, 0$。",
+              "故 $kE + \\alpha\\beta^T$ 的特征值为 $k+\\beta^T\\alpha, k, \\dots, k$。",
+              "全部相乘得 $|kE+\\alpha\\beta^T| = k^{n-1}(k+\\beta^T\\alpha)$。"
+            ],
+            "result": "一阶行列式推导直接秒杀 $n$ 阶含参行列式与特征值题。"
+          },
+          "pitfalls": [
+            "以为所有秩一矩阵都能相似对角化：当 $\\operatorname{tr}(A)=\\beta^T\\alpha=0$ 时（如 $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$），不可对角化！",
+            "认为同阶方阵 $AB$ 与 $BA$ 一定相似：仅当其中之一可逆时必相似，一般只保证特征多项式相同。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-017",
+            "la-wk-058",
+            "la-mid-057",
+            "la-mid-070"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "ch06",
+      "title": "二次型与正定矩阵：标准形、惯性定理与几何应用",
+      "shortTitle": "二次型与正定",
+      "goal": "熟练用正交变换法与配方法化实二次型为标准形，掌握惯性定理、合同判定、正定矩阵五条充要条件及二次曲面化简。",
+      "points": [
+        {
+          "id": "kp-6-1",
+          "section": "6.1",
+          "title": "二次型矩阵、配方法/正交变换化标准形与惯性定理",
+          "examWeight": 7.5,
+          "weightReason": "期末大题常青树！正交变换化标准形（常结合二次曲面识别）与配方法消交叉项必考",
+          "intuition": "把二次型化为标准形就是旋转（正交变换）或斜切（可逆线性变换）坐标系，把交叉项 $x_i x_j$ 彻底消干净，只留下纯平方项。",
+          "summary": [
+            "二次型矩阵 $A$ 必须写成实对称矩阵：平方项 $a_{ii}x_i^2$ 放主对角线，交叉项 $2a_{ij}x_ix_j$ 对半分放 $a_{ij}$ 与 $a_{ji}$。",
+            "正交变换法（保几何形状）：求实对称阵 $A$ 的特征值与正交阵 $Q$，令 $x=Qy$，得标准形 $f = \\lambda_1 y_1^2 + \\dots + \\lambda_n y_n^2$（识别二次曲面形状必须用正交变换！）。",
+            "配方法（求规范形/正负惯性指数更快）：有平方项时集中含 $x_1$ 的项配完全平方；无平方项只有交叉项 $x_1x_2$ 时先作 $x_1=y_1+y_2, x_2=y_1-y_2$ 造出平方项，务必保证变换矩阵 $C$ 可逆。",
+            "惯性定理：实二次型经任意可逆线性变换化为标准形，正平方项个数 $p$（正惯性指数）与负平方项个数 $q$（负惯性指数）唯一不变，且 $p+q=r(A)$。"
+          ],
+          "glossary": [
+            {
+              "term": "正/负惯性指数（Inertia Indices）",
+              "explain": "实二次型标准形中正系数项个数 $p$ 与负系数项个数 $q$，由惯性定理知与所选可逆变换无关。"
+            },
+            {
+              "term": "矩阵合同（Congruent Matrices）",
+              "explain": "存在可逆矩阵 $C$ 使 $C^TAC=B$；两实对称阵合同的充要条件是它们具有相同的正负惯性指数 $(p,q)$。"
+            }
+          ],
+          "formulas": [
+            "$f(x) = x^T A x,\\quad x = Cy \\implies f = y^T(C^T A C)y$",
+            "实对称阵 $A\\simeq B$（合同）$\\iff p_A = p_B\\ \\text{且}\\ q_A = q_B$"
+          ],
+          "visualId": "quadratic-conic",
+          "table": {
+            "headers": [
+              "关系",
+              "定义",
+              "实对称矩阵充要条件",
+              "几何意义"
+            ],
+            "rows": [
+              [
+                "等价 $A\\cong B$",
+                "$PAQ=B$（$P,Q$ 可逆）",
+                "秩相同 $r(A)=r(B)$",
+                "同维像空间"
+              ],
+              [
+                "相似 $A\\sim B$",
+                "$P^{-1}AP=B$（$P$ 可逆）",
+                "特征值完全相同",
+                "同一线性变换换基"
+              ],
+              [
+                "合同 $A\\simeq B$",
+                "$C^TAC=B$（$C$ 可逆）",
+                "正负惯性指数 $(p,q)$ 相同",
+                "同一二次型换坐标"
+              ]
+            ]
+          },
+          "example": {
+            "title": "无平方项二次型 $f=2x_1x_2 + 2x_1x_3 - 2x_2x_3$ 的配方法",
+            "steps": [
+              "先作可逆变换 $x_1=y_1+y_2,\\ x_2=y_1-y_2,\\ x_3=y_3$，代入得 $f=2(y_1^2-y_2^2)+4y_2y_3$。",
+              "对含 $y_2$ 的项配方：$f = 2y_1^2 - 2(y_2 - y_3)^2 + 2y_3^2$。",
+              "令 $z_1=y_1, z_2=y_2-y_3, z_3=y_3$，得标准形 $2z_1^2 - 2z_2^2 + 2z_3^2$，故 $p=2, q=1$。"
+            ],
+            "result": "先造平方项再配方，迅速读出正负惯性指数 $(2,1)$。"
+          },
+          "pitfalls": [
+            "写二次型矩阵时忘记把交叉项系数除以 2。",
+            "识别二次曲面时用了非正交的配方法，导致主轴伸缩变形而误判旋转面/椭球半径。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-016",
+            "la-f24-016"
+          ]
+        },
+        {
+          "id": "kp-6-2",
+          "section": "6.2",
+          "title": "正定二次型、正定矩阵判定与合同等价综合",
+          "examWeight": 6.5,
+          "weightReason": "期末选填与证明题必考！正定五大充要条件、Gram 矩阵 $A^TA$ 正定性、等价/相似/合同综合辨析",
+          "intuition": "正定二次型就像一个开口向上的碗：只要 $x\\neq\\mathbf{0}$，函数值 $x^TAx$ 严格大于 0，等价于所有主轴方向的曲率（特征值）全为正。",
+          "summary": [
+            "实对称矩阵 $A$ 正定的五大充要条件（倒背如流）：① 正惯性指数 $p=n$；② 全部特征值 $\\lambda_i > 0$；③ 全部顺序主子式 $\\Delta_k > 0\\ (k=1,\\dots,n)$；④ $A$ 与单位阵 $E$ 合同（即存在可逆阵 $C$ 使 $A=C^TC$）；⑤ 对任意 $x\\neq 0$ 有 $x^TAx>0$。",
+            "正定矩阵必备必要条件（快速排错）：所有主对角元 $a_{ii}>0$；$|A|>0$；$\\operatorname{tr}(A)>0$；$A^{-1}$ 与 $A^*$ 均正定。",
+            "Gram 矩阵正定性：实矩阵 $A_{m\\times n}$ 满足 $A^TA$ 正定 $\\iff A$ 列满秩（$r(A)=n$）。",
+            "相似与合同的关系：对实对称矩阵，相似必合同（特征值全同则正负个数必同），但合同未必相似；正交相似既是相似又是合同。"
+          ],
+          "glossary": [
+            {
+              "term": "顺序主子式（Leading Principal Minors）",
+              "explain": "取矩阵左上角 $1\\times 1, 2\\times 2, \\dots, n\\times n$ 子块所求的行列式 $\\Delta_1,\\dots,\\Delta_n$（Sylvester 判据）。"
+            },
+            {
+              "term": "Gram 矩阵（格拉姆矩阵）",
+              "explain": "由向量组内积构成的实对称半正定矩阵 $G=A^TA$，当且仅当向量组线性无关时严格正定。"
+            }
+          ],
+          "formulas": [
+            "$A$ 正定 $\\iff \\forall\\lambda_i>0 \\iff \\forall\\Delta_k>0 \\iff A=C^TC\\ (C\\text{ 可逆}) \\iff p=n$",
+            "$A^TA$ 正定 $\\iff r(A)=n$（列满秩）"
+          ],
+          "example": {
+            "title": "用顺序主子式求使矩阵正定的参数范围",
+            "steps": [
+              "对含参实对称阵 $A$，依次列出 $\\Delta_1 > 0,\\ \\Delta_2 > 0,\\ \\Delta_3 = |A| > 0$。",
+              "解出三个不等式的交集，即得 $A$ 正定的充要参数范围。"
+            ],
+            "result": "具体含参矩阵判正定优先用顺序主子式；抽象证明题优先用定义 $x^TAx>0$ 或特征值 $\\lambda_i>0$。"
+          },
+          "pitfalls": [
+            "只检验了 $|A|>0$ 和主对角元 $>0$ 就断定正定（必须所有 $n$ 个顺序主子式均 $>0$！）。",
+            "忘记检验 $A$ 本身是否对称：只有实对称阵才能直接用顺序主子式判正定。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-011",
+            "la-f24-007",
+            "la-f24-017",
+            "la-top-018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "ch07",
+      "title": "线性空间与线性变换：基变换、欧氏空间与变换矩阵",
+      "shortTitle": "线性空间与变换",
+      "goal": "掌握线性空间与子空间判定、过渡矩阵与坐标变换公式、欧氏空间正交基以及线性变换在不同基下的矩阵表示与相似关系。",
+      "points": [
+        {
+          "id": "kp-7-1",
+          "section": "7.1",
+          "title": "线性空间、子空间、基、维数与坐标变换",
+          "examWeight": 3.5,
+          "weightReason": "第 15 周与期末必考过渡矩阵 $P$ 与坐标变换公式 $X=PY$，方向极易写反",
+          "intuition": "向量本身没变，只是换了一套尺子（基）去量它；尺子变长一倍，读出的坐标反而缩小一倍，所以坐标变换与基变换方向相反。",
+          "summary": [
+            "子空间判定：非空子集 $W\\subseteq V$ 只需验证对加法与数乘封闭（等价于 $\\forall \\alpha,\\beta\\in W,\\ k,l\\in\\mathbb{R},\\ k\\alpha+l\\beta\\in W$），首要快速排查是否含零向量！",
+            "过渡矩阵定义：从旧基 $\\alpha=(\\alpha_1,\\dots,\\alpha_n)$ 到新基 $\\beta=(\\beta_1,\\dots,\\beta_n)$ 的过渡矩阵 $P$ 满足 $\\beta = \\alpha P$（注意：$P$ 的第 $j$ 列是新基第 $j$ 个向量在旧基下的坐标）。",
+            "坐标变换公式：同一向量在旧基下坐标为 $X$、在新基下坐标为 $Y$，则 $X = P Y$（即 $Y = P^{-1}X$）。",
+            "求过渡矩阵速算法：将旧基与新基并排作初等行变换 $(\\alpha \\mid \\beta) \\xrightarrow{\\text{行变换}} (E \\mid P)$，即 $P = \\alpha^{-1}\\beta$。"
+          ],
+          "glossary": [
+            {
+              "term": "过渡矩阵（Transition Matrix）",
+              "explain": "满足 $(\\beta_1,\\dots,\\beta_n)=(\\alpha_1,\\dots,\\alpha_n)P$ 的可逆矩阵 $P$，描述新基如何由旧基线性表示。"
+            },
+            {
+              "term": "坐标向量",
+              "explain": "向量在给定有序基下展开系数组成的列向量，顺序改变则坐标分量随之重排。"
+            }
+          ],
+          "formulas": [
+            "基变换：$\\beta = \\alpha P \\implies P = \\alpha^{-1}\\beta$",
+            "坐标变换：$X = P Y \\iff Y = P^{-1}X$"
+          ],
+          "visualId": "linear-transform-basis",
+          "example": {
+            "title": "求从基 $\\alpha$ 到基 $\\beta$ 的过渡矩阵与新坐标",
+            "steps": [
+              "写出自然基下的列矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3)$ 与 $B=(\\beta_1,\\beta_2,\\beta_3)$。",
+              "对增广矩阵 $(A\\mid B)$ 做初等行变换化为 $(E\\mid P)$，得到过渡矩阵 $P=A^{-1}B$。",
+              "由 $Y = P^{-1}X$（或 $(B\\mid v)\\to(E\\mid Y)$）求向量在新基下的坐标。"
+            ],
+            "result": "牢记口诀“新基等于旧基右乘 $P$，旧坐标等于 $P$ 左乘新坐标”。"
+          },
+          "pitfalls": [
+            "把过渡矩阵的列写成行，导致算出的 $P$ 恰好是正确答案的转置。",
+            "把坐标变换公式写反成 $Y = PX$（记住：$\\alpha X = \\beta Y = \\alpha P Y \\Rightarrow X = PY$，3 秒现推永不错！）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-013",
+            "la-wk-022",
+            "la-wk-023",
+            "la-top-009"
+          ]
+        },
+        {
+          "id": "kp-7-2",
+          "section": "7.2",
+          "title": "欧氏空间内积、正交矩阵与规范正交基过渡",
+          "examWeight": 2.5,
+          "weightReason": "第 15 周与期末高频考施密特正交化求规范正交基及两规范正交基间过渡矩阵必为正交阵",
+          "intuition": "在欧氏空间里，规范正交基就是互相垂直且长度均为 1 的理想坐标轴，两套规范正交基之间的过渡矩阵必然是保长度、保夹角的正交矩阵。",
+          "summary": [
+            "内积四公理：对称性、线性性、正定性（$(\\alpha,\\alpha)\\ge 0$ 且等号当且仅当 $\\alpha=\\mathbf{0}$）；柯西-施瓦茨不等式 $|(\\alpha,\\beta)|\\le \\|\\alpha\\|\\|\\beta\\|$。",
+            "两套规范正交基之间的过渡矩阵 $Q$ 必为正交矩阵（$Q^TQ=E$），此时坐标变换直接是 $Y = Q^T X$，求逆免算！",
+            "在规范正交基 $\\{e_1,\\dots,e_n\\}$ 下，任意向量的坐标直接等于内积 $x_i = (v, e_i)$。"
+          ],
+          "glossary": [
+            {
+              "term": "规范正交基（Orthonormal Basis）",
+              "explain": "两两正交且每个向量模长均为 1 的基，即 $(e_i,e_j)=\\delta_{ij}$。"
+            },
+            {
+              "term": "柯西-施瓦茨不等式",
+              "explain": "$|(\\alpha,\\beta)|\\le \\|\\alpha\\|\\|\\beta\\|$，等号成立当且仅当 $\\alpha,\\beta$ 线性相关。"
+            }
+          ],
+          "formulas": [
+            "$Q^T Q = E \\implies Q^{-1} = Q^T$",
+            "规范正交基坐标：$v = \\sum_{i=1}^n (v, e_i) e_i$"
+          ],
+          "example": {
+            "title": "快速计算向量在规范正交基下的坐标",
+            "steps": [
+              "验证给定基 $e_1,e_2,e_3$ 两两内积为 $0$ 且模长为 $1$。",
+              "直接做三次点积 $c_i = (v, e_i)$ 即可得坐标 $(c_1,c_2,c_3)^T$，无需解方程组。"
+            ],
+            "result": "遇到规范正交基，直接点积读坐标，省时且零计算错误。"
+          },
+          "pitfalls": [
+            "对非标准正交基也直接用点积 $(v,e_i)$ 求坐标（非正交基或未单位化时必须解方程组或除以 $\\|e_i\\|^2$）。"
+          ],
+          "relatedQuestionIds": [
+            "la-f24-013",
+            "la-wk-024",
+            "la-wk-025",
+            "la-wk-026",
+            "la-wk-027"
+          ]
+        },
+        {
+          "id": "kp-7-3",
+          "section": "7.3",
+          "title": "线性变换的矩阵表示、核与像及不同基下相似变换",
+          "examWeight": 3.0,
+          "weightReason": "期末必考线性变换基础题：二维旋转/投影矩阵、不同基下 $B=P^{-1}AP$ 与维数定理",
+          "intuition": "线性变换 $T$ 在基 $\\alpha$ 下的矩阵 $A$，第 $j$ 列就是把第 $j$ 个基向量扔进变换后的结果 $T(\\alpha_j)$ 在原基下的坐标。",
+          "summary": [
+            "线性变换判定：$T(k\\alpha + l\\beta) = kT(\\alpha) + lT(\\beta)$（必有 $T(\\mathbf{0})=\\mathbf{0}$，带非零常数平移的仿射变换不是线性变换！）。",
+            "矩阵构造口诀：$T(\\alpha_1,\\dots,\\alpha_n) = (\\alpha_1,\\dots,\\alpha_n)A$，第 $j$ 列 = $T(\\alpha_j)$ 的坐标；像的坐标满足 $Y = AX$。",
+            "不同基下的变换矩阵：若从基 $\\alpha$ 到基 $\\beta$ 的过渡矩阵为 $P$（$\\beta=\\alpha P$），则同一变换 $T$ 在新基 $\\beta$ 下的矩阵为 $B = P^{-1}AP$（相似关系！）。",
+            "常见几何变换矩阵：平面逆时针旋转 $\\theta$ 角为 $\\begin{pmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{pmatrix}$；核与像维数定理 $\\dim(\\ker T) + \\dim(\\operatorname{Im} T) = \\dim V$。"
+          ],
+          "glossary": [
+            {
+              "term": "核空间（Kernel, $\\ker T$）",
+              "explain": "被线性变换映射到零向量的全体向量集合，对应齐次方程 $Ax=0$ 的解空间。"
+            },
+            {
+              "term": "像空间（Image, $\\operatorname{Im} T$）",
+              "explain": "线性变换所有输出向量组成的子空间，维数等于变换矩阵的秩 $r(A)$。"
+            }
+          ],
+          "formulas": [
+            "$T(\\alpha_1,\\dots,\\alpha_n) = (\\alpha_1,\\dots,\\alpha_n)A$",
+            "$\\beta = \\alpha P \\implies B = P^{-1}AP$",
+            "$\\dim(\\ker T) + \\dim(\\operatorname{Im} T) = \\dim V$"
+          ],
+          "example": {
+            "title": "求二维平面逆时针旋转 $\\theta$ 角的变换矩阵",
+            "steps": [
+              "对自然基 $e_1=(1,0)^T$ 逆时针旋转 $\\theta$ 得 $(\\cos\\theta, \\sin\\theta)^T$，作为第 $1$ 列。",
+              "对 $e_2=(0,1)^T$ 逆时针旋转 $\\theta$ 得 $(-\\sin\\theta, \\cos\\theta)^T$，作为第 $2$ 列。",
+              "拼成矩阵 $A = \\begin{pmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{pmatrix}$。"
+            ],
+            "result": "记住看自然基的像拼列，顺时针旋转只需将 $\\theta$ 换为 $-\\theta$。"
+          },
+          "pitfalls": [
+            "把 $T(\\alpha_j)$ 的坐标横着写成矩阵的第 $j$ 行（必须竖着写成第 $j$ 列！）。",
+            "换基公式把 $P^{-1}AP$ 错写成 $PAP^{-1}$。"
+          ],
+          "relatedQuestionIds": [
+            "la-f23-010",
+            "la-top-001",
+            "la-top-002",
+            "la-top-003",
+            "la-top-004",
+            "la-top-005",
+            "la-top-006",
+            "la-top-007",
+            "la-top-008",
+            "la-top-010"
+          ]
+        }
+      ]
+    }
+  ],
+  "cheatsheet": {
+    "formulas": [
+      {
+        "topic": "数乘与伴随行列式",
+        "rule": "$|kA|=k^n|A|,\\quad |A^*|=|A|^{n-1},\\quad (kA)^*=k^{n-1}A^*,\\quad AA^*=|A|E$",
+        "chapterId": 1
+      },
+      {
+        "topic": "副对角分块与 Schur 补",
+        "rule": "$\\begin{vmatrix}O&A_m\\\\D_n&O\\end{vmatrix}=(-1)^{mn}|A||D|,\\quad \\begin{vmatrix}A&B\\\\C&D\\end{vmatrix}=|A||D-CA^{-1}B|$",
+        "chapterId": 1
+      },
+      {
+        "topic": "伴随矩阵秩三段论",
+        "rule": "$r(A)=n\\Rightarrow r(A^*)=n;\\quad r(A)=n-1\\Rightarrow r(A^*)=1;\\quad r(A)\\le n-2\\Rightarrow r(A^*)=0$",
+        "chapterId": 2
+      },
+      {
+        "topic": "秩不等式与零乘积",
+        "rule": "$r(A)+r(B)-n\\le r(AB)\\le\\min\\{r(A),r(B)\\};\\quad AB=O\\Rightarrow r(A)+r(B)\\le n$",
+        "chapterId": 2
+      },
+      {
+        "topic": "空间几何面积体积",
+        "rule": "$S_{\\triangle}=\\frac{1}{2}|\\mathbf{a}\\times\\mathbf{b}|,\\quad V_{\\text{四面体}}=\\frac{1}{6}|[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]|$；四点共面 $\\Leftrightarrow [\\overrightarrow{AB}\\,\\overrightarrow{AC}\\,\\overrightarrow{AD}]=0$",
+        "chapterId": 3
+      },
+      {
+        "topic": "线面角与空间距离",
+        "rule": "线面角 $\\sin\\varphi=\\frac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}$；点面 $d=\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$；异面直线 $d=\\frac{|[\\overrightarrow{M_1M_2}\\,\\mathbf{s}_1\\,\\mathbf{s}_2]|}{|\\mathbf{s}_1\\times\\mathbf{s}_2|}$",
+        "chapterId": 3
+      },
+      {
+        "topic": "投影曲线与旋转曲面",
+        "rule": "投影曲线须联立坐标面（如 $z=0$）；$f(y,z)=0$ 绕 $z$ 轴转 $\\to f(\\pm\\sqrt{x^2+y^2},z)=0$",
+        "chapterId": 3
+      },
+      {
+        "topic": "方程组解空间维数",
+        "rule": "$\\dim N(A)=n-r(A)$；非齐次有解 $\\Leftrightarrow r(A)=r(A\\mid b)$；解组合 $\\sum c_i\\eta_i$ 仍为解 $\\Leftrightarrow \\sum c_i=1$",
+        "chapterId": 4
+      },
+      {
+        "topic": "特征值与秩一矩阵",
+        "rule": "$\\sum\\lambda_i=\\operatorname{tr}(A),\\ \\prod\\lambda_i=|A|$；$A=\\alpha\\beta^T$ 特征值为 $\\beta^T\\alpha,0,\\dots,0$，可对角化 $\\Leftrightarrow \\beta^T\\alpha\\neq 0$",
+        "chapterId": 5
+      },
+      {
+        "topic": "实对称正交对角化",
+        "rule": "$Q^TAQ=\\Lambda,\\ A=\\sum \\lambda_i u_i u_i^T$；不同特征值的特征向量必正交，重根做施密特正交化",
+        "chapterId": 5
+      },
+      {
+        "topic": "正定矩阵五大充要条件",
+        "rule": "$p=n \\iff \\forall\\lambda_i>0 \\iff \\forall\\Delta_k>0 \\iff A=C^TC\\ (C\\text{ 可逆}) \\iff \\forall x\\neq 0,\\ x^TAx>0$",
+        "chapterId": 6
+      },
+      {
+        "topic": "基变换与线性变换矩阵",
+        "rule": "$\\beta=\\alpha P\\implies$ 坐标 $X=PY$，同一线性变换在新基下的矩阵 $B=P^{-1}AP$；$\\dim\\ker T+\\dim\\operatorname{Im}T=\\dim V$",
+        "chapterId": 7
+      }
+    ],
+    "pitfalls": [
+      {
+        "id": "la-pit-1",
+        "title": "数乘行列式漏掉 $n$ 次幂",
+        "detail": "$|kA|=k^n|A|$，$(kA)^*=k^{n-1}A^*$，解题前先圈出矩阵阶数 $n$。",
+        "chapterId": 1
+      },
+      {
+        "id": "la-pit-2",
+        "title": "余子式 $M_{ij}$ 与代数余子式 $A_{ij}$ 混用",
+        "detail": "题目求 $M_{ij}$ 线性组合时，务必先用 $M_{ij}=(-1)^{i+j}A_{ij}$ 补回交替符号再换行替换。",
+        "chapterId": 1
+      },
+      {
+        "id": "la-pit-3",
+        "title": "矩阵乘法随意交换或消去",
+        "detail": "$AB=O$ 不推 $A=O$ 或 $B=O$；$A+2E$ 不能简写成 $A+2$。",
+        "chapterId": 2
+      },
+      {
+        "id": "la-pit-4",
+        "title": "线面夹角错用余弦、线面平行错用平行",
+        "detail": "直线方向 $\\mathbf{s}$ 与平面法向 $\\mathbf{n}$ 垂直（$\\mathbf{s}\\cdot\\mathbf{n}=0$）才是线面平行；线面角用 $\\sin\\varphi=\\frac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}$。",
+        "chapterId": 3
+      },
+      {
+        "id": "la-pit-5",
+        "title": "投影曲线漏写坐标平面方程",
+        "detail": "消去 $z$ 只得到投影柱面，写投影曲线必须大括号联立 $z=0$。",
+        "chapterId": 3
+      },
+      {
+        "id": "la-pit-6",
+        "title": "求极大无关组误用初等列变换",
+        "detail": "列向量排成矩阵后只能做初等行变换，否则会破坏列之间的线性表示系数。",
+        "chapterId": 4
+      },
+      {
+        "id": "la-pit-7",
+        "title": "实对称重根忘记先正交化直接单位化",
+        "detail": "不同特征值的特征向量自动正交，但同一重根下的多个特征向量必须先施密特正交化再单位化。",
+        "chapterId": 5
+      },
+      {
+        "id": "la-pit-8",
+        "title": "二次型矩阵交叉项忘记除以 2",
+        "detail": "$2a_{ij}x_ix_j$ 的系数需平分到 $(i,j)$ 和 $(j,i)$ 位置；识别二次曲面须用正交变换。",
+        "chapterId": 6
+      },
+      {
+        "id": "la-pit-9",
+        "title": "过渡矩阵与坐标变换方向写反",
+        "detail": "记住 $\\beta=\\alpha P$ 与 $\\alpha X=\\beta Y \\Rightarrow X=PY$、$B=P^{-1}AP$，3 秒现推绝不记错。",
+        "chapterId": 7
+      }
+    ],
+    "examBlueprints": [
+      {
+        "id": "final_2023",
+        "title": "2023 秋期末真题原卷（17 题）",
+        "source": "final_2023",
+        "desc": "官方完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5"
+      },
+      {
+        "id": "final_2024",
+        "title": "2024 秋期末真题原卷（17 题）",
+        "source": "final_2024",
+        "desc": "官方完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5"
+      },
+      {
+        "id": "random_mock",
+        "title": "智能按考频随机 17 题模考",
+        "source": "random_17",
+        "desc": "按期末考纲随机抽取：填空 5 + 单选 5 + 不定项 2 + 大题 5"
+      }
+    ]
+  }
+}
