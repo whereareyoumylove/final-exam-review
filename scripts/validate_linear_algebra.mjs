@@ -52,6 +52,10 @@ export function validateLinearAlgebra() {
       check(required(p.intuition) && p.summary?.length && p.summary.every(required), `${p.id} 讲解缺失`);
       check(Array.isArray(p.relatedQuestionIds) && p.relatedQuestionIds.length >= 2 &&
         unique(p.relatedQuestionIds), `${p.id} 关联题不足或重复`);
+      if (p.supplementaryQuestionIds !== undefined) {
+        check(Array.isArray(p.supplementaryQuestionIds) && unique(p.supplementaryQuestionIds),
+          `${p.id} 补充关联题格式错误或重复`);
+      }
       check(p.visualId === visuals[p.id], `${p.id} 图解绑定无效 ${p.visualId}`);
     }
   }
@@ -64,6 +68,7 @@ export function validateLinearAlgebra() {
     byId.set(id, q);
     const p = points.get(q.knowledgePointId);
     check(p && p.chapterId === q.chapterId && p.relatedQuestionIds?.includes(id), `${id} 章节或考点反向关联错误`);
+    check(required(q.source) && required(q.sourceFile) && required(q.sourceLabel), `${id} 缺少题目出处`);
     check(required(q.prompt) && required(q.explanation), `${id} 题干或解析为空`);
     check(Object.hasOwn(format, type), `${id} 未知题型 ${type}`);
     if (type === 'single_choice' || type === 'multi_choice') {
@@ -80,6 +85,12 @@ export function validateLinearAlgebra() {
   for (const p of points.values()) {
     for (const id of p.relatedQuestionIds ?? []) {
       check(byId.get(id)?.knowledgePointId === p.id, `${p.id} 关联题 ${id} 不存在或指向其他考点`);
+    }
+    if (Array.isArray(p.supplementaryQuestionIds)) {
+      for (const id of p.supplementaryQuestionIds) {
+        check(byId.has(id) && byId.get(id).knowledgePointId !== p.id,
+          `${p.id} 补充关联题 ${id} 不存在或与主考点重复`);
+      }
     }
   }
   for (const source of ['final_2023', 'final_2024']) {

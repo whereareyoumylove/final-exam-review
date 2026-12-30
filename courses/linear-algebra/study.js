@@ -17,9 +17,14 @@ export function correct(q, response) {
   return false;
 }
 
+// A multi-part exercise can be practised at several points but has one exam entry and progress ID.
+export function practiceIds(point) {
+  return point.relatedQuestionIds.concat(point.supplementaryQuestionIds ?? []);
+}
+
 export function priority(points, progress) {
   const ranked = points.map(p => {
-    const ids = p.relatedQuestionIds;
+    const ids = practiceIds(p);
     const mastered = ids.filter(id => progress.mastered.includes(id)).length;
     const wrong = ids.filter(id => progress.wrong[id]).length;
     const score = p.examWeight * (.25 + .75 * (1 - mastered/ids.length)) * (1 + .35 * wrong);

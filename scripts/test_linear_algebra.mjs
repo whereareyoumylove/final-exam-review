@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { correct, normalize, priority, makePaper, freshProgress, readProgress } from '../courses/linear-algebra/study.js';
+import { correct, normalize, practiceIds, priority, makePaper, freshProgress, readProgress } from '../courses/linear-algebra/study.js';
 
 const load = name => JSON.parse(readFileSync(new URL(`../courses/linear-algebra/data/${name}.json`, import.meta.url)));
 const { questions } = load('questions');
@@ -34,6 +34,31 @@ test('原卷的矩阵相等和讲义修订版的秩相等分别判分，回忆�
   const recalled = byId.get('la-mid-046');
   assert.deepEqual(recalled.options.map(o => o.key),['A','B','D']);
   assert.ok(correct(recalled,['D']));
+});
+
+test('全库每题只有一个主考点，综合题可跨考点练习并共享进度', () => {
+  const primary = points.flatMap(p => p.relatedQuestionIds);
+  assert.deepEqual(primary.sort(), [...byId.keys()].sort());
+  for (const p of points) {
+    const ids = practiceIds(p);
+    assert.equal(new Set(ids).size,ids.length,p.id);
+    assert.ok(ids.every(id => byId.has(id)),p.id);
+  }
+  assert.equal(byId.get('la-les-006').knowledgePointId,'kp-5-1');
+  assert.equal(byId.get('la-mid-029').knowledgePointId,'kp-1-2');
+  const quadratic = points.filter(p => p.id.startsWith('kp-6-'));
+  const [standard,definite] = quadratic.map(practiceIds);
+  assert.deepEqual([standard.length,definite.length],[6,6]);
+  assert.equal(new Set([...standard,...definite]).size,10);
+  assert.ok(standard.includes('la-wk-045') && standard.includes('la-wk-046'));
+  assert.ok(definite.includes('la-f23-017'));
+  const state = freshProgress();
+  state.mastered.push('la-top-018');
+  for (const p of priority(quadratic,state)) {
+    assert.equal(p.mastered,1);
+    assert.equal(p.score,p.examWeight * (.25 + .75 * (1 - 1/6)));
+  }
+  assert.equal(state.mastered.length,1);
 });
 
 test('两套原卷保持题序，智能卷按 5/5/2/5 无放回抽取并覆盖七章', () => {

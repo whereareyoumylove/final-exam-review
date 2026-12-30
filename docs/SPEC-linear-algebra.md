@@ -3,7 +3,7 @@
 > 本文档由 Antigravity 整理，供 **Codex** 在 `feat/course-linear-algebra` 分支上直接按规实现 `courses/linear-algebra/` 前端页面、交互可视化与校验脚本。
 > 所有课程数据与离线 KaTeX 资源已落盘：
 > - 课程数据：`courses/linear-algebra/data/knowledge.json`（7 大章、24 个知识点、权重精确 `100.0%`）
-> - 全量题库：`courses/linear-algebra/data/questions.json`（30 份 PDF 全量 **432 题**）
+> - 题库文件 `courses/linear-algebra/data/questions.json` 收录根据 30 份 PDF 整理的 **432 题**，资料包括题目、配套答案与部分题面不完整的回忆卷。
 > - 离线数学公式库：`courses/linear-algebra/vendor/katex/`（KaTeX `v0.19.5`，含 `katex.min.css`、`katex.min.js`、`contrib/auto-render.min.js` 与 `fonts/*.woff2`）
 > - 严禁在前端代码中硬编码题目或知识点文本。
 
@@ -169,7 +169,7 @@
 1. `courses.json`、`courses/linear-algebra/data/knowledge.json`、`courses/linear-algebra/data/questions.json` 均为合法 JSON。
 2. 全部 7 章、24 个知识点 ID 唯一，每个知识点 `examWeight > 0`、`weightReason` 非空、合计精确为 `100.0`（误差 `< 0.01`）。
 3. 每个知识点均包含非空 `glossary`（每项 `term` 和 `explain` 非空），且正文/要点/名词解释中无 Markdown `**...**` 粗体残留。
-4. 全部 432 道题 ID 唯一，每道题的 `knowledgePointId` 存在且 `chapterId` 一致；每个知识点的 `relatedQuestionIds` 至少 2 题且反向一致。
+4. 全部 432 道题 ID 唯一，均有来源、文件名和题号说明。每题只有一个主考点 `knowledgePointId`，且 `chapterId` 一致。每个知识点的 `relatedQuestionIds` 至少 2 题且反向一致。可选的 `supplementaryQuestionIds` 仅引用其他主考点下的已有题号，单个考点内不得重复。关联列表、专刷和考点优先度合并两组题号，全课进度按题号去重，模考仍按主考点抽题。
 5. 题型合法性：`single_choice` / `multi_choice` 选项与答案合法；`fill_blank` 有非空 `acceptedAnswers`；`short_answer` 有非空 `answer`。
 6. 期末原卷完整性校验：`final_2023 === 17`（5 填空 + 5 单选 + 2 不定项 + 5 大题）、`final_2024 === 17`（5 填空 + 5 单选 + 2 不定项 + 5 大题）。
 7. 所有 `visualId` 均属于允许的 6 个可视化 ID 集合：`det-area`, `vector-cross-plane`, `rank-solution-space`, `eigen-invariance`, `quadratic-conic`, `linear-transform-basis`。

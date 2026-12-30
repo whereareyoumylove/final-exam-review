@@ -2,7 +2,7 @@
   "courseId": "linear-algebra",
   "courseTitle": "代数与几何（线性代数）",
   "shortTitle": "代数与几何",
-  "subtitle": "哈工大（深圳）期末全范围冲刺 · 7 大章 24 核心考点 · 30 份资料全量 432 题 · 正式 17 题模考",
+  "subtitle": "哈工大（深圳）期末全范围冲刺 · 7 大章 24 核心考点 · 根据 30 份资料整理 432 题 · 正式 17 题模考",
   "examFormat": {
     "totalQuestions": 17,
     "durationMinutes": 120,
@@ -645,6 +645,9 @@
             "la-les-195",
             "la-les-197",
             "la-les-201"
+          ],
+          "supplementaryQuestionIds": [
+            "la-mid-029"
           ]
         }
       ]
@@ -936,6 +939,9 @@
             "la-les-156",
             "la-les-157",
             "la-les-199"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f23-016"
           ]
         }
       ]
@@ -1249,6 +1255,11 @@
             "la-wk-062",
             "la-top-017",
             "la-les-006"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f23-016",
+            "la-f24-016",
+            "la-top-016"
           ]
         },
         {
@@ -1303,6 +1314,9 @@
             "la-wk-053",
             "la-wk-061",
             "la-top-016"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f24-008"
           ]
         },
         {
@@ -1351,6 +1365,12 @@
             "la-wk-055",
             "la-wk-056",
             "la-top-019"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f23-016",
+            "la-f24-013",
+            "la-f24-016",
+            "la-wk-025"
           ]
         },
         {
@@ -1485,6 +1505,11 @@
             "la-f23-016",
             "la-f24-016",
             "la-top-018"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f23-011",
+            "la-wk-045",
+            "la-wk-046"
           ]
         },
         {
@@ -1531,6 +1556,10 @@
             "la-f24-007",
             "la-f24-008",
             "la-f24-017"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f23-017",
+            "la-top-018"
           ]
         }
       ]
@@ -1587,6 +1616,14 @@
             "la-f23-013",
             "la-wk-022",
             "la-wk-023"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f24-013",
+            "la-wk-027",
+            "la-top-003",
+            "la-top-008",
+            "la-top-009",
+            "la-top-010"
           ]
         },
         {
@@ -1634,6 +1671,9 @@
             "la-wk-027",
             "la-les-051",
             "la-les-052"
+          ],
+          "supplementaryQuestionIds": [
+            "la-top-019"
           ]
         },
         {

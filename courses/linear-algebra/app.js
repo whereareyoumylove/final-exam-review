@@ -1,5 +1,5 @@
 import { mountVisual } from './visuals.js';
-import { storageKey, correct, priority, makePaper, today, freshProgress, readProgress } from './study.js';
+import { storageKey, correct, practiceIds, priority, makePaper, today, freshProgress, readProgress } from './study.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const view = $('#view'), pager = $('#pager'), dialog = $('dialog'), hero = $('#progress');
@@ -235,10 +235,11 @@ function actOnExercise(el, action, value) {
 
 function rebuild(reset = false, overrides = {}) {
   if (reset) Object.assign(filters, {chapter:'',source:'',type:'',newOnly:false,shuffled:false,point:'',wrongOnly:false}, overrides);
+  const ids = filters.point && new Set(practiceIds(pointById.get(filters.point)));
   queue = questions.filter(q =>
     (!filters.chapter || q.chapterId === +filters.chapter) &&
     (!filters.source || q.source === filters.source) && (!filters.type || q.type === filters.type) &&
-    (!filters.point || q.knowledgePointId === filters.point) &&
+    (!ids || ids.has(q.id)) &&
     (!filters.newOnly || !progress.mastered.includes(q.id)) && (!filters.wrongOnly || progress.wrong[q.id]));
   if (filters.shuffled) {
     for (let i=queue.length-1; i>0; i--) {
@@ -315,7 +316,7 @@ function drill(point = '', wrongOnly = false) {
 }
 
 function related(q, wrong = false) {
-  return `<details class="related" data-question="${q.id}">
+  return `<details class="related" data-question="${q.id}" name="exercise-${q.id}">
     <summary><span>${esc(q.sourceLabel)}${wrong ? ` · 错 ${progress.wrong[q.id]} 次` : ''}</span>
       <span class="excerpt">${esc(types[q.type])}　${esc(q.tags.at(-1))}</span>${icon('right')}</summary>
     <div class="inline"></div></details>`;
@@ -326,7 +327,7 @@ function list(items,tag='ul') {
 }
 
 function pointCard(p) {
-  const ids = p.relatedQuestionIds;
+  const ids = practiceIds(p);
   const order = ['final_2023','final_2024','week_14_16'];
   const rank = q => order.includes(q.source) ? order.indexOf(q.source) : order.length;
   const qs = ids.map(id => byId.get(id)).sort((a,b) => rank(a)-rank(b));
@@ -358,7 +359,7 @@ function refreshPriorities() {
     <small>考频 ${p.examWeight.toFixed(1)}%　优先占比 ${p.share}%</small>${btn('drill','专刷',p.id,'link')}</div>`).join(''));
   for (const p of ranking) {
     const count = $(`[data-count="${p.id}"]`);
-    if (count) count.textContent = `已掌握 ${p.mastered}/${p.relatedQuestionIds.length} 题${ranked ? '　优先占比 '+p.share+'%' : ''}`;
+    if (count) count.textContent = `已掌握 ${p.mastered}/${practiceIds(p).length} 题${ranked ? '　优先占比 '+p.share+'%' : ''}`;
   }
   if (ranked) {
     const host = $('#chapters');
