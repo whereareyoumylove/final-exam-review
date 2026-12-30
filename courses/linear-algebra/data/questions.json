@@ -1102,7 +1102,7 @@
         },
         {
           "key": "B",
-          "text": "$\\begin{vmatrix}a_1 & & & \\\\ & a_2 & & \\\\ & & \\ddots & \\\\ & & & a_n\\end{vmatrix} = -\\begin{vmatrix} & & & a_1 \\\\ & & a_2 & \\\\ & \\reflectbox{$\\ddots$} & & \\\\ a_n & & & \\end{vmatrix}$（空白位置为零）"
+          "text": "$\\begin{vmatrix}a_1 & & & \\\\ & a_2 & & \\\\ & & \\ddots & \\\\ & & & a_n\\end{vmatrix} = -\\begin{vmatrix} & & & a_1 \\\\ & & a_2 & \\\\ & \\raisebox{-0.2em}{.}\\,\\cdot\\,\\raisebox{0.55em}{.} & & \\\\ a_n & & & \\end{vmatrix}$（空白位置为零）"
         },
         {
           "key": "C",
