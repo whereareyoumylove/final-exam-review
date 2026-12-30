@@ -2170,11 +2170,11 @@
         },
         {
           "key": "C",
-          "text": "$\\begin{pmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 0 & 1\\end{pmatrix}$"
+          "text": "$\\begin{pmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 0 & 0\\end{pmatrix}$"
         },
         {
           "key": "D",
-          "text": "$\\begin{pmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ -2 & 0 & 1\\end{pmatrix}$"
+          "text": "$\\begin{pmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ -2 & 0 & 0\\end{pmatrix}$"
         }
       ]
     },
@@ -2232,7 +2232,7 @@
         "矩阵",
         "分块矩阵行列式"
       ],
-      "prompt": "关于矩阵的行列式与矩阵的秩，下列说法中错误的是（ ）。（注：原回忆卷暂缺 C 项完整表述）",
+      "prompt": "关于矩阵的行列式与矩阵的秩，下列说法中错误的是（ ）。原回忆卷缺少 C 项，本题仅判断 A、B、D 三项。",
       "answer": [
         "D"
       ],
@@ -2246,10 +2246,6 @@
         {
           "key": "B",
           "text": "设 $A$ 为 2 阶方阵，$B$ 为 3 阶方阵，则分块矩阵 $\\begin{pmatrix}O & A \\\\ B & O\\end{pmatrix}$ 的行列式等于 $|A||B|$"
-        },
-        {
-          "key": "C",
-          "text": "（原回忆卷暂缺 C 项完整表述）"
         },
         {
           "key": "D",
@@ -2853,7 +2849,7 @@
     {
       "id": "la-mid-069",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -2862,16 +2858,22 @@
       "difficulty": 2,
       "tags": [
         "矩阵",
-        "利用行列式"
+        "伴随矩阵与矩阵相等的条件"
       ],
       "prompt": "已知 $A=\\begin{pmatrix}1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6\\end{pmatrix}$，$B=\\begin{pmatrix}1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & -2 & 2\\end{pmatrix}$，$C=\\begin{pmatrix}x & 1 & 1 \\\\ 1 & x & 1 \\\\ 1 & 1 & x\\end{pmatrix}$，$ABA^*=C$，则 $x$ 满足 ______。",
-      "answer": "$x=-2$",
-      "explanation": "先算 $|A|=24\\neq 0$，故 $A,A^*$ 均可逆；又 $|B|=1(2-0)+1(-2-0)=0$ 且前两行线性无关，故 $R(B)=2$。由 $ABA^*=C$ 两边取行列式得 $|C|=|A||B||A^*|=0$，而 $|C|=(x+2)(x-1)^2=0\\implies x=-2$ 或 $x=1$。又因 $A,A^*$ 可逆，必有 $R(C)=R(ABA^*)=R(B)=2$：当 $x=1$ 时 $R(C)=1\\neq 2$（舍去）；当 $x=-2$ 时 $R(C)=2$ 满足条件。故 $x=-2$。",
-      "pitfall": "只取行列式解出 $x=-2$ 或 $x=1$，忘记用矩阵的秩 $R(C)=R(B)=2$ 排除增根 $x=1$。",
+      "answer": "无解",
+      "explanation": "按原卷的等式 $ABA^*=C$，只需比较第 $(3,1)$ 个元素。由 $|A|=24$ 及 $A^*=|A|A^{-1}$，可得 $A^*$ 的第一列为 $(24,0,0)^T$。$AB$ 的第三行为 $(0,-12,12)$，故 $(ABA^*)_{31}=0$。而 $C_{31}=1$ 与 $x$ 无关，所以不存在满足原式的 $x$。",
+      "pitfall": "矩阵相等必有秩相等，反之不成立。课 4 第 15 题将条件修订为 $r(ABA^*)=r(C)$，该版本的答案才是 $x=-2$。",
       "acceptedAnswers": [
-        "$x=-2$",
-        "x=-2",
-        "-2"
+        "无解",
+        "不存在",
+        "不存在这样的x",
+        "无此x",
+        "无实数解",
+        "无实解",
+        "∅",
+        "\\varnothing",
+        "\\emptyset"
       ]
     },
     {
@@ -6563,7 +6565,7 @@
       "difficulty": 1,
       "tags": [
         "矩阵",
-        "可逆变换"
+        "可逆变换与秩相等的条件"
       ],
       "prompt": "设 $$A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & -2 & 2 \\end{pmatrix}, \\quad C = \\begin{pmatrix} x & 1 & 1 \\\\ 1 & x & 1 \\\\ 1 & 1 & x \\end{pmatrix}.$$ 若 $r(ABA^*) = r(C)$，求 $x$。",
       "answer": "-2",

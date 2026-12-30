@@ -24,6 +24,18 @@ test('接受全角及带定界符的填空，选择题必须集合相同', () =>
   }
 });
 
+test('原卷的矩阵相等和讲义修订版的秩相等分别判分，回忆卷不补缺失选项', () => {
+  const original = byId.get('la-mid-069');
+  const revision = byId.get('la-les-128');
+  assert.ok(correct(original,'无解'));
+  assert.ok(!correct(original,'-2'));
+  assert.ok(correct(revision,'-2'));
+  assert.ok(!correct(revision,'无解'));
+  const recalled = byId.get('la-mid-046');
+  assert.deepEqual(recalled.options.map(o => o.key),['A','B','D']);
+  assert.ok(correct(recalled,['D']));
+});
+
 test('两套原卷保持题序，智能卷按 5/5/2/5 无放回抽取并覆盖七章', () => {
   for (const { source } of cheatsheet.examBlueprints) {
     for (let i=0; i<(source === 'random_17' ? 100 : 1); i++) {
