@@ -3,8 +3,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const base = 'courses/linear-algebra/';
-const vendor = base + 'vendor/katex/';
+const vendor = 'vendor/katex/';
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const required = value => typeof value === 'string' && value.trim().length > 0;
 const unique = list => new Set(list).size === list.length;
@@ -24,13 +23,13 @@ export function validateLinearAlgebra() {
   function check(condition, message) {
     if (!condition) errors.push(message);
   }
-  const portal = json('courses.json');
-  const knowledge = json(base + 'data/knowledge.json');
-  const bank = json(base + 'data/questions.json');
+  const portal = json('../../courses.json');
+  const knowledge = json('data/knowledge.json');
+  const bank = json('data/questions.json');
   const { chapters, examFormat } = knowledge;
   const { questions } = bank;
   const course = portal.courses.find(c => c.id === 'linear-algebra');
-  check(course?.storageKey === 'fer_v1_linear-algebra' && course.path === './' + base, '门户路径或进度键错误');
+  check(course?.storageKey === 'fer_v1_linear-algebra' && course.path === './courses/linear-algebra/', '门户路径或进度键错误');
   check(knowledge.courseId === course?.id && bank.courseId === course?.id, 'courseId 不一致');
   check(chapters.length === 7 && unique(chapters.map(c => c.id)), '应有 7 个不同章节');
   check(questions.length === 432 && bank.totalCount === questions.length, '题库应有 432 题且 totalCount 一致');

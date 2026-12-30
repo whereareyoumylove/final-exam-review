@@ -1,6 +1,6 @@
-# 《代数与几何（线性代数）》前端实现与数据校验规范（SPEC-linear-algebra.md）
+# 《代数与几何（线性代数）》前端实现与数据校验规范
 
-> 本文档由 Antigravity 整理，供 **Codex** 在 `feat/course-linear-algebra` 分支上直接按规实现 `courses/linear-algebra/` 前端页面、交互可视化与校验脚本。
+> 本文档由 Antigravity 整理。请在[线代课程目录](../)执行本文的校验和测试命令，最新发布情况见[交接记录](../HANDOFF.md)。
 > 所有课程数据与离线 KaTeX 资源已落盘：
 > - 课程数据：`courses/linear-algebra/data/knowledge.json`（7 大章、24 个知识点、权重精确 `100.0%`）
 > - 题库文件 `courses/linear-algebra/data/questions.json` 收录根据 30 份 PDF 整理的 **432 题**，资料包括题目、配套答案与部分题面不完整的回忆卷。
@@ -167,9 +167,9 @@
 - `sw.js` 缓存前缀 `fer-la-` + `self.registration.scope`，版本号 `v1`，采用 **`skipWaiting()` + 联网优先、离线回退缓存** 策略（与仓库最新 V3 最佳实践一致）。
 - 预缓存列表包含：`./`, `./index.html`, `./styles.css`, `./app.js`, `./visuals.js`, `./manifest.webmanifest`, `./assets/icon.svg`, `./data/knowledge.json`, `./data/questions.json`, `./vendor/katex/katex.min.css`, `./vendor/katex/katex.min.js`, `./vendor/katex/contrib/auto-render.min.js` 及 `./vendor/katex/fonts/` 下的全部 `.woff2` 字体（全部相对路径）。
 
-### 6.2 校验脚本（`scripts/validate_linear_algebra.mjs`）
-零依赖 Node.js 脚本，运行 `node scripts/validate_linear_algebra.mjs` 时必须检查：
-1. `courses.json`、`courses/linear-algebra/data/knowledge.json`、`courses/linear-algebra/data/questions.json` 均为合法 JSON。
+### 6.2 校验脚本（`scripts/validate_data.mjs`）
+在 `courses/linear-algebra/` 中运行 `node scripts/validate_data.mjs`。脚本使用 Node.js 内置模块和课程自带的 KaTeX，检查以下内容。
+1. `../../courses.json`、`data/knowledge.json`、`data/questions.json` 均为合法 JSON。
 2. 全部 7 章、24 个知识点 ID 唯一，每个知识点 `examWeight > 0`、`weightReason` 非空、合计精确为 `100.0`（误差 `< 0.01`）。
 3. 每个知识点均包含非空 `glossary`（每项 `term` 和 `explain` 非空），且正文/要点/名词解释中无 Markdown `**...**` 粗体残留。
 4. 全部 432 道题 ID 唯一，均有来源、文件名和题号说明。每题只有一个主考点 `knowledgePointId`，且 `chapterId` 一致。每个知识点的 `relatedQuestionIds` 至少 2 题且反向一致。可选的 `supplementaryQuestionIds` 仅引用其他主考点下的已有题号，单个考点内不得重复。关联列表、专刷和考点优先度合并两组题号，全课进度按题号去重，模考仍按主考点抽题。
@@ -178,3 +178,5 @@
 7. 所有 `visualId` 均属于允许的 6 个可视化 ID 集合：`det-area`, `vector-cross-plane`, `rank-solution-space`, `eigen-invariance`, `quadratic-conic`, `linear-transform-basis`。
 8. 校验所有题干与解析中的 `$` 定界符成对闭合（排除 `\$` 后偶数个），且 `vendor/katex/` 核心静态文件存在。
 9. 全部通过打印清晰统计摘要并退出 `0`，任何异常打印具体错误并以非零码退出。
+
+在同一目录运行 `node --test scripts/test_linear_algebra.mjs`，检查判题、练习筛选、学习进度和模考组卷等逻辑。

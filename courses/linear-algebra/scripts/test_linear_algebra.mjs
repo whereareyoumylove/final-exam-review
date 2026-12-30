@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import {
   correct, normalize, practiceIds, priority, makePaper, freshProgress, readProgress,
   matchesPractice, questionPreview, questionStatus,
-} from '../courses/linear-algebra/study.js';
+} from '../study.js';
 
-const load = name => JSON.parse(readFileSync(new URL(`../courses/linear-algebra/data/${name}.json`, import.meta.url)));
+const load = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url)));
 const { questions } = load('questions');
 const { chapters, examFormat, cheatsheet } = load('knowledge');
 const points = chapters.flatMap(c => c.points);

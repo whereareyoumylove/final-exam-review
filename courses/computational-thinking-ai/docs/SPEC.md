@@ -1,6 +1,7 @@
-# 前端实现与数据接口规范（SPEC.md）
+# 《计算思维与人工智能》前端实现与数据接口规范
 
-> 本文档由 Antigravity 整理，供 **Codex** 直接按规实现前端页面、交互逻辑与校验脚本。所有内容数据均已落盘在 `courses.json` 与 `courses/computational-thinking-ai/data/*.json`，前端不得硬编码题目或知识点文本。
+> 本文档由 Antigravity 整理。请在 [计思课程目录](../) 执行本文的校验命令，最新发布情况见[交接记录](../HANDOFF.md)。
+> 门户信息见仓库根目录的 `courses.json`。课程内容保存在本课的 `data/*.json`，前端不得硬编码题目或知识点文本。
 
 ---
 
@@ -191,8 +192,8 @@
 
 ## 4. 数据校验脚本规范（`scripts/validate_data.mjs`）
 
-用 Node.js 零依赖编写校验脚本，执行 `node scripts/validate_data.mjs` 时必须检查：
-1. `courses.json`、`knowledge.json`、`questions.json` 均为合法 JSON。
+在 `courses/computational-thinking-ai/` 中运行 `node scripts/validate_data.mjs`。脚本仅使用 Node.js 内置模块，检查以下内容。
+1. `../../courses.json`、`data/knowledge.json`、`data/questions.json` 均为合法 JSON。
 2. 所有题目 `id` 唯一、所有知识点 `id` 唯一。
 3. 每个知识点的 `relatedQuestionIds` 至少包含 2 道题，且每个 ID 均存在于 `questions.json`。
 4. **权重校验（V2.1 新增）**：每个知识点必须有 `examWeight`（正数）与非空 `weightReason`，且全课所有知识点的 `examWeight` 之和必须等于 `100`（允许浮点误差 `< 0.01`）。
