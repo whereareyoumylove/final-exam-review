@@ -4,23 +4,28 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `ready_for_review`
-- **Last updated by**: Antigravity
+- **State**: `in_progress`
+- **Last updated by**: Codex
 - **Updated at**: 2026-12-30
 - **Branch**: `feat/course-linear-algebra` (branched from `main`; does not touch `main`).
 
 ## 1. Current State & User Decisions
-- `courses/linear-algebra/` (`代数与几何（线性代数）`) is complete on `feat/course-linear-algebra` with:
-  - **432 real PDF/PPT questions** (100% extracted from all 30 uploaded files; **0 synthetic/AI-invented questions**).
-  - **Line-by-line KP reclassification completed**: All 432 questions audited and 79 previously misclassified items moved to their exact knowledge points across the 7 chapters / 24 KPs (exact `100.0%` exam weight; Ch 2 balanced to `43/38/35/45`, Ch 5 `kp-5-1` restored to `15`, Ch 6 `kp-6-1`/`kp-6-2` at `3/4` real questions).
-  - Offline KaTeX `v0.19.5` (8,777 verified formula segments, 20 local WOFF2 fonts), 6 interactive SVG math visuals (`visuals.js`), 5 study tabs (`刷题` / `模考` / `知识点` / `错题本` / `速查`), official 17-question mock exam (`5 fill_blank + 5 single_choice + 2 multi_choice + 5 short_answer`), portal integration (`courses.json`), and PWA offline cache (`sw.js` at `v2`).
-- **User scope decision**: Only perform items #1 (real PPT questions only, no self-created questions) and #2 (accurate KP reclassification); skip UI/SW modifications #3–#9.
+- The user approved items 1 and 2, then added items 3, 4, 5 and 8. Items 6, 7 and 9 remain out of scope. Do not merge or deploy without explicit approval.
+- The course has 7 chapters, 24 topics, 432 question IDs, 6 SVG visuals, 5 tabs, two original final papers and a randomized 17-question mock. Offline KaTeX is bundled at `v0.19.5`. The service worker remains at `v2`.
+- Antigravity's `e1aff6a` and `aca5871` were the starting point. This pass adjusted 22 primary assignments and added 22 cross-topic references. All IDs, question order, source files, source labels and question types match `aca5871`. No questions were created.
+- Every question has one primary `knowledgePointId` and one matching entry in `relatedQuestionIds`. Optional `supplementaryQuestionIds` are existing IDs for additional subquestions or relevant techniques. Cards, topic drills and priority use `practiceIds()`. Course totals, history and mock selection use the original question IDs.
+- Topic 6.1 has 3 primary questions plus the inertia question `la-f23-011` and two Week 16 orthogonal diagonalization exercises `la-wk-045/046`. Topic 6.2 has 4 primary questions plus the congruence part of `la-f23-017` and the positive definiteness part of `la-top-018`. Each drill has 6 entries. Across both there are 10 distinct questions, including the two method exercises.
+
+### Source checks
+- The 30 PDF attachments include answer keys and incomplete recall papers. The bank cites 21 distinct files directly. The inventory does not establish that every line of every attachment can be recovered.
+- The 44-page review deck has 9 exercises in `la-top-011` through `la-top-019`, on PDF pages 6–7, 12–13, 19, 23, 24–25, 30–31, 32, 37–38 and 39–40 respectively. The linear transformation handout contributes 3 worked exercises and 7 practice questions. The matrix true/false slides contribute 31 items.
+- The 2025 midterm PDF, page 3, question 11 (`la-mid-069`) asks for matrix equality. Entry (3,1) is 0 on the left and 1 on the right, so there is no solution. Lesson 4, question 15 (`la-les-128`) asks for equal ranks and accepts −2. The Lesson 4 solutions, page 5, explicitly document this change.
+- The 2026 recall paper, pages 1–2, has zeros in the bottom-right of options C and D in question 5 (`la-mid-044`). Question 8 (`la-mid-046`) only offers the surviving options A, B and D. The prompt discloses the missing option C.
 
 ## 2. Verification Summary
-- `node --check` passed on all JS/MJS files.
-- `node scripts/validate_linear_algebra.mjs`, `node scripts/validate_data.mjs`, and `node --test scripts/test_linear_algebra.mjs` all exit `0`.
-- Verified desktop (`1280x800`) and mobile (`390x844`) viewports under the `/final-exam-review/` subpath: 0 horizontal overflow, 0 `.katex-error`, related questions strictly above explanation, in-place chapter switching preserves scroll position, all 6 interactive SVG visuals and 17-question mock exam functional, portal progress sync verified.
+- `node --check` passed on all 13 tracked JS/MJS files. `node scripts/validate_linear_algebra.mjs` and `node scripts/validate_data.mjs` exited 0 with 8,770 KaTeX segments and 20 local fonts. All 5 tests in `node --test scripts/test_linear_algebra.mjs` passed, including 100 randomized papers.
+- Invalid supplementary links were rejected in four in-memory validation cases covering unknown IDs, primary overlap, duplicates and malformed data.
+- Playwright with Edge at `1280×800` and `390×844` under `/final-exam-review/` verified the portal, all 24 topic lists, priority view, both 6-question drills, unmastered filtering, shared progress, corrected grading, 17-question exam navigation, offline reload and KaTeX. No page or console errors, horizontal page overflow or KaTeX errors were observed.
 
 ## 3. Next Action
-- If the user uploads additional course PPTs (e.g., Quadratic Forms lecture slides or Week 17 tutorial), extract those real questions into `questions.json` and link them in `knowledge.json`, bump `sw.js` cache version, and rerun `node scripts/validate_linear_algebra.mjs`.
-- Otherwise, merge `feat/course-linear-algebra` into `main` upon explicit user approval.
+- Finish items 3, 4, 5 and 8 on the same branch. Add practice status and plain-text summaries, compact the phone header and progress area, collapse detailed notes and enable difficulty filtering. Preserve topic drill behavior and repeat browser checks.
