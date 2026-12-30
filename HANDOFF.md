@@ -4,7 +4,7 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `in_progress`
+- **State**: `ready_for_review`
 - **Last updated by**: Codex
 - **Updated at**: 2026-12-30
 - **Branch**: `feat/course-linear-algebra` (branched from `main`; does not touch `main`).
@@ -15,6 +15,8 @@
 - Antigravity's `e1aff6a` and `aca5871` were the starting point. This pass adjusted 22 primary assignments and added 22 cross-topic references. All IDs, question order, source files, source labels and question types match `aca5871`. No questions were created.
 - Every question has one primary `knowledgePointId` and one matching entry in `relatedQuestionIds`. Optional `supplementaryQuestionIds` are existing IDs for additional subquestions or relevant techniques. Cards, topic drills and priority use `practiceIds()`. Course totals, history and mock selection use the original question IDs.
 - Topic 6.1 has 3 primary questions plus the inertia question `la-f23-011` and two Week 16 orthogonal diagonalization exercises `la-wk-045/046`. Topic 6.2 has 4 primary questions plus the congruence part of `la-f23-017` and the positive definiteness part of `la-top-018`. Each drill has 6 entries. Across both there are 10 distinct questions, including the two method exercises.
+- Commit `b0ef671` completes items 3, 4, 5 and 8. Related rows show status text and dots, a single-line prompt preview and difficulty stars. Short generic choice stems include a snippet of the first option. All instances of a question update after grading. The hard-only filter selects the 91 three-star questions and intersects with the other filters.
+- On the practice tab at widths up to 600px, the progress strip fits one row and the title scrolls out, leaving the five tabs pinned. Topic exercises, intuition and diagrams remain visible. The native disclosure for detailed notes renders its math on first expansion.
 
 ### Source checks
 - The 30 PDF attachments include answer keys and incomplete recall papers. The bank cites 21 distinct files directly. The inventory does not establish that every line of every attachment can be recovered.
@@ -23,9 +25,10 @@
 - The 2026 recall paper, pages 1–2, has zeros in the bottom-right of options C and D in question 5 (`la-mid-044`). Question 8 (`la-mid-046`) only offers the surviving options A, B and D. The prompt discloses the missing option C.
 
 ## 2. Verification Summary
-- `node --check` passed on all 13 tracked JS/MJS files. `node scripts/validate_linear_algebra.mjs` and `node scripts/validate_data.mjs` exited 0 with 8,770 KaTeX segments and 20 local fonts. All 5 tests in `node --test scripts/test_linear_algebra.mjs` passed, including 100 randomized papers.
+- `node --check` passed on all 13 tracked JS/MJS files. `node scripts/validate_linear_algebra.mjs` and `node scripts/validate_data.mjs` exited 0 with 8,770 KaTeX segments and 20 local fonts. All 7 tests in `node --test scripts/test_linear_algebra.mjs` passed, including 100 randomized papers.
 - Invalid supplementary links were rejected in four in-memory validation cases covering unknown IDs, primary overlap, duplicates and malformed data.
 - Playwright with Edge at `1280×800` and `390×844` under `/final-exam-review/` verified the portal, all 24 topic lists, priority view, both 6-question drills, unmastered filtering, shared progress, corrected grading, 17-question exam navigation, offline reload and KaTeX. No page or console errors, horizontal page overflow or KaTeX errors were observed.
+- Both viewports also passed live status changes, combined difficulty filters, empty-result reset, all 24 note disclosures, offline keyboard reopening and in-place chapter switching. Chapter scroll positions stayed at 353px on desktop and 422px on mobile. The mobile progress strip measured 52px. Additional layout checks covered widths 320, 360, 600, 601, 768, 861 and 1041px.
 
 ## 3. Next Action
-- Finish items 3, 4, 5 and 8 on the same branch. Add practice status and plain-text summaries, compact the phone header and progress area, collapse detailed notes and enable difficulty filtering. Preserve topic drill behavior and repeat browser checks.
+- Await the user's review and explicit approval before merging to `main` or publishing. Add dedicated quadratic form questions only when further source material is available.
