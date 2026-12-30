@@ -162,10 +162,10 @@ function validate(course) {
     ' · 编程题 ' + sections.coding + ' · 综合/AI ' + sections.comprehensive);
   if (course.id === 'computational-thinking-ai') {
     check(chapters.size === 14 && [...chapters].every(id => id >= 1 && id <= 14), 'V3 应包含第 1–14 章');
-    check(excludedChapters.size === 2 && excludedChapters.has(8) && excludedChapters.has(12),
-      'V3 仅第 8、12 章不考');
-    check(points.size === 41 && excludedPointCount === 5, 'V3 应有 41 个知识点，其中必考 36 个');
-    check(questions.size === 507 && examQuestionCount === 490, 'V3.2 应有 507 道题，其中必考 490 道');
+    check(excludedChapters.size === 3 && excludedChapters.has(4) && excludedChapters.has(8) && excludedChapters.has(12),
+      'V3.4 仅第 4、8、12 章不考');
+    check(points.size === 41 && excludedPointCount === 9, 'V3.4 应有 41 个知识点，其中必考 32 个');
+    check(questions.size === 507 && examQuestionCount === 476, 'V3.4 应有 507 道题，其中必考 476 道');
     check(counts.review_bank === 258, '复习题库应有 258 题');
     for (const key of mocks) {
       const paper = bank.questions.filter(q => q.source === key);

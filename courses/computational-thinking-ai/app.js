@@ -648,7 +648,7 @@ function chapterBodyHtml(ch, chWeight, rankMap, totalRanked) {
   return `<div class="chapter-head"><h2>第 ${ch.id} 章　${rich(ch.title)}</h2>${ch.excludedFromExam
       ? '<span class="prio-pill prio-off">不考章节 · 0.0%</span>'
       : `<span class="weight-pill">本章权重 ${pct(chWeight)}</span>`}</div>
-    ${ch.excludedFromExam ? '<p class="caution">本章节对应教材第 8–13 章不考范围，已从默认刷题与优先复习推荐中自动排除（内容保留供随时查阅）。</p>' : ''}
+    ${ch.excludedFromExam ? '<p class="caution">本章节不在本次期末考纲范围内（已按老师 PPT 考纲自动从默认刷题与优先复习推荐中排除，内容保留供随时查阅）。</p>' : ''}
     <p class="goal">${rich(ch.goal)}</p>${ch.points.map(p => pointCard(p, rankMap.get(p.id), totalRanked, false)).join('')}`;
 }
 

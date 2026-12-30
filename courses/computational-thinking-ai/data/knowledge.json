@@ -737,8 +737,8 @@
             "q-4-e1",
             "q-4-e2"
           ],
-          "examWeight": 0.4,
-          "weightReason": "补充考点(DFS/BFS搜索顺序)",
+          "examWeight": 0,
+          "weightReason": "不考（非老师PPT考纲范围，搜索技术不考）",
           "glossary": [
             {
               "term": "深度优先搜索（DFS）",
@@ -827,8 +827,8 @@
             "q-4-e3",
             "q-4-e4"
           ],
-          "examWeight": 0.4,
-          "weightReason": "补充考点(A* f=g+h启发式搜索)",
+          "examWeight": 0,
+          "weightReason": "不考（非老师PPT考纲范围，搜索技术不考）",
           "glossary": [
             {
               "term": "路径代价 g",
@@ -908,8 +908,8 @@
             "q-4-e5",
             "q-4-e6"
           ],
-          "examWeight": 0.3,
-          "weightReason": "补充考点(一阶谓词逻辑)",
+          "examWeight": 0,
+          "weightReason": "不考（非老师PPT考纲范围，搜索技术不考）",
           "glossary": [
             {
               "term": "谓词",
@@ -965,8 +965,8 @@
             "q-4-6",
             "q-4-e7"
           ],
-          "examWeight": 0.3,
-          "weightReason": "补充考点(前向链接推理)",
+          "examWeight": 0,
+          "weightReason": "不考（非老师PPT考纲范围，搜索技术不考）",
           "glossary": [
             {
               "term": "事实",
@@ -986,7 +986,8 @@
             }
           ]
         }
-      ]
+      ],
+      "excludedFromExam": true
     },
     {
       "id": 5,
@@ -2721,7 +2722,7 @@
             "q-rb-p7",
             "q-rb-p8"
           ],
-          "examWeight": 10.5,
+          "examWeight": 11,
           "weightReason": "2025真题12分(编程#1矩阵+选择#15) · 核心最高权",
           "glossary": [
             {
@@ -2967,7 +2968,7 @@
             "q-rb-136",
             "q-rb-140"
           ],
-          "examWeight": 2,
+          "examWeight": 2.2,
           "weightReason": "2025真题2分(选择#14有/无监督) + 模拟ML高频",
           "glossary": [
             {
@@ -3039,7 +3040,7 @@
             "q-rb-137",
             "q-rb-138"
           ],
-          "examWeight": 8.5,
+          "examWeight": 9,
           "weightReason": "2025真题10分(AI综合#1全连接前向传播手算)",
           "glossary": [
             {
@@ -3127,7 +3128,7 @@
             "q-rb-165",
             "q-rb-166"
           ],
-          "examWeight": 2,
+          "examWeight": 2.2,
           "weightReason": "2025真题2分(选择#13 Transformer) + 模拟高频",
           "glossary": [
             {

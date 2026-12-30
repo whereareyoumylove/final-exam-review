@@ -5,14 +5,13 @@
 
 ## Status
 - **State**: `done`
-- **Last updated by**: Antigravity (V3.2 collapsible multi-select source picker, complete 24-question 2025 real exam with missing FAT Q2 restored, boosted 88.0% 2025 exam weights, sw v10)
-- **Updated at**: 2026-12-29
+- **Last updated by**: Antigravity (V3.4 strictly aligned to official classroom PPT syllabus: textbook Ch 1–6, 14–15 + Python 4 chapters; Ch 4, 8, 12 excluded; sw v13)
+- **Updated at**: 2026-12-30
 - **Branch**: `main` (live on GitHub Pages at `https://whereareyoumylove.github.io/final-exam-review/`).
 
-## 0. Latest Release Summary (V3.2 — Multi-Select Source Filter + Full 2025 Real Exam & Boosted Weights)
-- Restored missing 2025 real exam Short Answer #2 (`q-smp-s2`: FAT table 5 pts, mapped to `kp-11-3`) and relabeled `official_sample` as `2025 去年真题（24题·必刷）`: total **507** questions (**490** exam-required, **17** excluded in Ch 8 & Ch 12), **0** missing-option placeholders.
-- Rebalanced `examWeight` across the 36 exam-required KPs so the 17 KPs tested directly on the 2025 real exam carry **88.0%** (lifting `kp-11-3` FAT from `2.5%` → `6.5%` into Top 10 `#6`) and the remaining 19 supplementary exam KPs carry **12.0%** (exact total **100.0%**).
-- Upgraded Quiz `题目来源` filter to a collapsible multi-select checkbox dropdown (`#sourcePicker`, OR-union matching, live deck updates, `全部/清空`, `完成`, outside-click & Escape close), bumped `sw.js` to `v10`, and verified desktop + `390x844` mobile QA (0 errors, 0 overflow).
+## 0. Latest Release Summary (V3.4 — Final Official Syllabus Alignment)
+- Strictly aligned to official exam slide (`第1, 2, 3, 4, 5, 6, 14, 15章 + Python 4章`): Website Ch 4 (`搜索与推理`, 4 KPs, 14 Qs), Ch 8 (`贪心算法`, 2 KPs, 7 Qs), and Ch 12 (`计算机网络`, 3 KPs, 10 Qs) are marked `excludedFromExam: true` (`0.0%`), leaving **32** exam-required KPs summing to exact **100.0%** (**89.4%** on the 17 KPs directly tested on the 2025 real exam + **10.6%** on 15 supplementary exam KPs) and **476** exam-required questions out of **507** total.
+- All 24 questions of the 2025 real exam (including Python Ch 3 OOP & Ch 4 PIL+NumPy) remain required; Quiz includes collapsible multi-select source picker (`#sourcePicker`), `sw.js` at `v13`.
 
 ## 1. Goal & User Requirements (V3: 3 Mock Exams + Detailed KP Explanations & Glossary)
 - **User request**:
