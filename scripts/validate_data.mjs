@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { validateLinearAlgebra } from './validate_linear_algebra.mjs';
 
 const diagrams = new Set([
   'dfs_bfs_tree', 'astar_graph', 'forward_chaining', 'knn_1d', 'kmeans_1d',
@@ -60,6 +61,7 @@ function validateChoices(q) {
 }
 
 function validate(course) {
+  if (course.id === 'linear-algebra') return validateLinearAlgebra();
   const dir = course.path + 'data/';
   const knowledge = read(dir + 'knowledge.json');
   const bank = read(dir + 'questions.json');

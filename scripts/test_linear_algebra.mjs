@@ -1,0 +1,127 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  correct, normalize, practiceIds, priority, makePaper, freshProgress, readProgress,
+  matchesPractice, questionPreview, questionStatus,
+} from '../courses/linear-algebra/study.js';
+
+const load = name => JSON.parse(readFileSync(new URL(`../courses/linear-algebra/data/${name}.json`, import.meta.url)));
+const { questions } = load('questions');
+const { chapters, examFormat, cheatsheet } = load('knowledge');
+const points = chapters.flatMap(c => c.points);
+const byId = new Map(questions.map(q => [q.id,q]));
+
+test('接受全角及带定界符的填空，选择题必须集合相同', () => {
+  assert.equal(normalize(' $ Ａ ，Ｂ；Ｃ $ '),'a,b,c');
+  assert.equal(correct(questions[0],'　＄－１２＄ '),true);
+  for (const q of questions) {
+    assert.equal(correct(q,undefined),false);
+    if (q.type === 'fill_blank') {
+      for (const answer of q.acceptedAnswers) assert.ok(correct(q,answer),q.id);
+    } else if (q.type === 'multi_choice') {
+      assert.ok(correct(q,[...q.answer].reverse()));
+      assert.ok(!correct(q,q.answer.slice(1)));
+      assert.ok(!correct(q,[...q.answer,'Z']));
+    } else if (q.type === 'single_choice') assert.ok(correct(q,q.answer));
+  }
+});
+
+test('原卷的矩阵相等和讲义修订版的秩相等分别判分，回忆卷不补缺失选项', () => {
+  const original = byId.get('la-mid-069');
+  const revision = byId.get('la-les-128');
+  assert.ok(correct(original,'无解'));
+  assert.ok(!correct(original,'-2'));
+  assert.ok(correct(revision,'-2'));
+  assert.ok(!correct(revision,'无解'));
+  const recalled = byId.get('la-mid-046');
+  assert.deepEqual(recalled.options.map(o => o.key),['A','B','D']);
+  assert.ok(correct(recalled,['D']));
+});
+
+test('全库每题只有一个主考点，综合题可跨考点练习并共享进度', () => {
+  const primary = points.flatMap(p => p.relatedQuestionIds);
+  assert.deepEqual(primary.sort(), [...byId.keys()].sort());
+  for (const p of points) {
+    const ids = practiceIds(p);
+    assert.equal(new Set(ids).size,ids.length,p.id);
+    assert.ok(ids.every(id => byId.has(id)),p.id);
+  }
+  assert.equal(byId.get('la-les-006').knowledgePointId,'kp-5-1');
+  assert.equal(byId.get('la-mid-029').knowledgePointId,'kp-1-2');
+  const quadratic = points.filter(p => p.id.startsWith('kp-6-'));
+  const [standard,definite] = quadratic.map(practiceIds);
+  assert.deepEqual([standard.length,definite.length],[6,6]);
+  assert.equal(new Set([...standard,...definite]).size,10);
+  assert.ok(standard.includes('la-wk-045') && standard.includes('la-wk-046'));
+  assert.ok(definite.includes('la-f23-017'));
+  const state = freshProgress();
+  state.mastered.push('la-top-018');
+  for (const p of priority(quadratic,state)) {
+    assert.equal(p.mastered,1);
+    assert.equal(p.score,p.examWeight * (.25 + .75 * (1 - 1/6)));
+  }
+  assert.equal(state.mastered.length,1);
+});
+
+test('关联题预览为单行纯文本，相同的选择题题干可根据选项区分', () => {
+  for (const q of questions) {
+    const preview = questionPreview(q);
+    assert.ok(preview.trim().length,q.id);
+    assert.doesNotMatch(preview,/[\n\r$\\{}&]/,q.id);
+  }
+  const repeated = questions.filter(q => q.prompt === byId.get('la-mid-005').prompt);
+  assert.equal(repeated.length,4);
+  assert.equal(new Set(repeated.map(questionPreview)).size,repeated.length);
+  assert.match(questionPreview(byId.get('la-top-018')),/x₁²/);
+});
+
+test('三星筛选可叠加来源、题型、章节、考点、掌握和错题状态', () => {
+  const state = freshProgress();
+  const pick = (filters,ids) => questions.filter(q => matchesPractice(q,filters,state,ids));
+  const filter = {hardOnly:true};
+  assert.equal(pick({}).length,432);
+  assert.equal(pick(filter).length,91);
+  assert.ok(pick(filter).every(q => q.difficulty === 3));
+  assert.equal(pick({...filter,type:'fill_blank'}).length,0);
+  const scope = {...filter,source:'final_2023',type:'short_answer',chapter:'6'};
+  assert.deepEqual(pick(scope).map(q => q.id),['la-f23-016']);
+  const ids = new Set(practiceIds(points.find(p => p.id === 'kp-6-2')));
+  const id = 'la-f23-017';
+  assert.equal(questionStatus(id,state),'new');
+  state.wrong[id] = 2;
+  assert.equal(questionStatus(id,state),'wrong');
+  assert.deepEqual(pick({...filter,wrongOnly:true},ids).map(q => q.id),[id]);
+  delete state.wrong[id];
+  state.mastered.push(id);
+  assert.equal(questionStatus(id,state),'mastered');
+  assert.ok(!pick({...filter,newOnly:true},ids).some(q => q.id === id));
+  assert.deepEqual(pick({...filter,wrongOnly:true},ids),[]);
+});
+
+test('两套原卷保持题序，智能卷按 5/5/2/5 无放回抽取并覆盖七章', () => {
+  for (const { source } of cheatsheet.examBlueprints) {
+    for (let i=0; i<(source === 'random_17' ? 100 : 1); i++) {
+      const paper = makePaper(source,questions,points,examFormat.breakdown);
+      assert.equal(new Set(paper.map(q => q.id)).size,17);
+      assert.deepEqual(paper.map(q => q.type),examFormat.breakdown.flatMap(b => Array(b.count).fill(b.type)));
+      if (source === 'random_17') assert.equal(new Set(paper.map(q => q.chapterId)).size,7);
+      else assert.deepEqual(paper,questions.filter(q => q.source === source));
+    }
+  }
+});
+
+test('优先度随掌握和错题变化，非法备份不得覆盖进度', () => {
+  const state = freshProgress();
+  const p = points[0];
+  const score = () => priority(points,state).find(item => item.id === p.id).score;
+  assert.equal(score(),p.examWeight);
+  state.wrong[p.relatedQuestionIds[0]] = 3;
+  assert.equal(score(),p.examWeight*1.35);
+  assert.deepEqual(readProgress(state,byId,cheatsheet),state);
+  state.mastered = p.relatedQuestionIds;
+  assert.throws(() => readProgress(state,byId,cheatsheet));
+  state.wrong = {};
+  assert.equal(score(),p.examWeight*.25);
+  assert.throws(() => readProgress({...state,wrong:{absent:1}},byId,cheatsheet));
+});
