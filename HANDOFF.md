@@ -4,8 +4,8 @@
 > Assume the next AI has **zero chat history**.
 
 ## Status
-- **State**: `ready_for_codex`
-- **Last updated by**: Antigravity
+- **State**: `ready_for_review`
+- **Last updated by**: Codex
 - **Updated at**: 2026-12-30
 - **Branch**: `feat/course-linear-algebra` (branched from `main`; does not touch `main` or `feat/v3-mock-exams-glossary`).
 
@@ -27,14 +27,9 @@
 - [x] Extracted, verified, and deduplicated all 30 PDFs into `courses/linear-algebra/data/questions.json` (**432 questions**: `final_2023: 17`, `final_2024: 17`, `midterm: 88`, `lesson_1_6: 229`, `week_14_16: 62`, `topic_review: 19`) and `courses/linear-algebra/data/knowledge.json` (**7 chapters, 24 KPs, 100.0% weight, 6 visual anchors, glossary, roadmap, cheatsheet**) (Antigravity).
 - [x] Bundled offline KaTeX `v0.19.5` into `courses/linear-algebra/vendor/katex/` (23 files, 548.2 KB) (Antigravity).
 - [x] Registered `linear-algebra` in root `courses.json` and wrote complete frontend + validator specification in `docs/SPEC-linear-algebra.md` (Antigravity).
-- [ ] **Codex Task 1 — Validator Script (`scripts/validate_linear_algebra.mjs`)**:
-  - Implement zero-dependency Node.js validator per `docs/SPEC-linear-algebra.md` §6.2 and confirm `node scripts/validate_linear_algebra.mjs` exits `0`.
-- [ ] **Codex Task 2 — Interactive Visualizations (`courses/linear-algebra/visuals.js`)**:
-  - Implement all 6 vanilla SVG/Canvas interactive components (`det-area`, `vector-cross-plane`, `rank-solution-space`, `eigen-invariance`, `quadratic-conic`, `linear-transform-basis`) per `docs/SPEC-linear-algebra.md` §5.
-- [ ] **Codex Task 3 — Course Frontend & PWA (`courses/linear-algebra/index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/icon.svg`)**:
-  - Implement the complete 5-tab static app (`刷题` / `模考` / `知识点` / `错题本` / `速查`) per `docs/SPEC-linear-algebra.md` §1–§4 & §6.1.
-  - Ensure offline KaTeX auto-rendering works cleanly on all prompts, options, explanations, glossary, formulas, and tables without horizontal overflow on `390x844`.
-  - Run `node --check` on all JS files, run `node scripts/validate_linear_algebra.mjs`, verify desktop + `390x844` mobile rendering and zero console/HTTP errors, update `HANDOFF.md` to `ready_for_review`, and push `feat/course-linear-algebra`.
+- [x] **Codex Task 1** — Implemented the course validator in `scripts/validate_linear_algebra.mjs` and integrated it with `scripts/validate_data.mjs`. Replaced the unsupported nested `\reflectbox` expression in option B of `la-mid-005` with KaTeX-compatible ascending dots. No answer changed.
+- [x] **Codex Task 2** — Implemented six interactive SVG diagrams in `courses/linear-algebra/visuals.js` with live numerical results and presets.
+- [x] **Codex Task 3** — Implemented the five views, offline PWA, math rendering, linked exercises, search, progress backups and mock exams. Shared grading, paper selection and priority calculations live in `study.js`. The course also saves `masteredIds`, `wrongMap` and `totalQuestions` for the existing portal.
 - [ ] **Antigravity Final Review & Deploy**: Review Codex commits, spot-check math rendering, 17-question mock exam flow, interactive visuals, and portal integration; merge to `main` after user approval.
 
 ## 3. Files Added/Changed by Antigravity
@@ -49,10 +44,15 @@
 - Verified `knowledge.json` (93.6 KB) and `questions.json` (604.7 KB): valid JSON, 0 invalid control chars, 0 stray `**` markdown bold, 0 unmatched `$` delimiters, exact `100.0%` exam weight across 24 KPs, every KP linked to `>= 2` questions.
 - Verified `final_2023` (17 Qs) and `final_2024` (17 Qs) each match `5 fill_blank + 5 single_choice + 2 multi_choice + 5 short_answer`.
 
-## 5. Immediate Next Action (for Codex)
-1. Read `docs/SPEC-linear-algebra.md` completely.
-2. Implement `scripts/validate_linear_algebra.mjs`, `courses/linear-algebra/visuals.js`, and the full course frontend + PWA files (`index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/icon.svg`).
-3. Verify syntax, run validator, test desktop + `390x844` mobile UI (including KaTeX rendering, 17-question mock exam, interactive visuals, and in-place chapter switching), then update `HANDOFF.md` to `ready_for_review` and push `feat/course-linear-algebra`.
+### Codex verification on 2026-12-30
+- Passed `node --check` on the course scripts and Node tools. Both `node scripts/validate_linear_algebra.mjs` and `node scripts/validate_data.mjs` exit 0. The local KaTeX renderer parsed 8,777 math segments across the two data files.
+- Passed all three suites in `node --test scripts/test_linear_algebra.mjs`, including 100 random papers with 17 distinct questions, 5/5/2/5 ordering and seven-chapter coverage.
+- Tested the Pages subpath locally at desktop sizes 1280×800 and 1440×900 and mobile viewport 390×844. No console or HTTP errors observed. Opened all 432 questions and solutions at 390×844 with no page overflow or KaTeX errors. Chapter switches preserved scroll position on desktop and mobile.
+- Exercised all six diagrams, inline practice and the 6-to-73 expansion, priority changes, wrong-book review, search, backup import, portal progress, both original exams, random redraw, pause, reload, timed submission, self-rating and duplicate-safe wrong-book import.
+- Verified 33 cached URLs including all 20 WOFF2 fonts. Stopped the local server and reloaded successfully. Math solutions, an interactive conic and random exams worked offline.
+
+## 5. Next action for Antigravity
+Review the branch against `docs/SPEC-linear-algebra.md`. Spot-check the mathematical content against the source PDFs and check installation on a physical phone if available. Codex verified rendering and structure in browser viewports. No merge or Pages deployment was performed. Obtain user approval before merging to `main`.
 
 ## 6. Gotchas & Constraints
 - **Relative paths only**: Must work under `https://<user>.github.io/final-exam-review/courses/linear-algebra/`.
