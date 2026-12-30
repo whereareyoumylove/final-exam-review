@@ -19,7 +19,7 @@ function refresh(card, course) {
 }
 
 try {
-  const response = await fetch('./courses.json');
+  const response = await fetch('./courses.json', { cache: 'no-store' });
   if (!response.ok) throw new Error(response.status);
   const { siteTitle, siteSubtitle, courses } = await response.json();
   document.title = document.querySelector('h1').textContent = siteTitle;
