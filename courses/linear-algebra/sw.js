@@ -1,5 +1,5 @@
 const prefix = 'fer-la-' + self.registration.scope + '-';
-const version = prefix + 'v1';
+const version = prefix + 'v2';
 const assets = [
   './', './index.html', './styles.css', './app.js', './study.js', './visuals.js',
   './manifest.webmanifest', './assets/icon.svg', './data/knowledge.json', './data/questions.json',
