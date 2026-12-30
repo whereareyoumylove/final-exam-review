@@ -139,23 +139,16 @@
             "la-les-002",
             "la-les-003",
             "la-les-004",
-            "la-les-006",
             "la-les-007",
             "la-les-008",
             "la-les-018",
             "la-les-019",
-            "la-les-021",
-            "la-les-022",
-            "la-les-023",
-            "la-les-024",
-            "la-les-026",
             "la-les-062",
             "la-les-096",
             "la-les-097",
             "la-les-098",
             "la-les-100",
             "la-les-106",
-            "la-les-108",
             "la-les-109",
             "la-les-159",
             "la-les-173",
@@ -233,17 +226,14 @@
             "la-les-020",
             "la-les-027",
             "la-les-028",
-            "la-les-029",
             "la-les-030",
             "la-les-050",
             "la-les-120",
             "la-les-121",
-            "la-les-124",
             "la-les-160",
             "la-les-163",
             "la-les-172",
-            "la-les-178",
-            "la-les-189"
+            "la-les-178"
           ]
         },
         {
@@ -368,15 +358,11 @@
             "la-mid-048",
             "la-mid-052",
             "la-mid-059",
-            "la-mid-072",
-            "la-mid-082",
             "la-les-032",
             "la-les-033",
             "la-les-034",
             "la-les-035",
             "la-les-038",
-            "la-les-051",
-            "la-les-052",
             "la-les-060",
             "la-les-069",
             "la-les-083",
@@ -395,7 +381,6 @@
             "la-les-107",
             "la-les-113",
             "la-les-114",
-            "la-les-126",
             "la-les-164",
             "la-les-180",
             "la-les-194",
@@ -455,6 +440,12 @@
             "la-mid-080",
             "la-mid-085",
             "la-mid-086",
+            "la-les-021",
+            "la-les-022",
+            "la-les-023",
+            "la-les-024",
+            "la-les-026",
+            "la-les-029",
             "la-les-041",
             "la-les-042",
             "la-les-043",
@@ -472,6 +463,7 @@
             "la-les-101",
             "la-les-102",
             "la-les-103",
+            "la-les-108",
             "la-les-112",
             "la-les-115",
             "la-les-122",
@@ -559,8 +551,7 @@
             "la-les-174",
             "la-les-181",
             "la-les-196",
-            "la-les-202",
-            "la-les-227"
+            "la-les-202"
           ]
         },
         {
@@ -612,6 +603,7 @@
           "relatedQuestionIds": [
             "la-f23-007",
             "la-f24-010",
+            "la-wk-034",
             "la-top-012",
             "la-mid-004",
             "la-mid-006",
@@ -637,8 +629,6 @@
             "la-les-066",
             "la-les-067",
             "la-les-068",
-            "la-les-078",
-            "la-les-080",
             "la-les-081",
             "la-les-082",
             "la-les-110",
@@ -945,7 +935,6 @@
             "la-les-155",
             "la-les-156",
             "la-les-157",
-            "la-les-158",
             "la-les-199"
           ]
         }
@@ -1011,6 +1000,7 @@
             "la-les-214",
             "la-les-218",
             "la-les-219",
+            "la-les-220",
             "la-les-222",
             "la-les-223",
             "la-les-224",
@@ -1065,7 +1055,6 @@
             "la-les-215",
             "la-les-216",
             "la-les-217",
-            "la-les-220",
             "la-les-221"
           ]
         },
@@ -1126,7 +1115,6 @@
             "la-wk-021",
             "la-wk-029",
             "la-wk-033",
-            "la-wk-034",
             "la-wk-035",
             "la-wk-036",
             "la-mid-042",
@@ -1259,7 +1247,8 @@
             "la-wk-059",
             "la-wk-060",
             "la-wk-062",
-            "la-top-017"
+            "la-top-017",
+            "la-les-006"
           ]
         },
         {
@@ -1404,7 +1393,14 @@
             "la-wk-058",
             "la-mid-057",
             "la-mid-070",
-            "la-les-079"
+            "la-mid-072",
+            "la-mid-082",
+            "la-les-078",
+            "la-les-079",
+            "la-les-080",
+            "la-les-124",
+            "la-les-126",
+            "la-les-189"
           ]
         }
       ]
@@ -1635,7 +1631,9 @@
             "la-wk-024",
             "la-wk-025",
             "la-wk-026",
-            "la-wk-027"
+            "la-wk-027",
+            "la-les-051",
+            "la-les-052"
           ]
         },
         {
@@ -1690,7 +1688,9 @@
             "la-top-007",
             "la-top-008",
             "la-top-009",
-            "la-top-010"
+            "la-top-010",
+            "la-les-158",
+            "la-les-227"
           ]
         }
       ]

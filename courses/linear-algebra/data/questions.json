@@ -315,7 +315,7 @@
       "difficulty": 3,
       "tags": [
         "二次型",
-        "正定矩阵"
+        "惯性指数、规范形与合同"
       ],
       "prompt": "下列叙述错误的是（  ）。",
       "answer": [
@@ -472,7 +472,7 @@
       "difficulty": 3,
       "tags": [
         "特征值与相似对角化",
-        "秩1矩阵的相似对角化证明"
+        "秩一矩阵的对角化与合同辨析"
       ],
       "prompt": "设 $A = \\alpha\\beta^{\\mathrm{T}}$，其中 $\\alpha, \\beta$ 是两个非正交的 $3$ 维实列向量。判断下面陈述是否正确，并写出判断结论。若认为正确，请给予证明；若认为错误，请举出反例，并给予说明。\n(1) 矩阵 $A$ 可相似对角化；\n(2) 矩阵 $A$ 都与 $\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$ 合同。",
       "answer": "(1) 正确；(2) 错误",
@@ -679,8 +679,8 @@
       "sourceLabel": "2024期末卷 · 单选#3",
       "difficulty": 2,
       "tags": [
-        "特征值与相似对角化",
-        "矩阵相似"
+        "二次型",
+        "相似与合同辨析"
       ],
       "prompt": "设矩阵 $A = \\begin{pmatrix} -1 & 0 & -1 \\\\ 0 & -2 & 0 \\\\ 3 & 0 & 3 \\end{pmatrix}$，$B = \\begin{pmatrix} -2 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 1 & 1 \\end{pmatrix}$，则下列叙述正确的是（  ）。",
       "answer": "B",
@@ -873,7 +873,7 @@
       "difficulty": 3,
       "tags": [
         "线性空间与线性变换",
-        "施密特正交化求规范正交基"
+        "规范正交基与过渡矩阵"
       ],
       "prompt": "设 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$，$\\alpha_2 = \\begin{pmatrix} 2 \\\\ 1 \\\\ -2 \\end{pmatrix}$ 为 $2$ 维向量空间 $V$ 的基。\n(1) 设 $\\gamma_1 = \\frac{\\alpha_1}{|\\alpha_1|}$，求一个向量 $\\gamma_2$，使得 $\\gamma_1, \\gamma_2$ 为 $V$ 的一个规范正交基；\n(2) 求基 $\\alpha_1, \\alpha_2$ 到 (1) 中求出的基 $\\gamma_1, \\gamma_2$ 的过渡矩阵。",
       "answer": "(1) $\\gamma_2 = \\begin{pmatrix} \\frac{1}{\\sqrt{3}} \\\\ -\\frac{1}{\\sqrt{3}} \\\\ -\\frac{1}{\\sqrt{3}} \\end{pmatrix}$（或取负号）；(2) $P = \\begin{pmatrix} \\frac{1}{\\sqrt{6}} & -\\frac{1}{\\sqrt{3}} \\\\ 0 & \\frac{1}{\\sqrt{3}} \\end{pmatrix}$（对应取负号时第二列变号）",
@@ -929,7 +929,7 @@
       "difficulty": 3,
       "tags": [
         "二次型",
-        "实对称矩阵特征值求解"
+        "二次型的特征值与正交变换"
       ],
       "prompt": "设 $f = X^{\\mathrm{T}}AX$ 为 $3$ 元实二次型，若 $A$ 的各行元素之和为 $2$，$\\operatorname{tr}(A) = 8$，且线性方程组 $(E - A)X = 0$ 有非零解 $(1, 0, -1)^{\\mathrm{T}}$。\n(1) 求 $A$ 的所有特征值；\n(2) 求正交线性变换 $X = PY$，将 $f$ 化为标准形；\n(3) 求矩阵 $A$。",
       "answer": "(1) $1, 2, 5$；(2) $X = PY$，其中 $P = \\begin{pmatrix} \\frac{1}{\\sqrt{3}} & \\frac{1}{\\sqrt{2}} & \\frac{1}{\\sqrt{6}} \\\\ \\frac{1}{\\sqrt{3}} & 0 & -\\frac{2}{\\sqrt{6}} \\\\ \\frac{1}{\\sqrt{3}} & -\\frac{1}{\\sqrt{2}} & \\frac{1}{\\sqrt{6}} \\end{pmatrix}$，标准形 $f = 2y_1^2 + y_2^2 + 5y_3^2$；(3) $A = \\begin{pmatrix} 2 & -1 & 1 \\\\ -1 & 4 & -1 \\\\ 1 & -1 & 2 \\end{pmatrix}$",
@@ -2513,7 +2513,7 @@
       "difficulty": 2,
       "tags": [
         "特征值与相似对角化",
-        "利用 AB"
+        "利用 BA 求 AB 的特征多项式与秩"
       ],
       "prompt": "设 $A=\\begin{pmatrix}1 & 0 \\\\ 0 & 1 \\\\ 1 & 1 \\\\ 1 & -1\\end{pmatrix}$，$B=\\begin{pmatrix}1 & 2 & 1 & 0 \\\\ 0 & 1 & 2 & 1\\end{pmatrix}$，求：(1) $|\\lambda E-AB|$；(2) $R(AB)$。",
       "answer": "(1) $|\\lambda E-AB|=\\lambda^2(\\lambda-5)(\\lambda+1)$；(2) $R(AB)=2$。",
@@ -2921,8 +2921,8 @@
     },
     {
       "id": "la-mid-072",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-1",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -2930,7 +2930,7 @@
       "sourceLabel": "25秋代几期中 · 填空#14",
       "difficulty": 2,
       "tags": [
-        "矩阵",
+        "特征值与相似对角化",
         "秩1矩阵分解求高次幂"
       ],
       "prompt": "设矩阵 $A=\\begin{pmatrix}1 & 2 & 1 & 2 \\\\ -1 & -2 & -1 & -2 \\\\ 1 & 2 & 1 & 2 \\\\ -1 & -2 & -1 & -2\\end{pmatrix}$，则 $A^{10}=$ ______。",
@@ -3145,8 +3145,8 @@
     },
     {
       "id": "la-mid-082",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-1",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -3154,7 +3154,7 @@
       "sourceLabel": "24秋线代D期中 · 填空#9",
       "difficulty": 2,
       "tags": [
-        "矩阵",
+        "特征值与相似对角化",
         "秩1矩阵的n次幂"
       ],
       "prompt": "设矩阵 $C=\\begin{pmatrix}1 & 2 & 3 \\\\ 1 & 2 & 3 \\\\ 1 & 2 & 3\\end{pmatrix}$，则 $C^n=$ ______。",
@@ -3476,8 +3476,8 @@
     },
     {
       "id": "la-les-006",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -3485,8 +3485,8 @@
       "sourceLabel": "课1行列式 · 题6",
       "difficulty": 3,
       "tags": [
-        "行列式",
-        "特征多项式"
+        "特征值与相似对角化",
+        "特征多项式的根与矩阵的迹"
       ],
       "prompt": "设 $A=(a_{ij})$ 为三阶矩阵，证明 $|xE-A|$ 的三个根之和等于 $a_{11}+a_{22}+a_{33}$。",
       "answer": "利用 $|xE-A|$ 的 $x^2$ 项系数与韦达定理即可得证",
@@ -3795,8 +3795,8 @@
     },
     {
       "id": "la-les-021",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -3804,7 +3804,7 @@
       "sourceLabel": "课1行列式 · 题21",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "矩阵",
         "伴随矩阵行列式计算"
       ],
       "prompt": "设 $$A = \\begin{pmatrix} 1 & 2 & -1 \\\\ 0 & 3 & 5 \\\\ 2 & 4 & 2 \\end{pmatrix},$$ $A^*$ 是 $A$ 的伴随矩阵，则 $\\left|\\frac{1}{2}A^*\\right| =$____。",
@@ -3817,8 +3817,8 @@
     },
     {
       "id": "la-les-022",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -3826,7 +3826,7 @@
       "sourceLabel": "课1行列式 · 题22",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "矩阵",
         "伴随矩阵"
       ],
       "prompt": "设 $A$ 是三阶矩阵，$A^*$ 是 $A$ 的伴随矩阵，若 $|A| = 4$，则 $\\left|A^* - \\left(\\frac{1}{2}A\\right)^{-1}\\right| =$____。",
@@ -3839,8 +3839,8 @@
     },
     {
       "id": "la-les-023",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -3848,7 +3848,7 @@
       "sourceLabel": "课1行列式 · 题23",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "矩阵",
         "伴随矩阵"
       ],
       "prompt": "设 $A^*, A^{-1}$ 分别是 $n$ 阶矩阵 $A$ 的伴随矩阵和逆矩阵，则 $|A^* A^{-1}| =$",
@@ -3876,8 +3876,8 @@
     },
     {
       "id": "la-les-024",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -3885,7 +3885,7 @@
       "sourceLabel": "课1行列式 · 题24",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "矩阵",
         "伴随矩阵数乘的行列式"
       ],
       "prompt": "设 $A$ 是 $n(n>1)$ 阶矩阵，$A^*$ 是 $A$ 的伴随矩阵，若已知 $A$ 的行列式 $|A|=2$，则 $|3A^*| =$",
@@ -3950,8 +3950,8 @@
     },
     {
       "id": "la-les-026",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -3959,7 +3959,8 @@
       "sourceLabel": "课1行列式 · 题26",
       "difficulty": 1,
       "tags": [
-        "行列式"
+        "矩阵",
+        "伴随矩阵与转置矩阵相等"
       ],
       "prompt": "设矩阵 $A$ 为三阶矩阵，且满足 $A^* = A^T$。若 $a_{21} = a_{22} = a_{23} < 0$，则 $a_{22}$ 为：",
       "answer": "B",
@@ -4047,8 +4048,8 @@
     },
     {
       "id": "la-les-029",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -4056,7 +4057,7 @@
       "sourceLabel": "课1行列式 · 题29",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "矩阵",
         "逆矩阵的余子式"
       ],
       "prompt": "设 $$A = \\begin{pmatrix} 1 & 2 & 2 \\\\ 2 & 1 & -2 \\\\ 2 & -2 & 1 \\end{pmatrix},$$ 则逆矩阵 $A^{-1}$ 的第三行各元素的余子式之和为 $M_{31} + M_{32} + M_{33} =$____。",
@@ -4577,8 +4578,8 @@
     },
     {
       "id": "la-les-051",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-1",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -4586,7 +4587,7 @@
       "sourceLabel": "课2矩阵上 · 题20",
       "difficulty": 3,
       "tags": [
-        "矩阵",
+        "线性空间与线性变换",
         "奇数阶正交矩阵行列式性质"
       ],
       "prompt": "设 $A$ 为 $n$ 阶方阵，$n$ 为奇数，且 $A^T A = E$，$|A| = 1$。证明 $|E - A| = 0$。",
@@ -4596,8 +4597,8 @@
     },
     {
       "id": "la-les-052",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-1",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -4605,7 +4606,7 @@
       "sourceLabel": "课2矩阵上 · 题21",
       "difficulty": 2,
       "tags": [
-        "矩阵",
+        "线性空间与线性变换",
         "行列式为负的正交矩阵性质"
       ],
       "prompt": "设 $A$ 为 $n$ 阶方阵，$AA^T = E$，$|A| < 0$。求 $|A + E|$。",
@@ -5156,8 +5157,8 @@
     },
     {
       "id": "la-les-078",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -5165,7 +5166,8 @@
       "sourceLabel": "课3矩阵下 · 题20",
       "difficulty": 3,
       "tags": [
-        "矩阵"
+        "特征值与相似对角化",
+        "秩不超过一的矩阵分解"
       ],
       "prompt": "设 $A$ 为 $n$ 阶方阵。证明：$r(A) \\le 1$ 的充要条件是存在两个 $n \\times 1$ 矩阵 $U, V$，使 $A = U V^T$。",
       "answer": "充分性由列均成比例即得；必要性分 $A=0$ 与 $r(A)=1$ 取非零列构造 $U,V$",
@@ -5183,7 +5185,7 @@
       "sourceLabel": "课3矩阵下 · 题21",
       "difficulty": 2,
       "tags": [
-        "矩阵",
+        "特征值与相似对角化",
         "秩一矩阵的特征多项式计算"
       ],
       "prompt": "设 $A$ 为 $n$ 阶方阵，$r(A) = 1$，$\\mathrm{tr}(A) = 2$，其中 $\\mathrm{tr}(A) = \\sum_{i=1}^n a_{ii}$ 为主对角线元素之和。求 $|\\lambda E - A|$，$\\lambda \\in \\mathbb{R}$。",
@@ -5193,8 +5195,8 @@
     },
     {
       "id": "la-les-080",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -5202,7 +5204,7 @@
       "sourceLabel": "课3矩阵下 · 可选思考题1",
       "difficulty": 3,
       "tags": [
-        "矩阵",
+        "特征值与相似对角化",
         "秩一矩阵的行列式"
       ],
       "prompt": "（可选思考题：秩一结构与参数讨论）设 $A$ 为 $n$ 阶方阵，$r(A) = 1$，$\\mathrm{tr}(A) = 2$，$t \\in \\mathbb{R}$。求 $|E + tA|$、$r(E + tA)$，以及可逆时的 $(E + tA)^{-1}$。",
@@ -5975,8 +5977,8 @@
     },
     {
       "id": "la-les-108",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5984,7 +5986,7 @@
       "sourceLabel": "基础习题课 · 判断26",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "矩阵",
         "伴随矩阵的行列式公式"
       ],
       "prompt": "判断正误：若 $n$ 阶方阵 $A$ 的行列式 $|A| = 2$，则 $|A^*| = 2^{n-1}$。",
@@ -6463,8 +6465,8 @@
     },
     {
       "id": "la-les-124",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -6472,7 +6474,7 @@
       "sourceLabel": "课4几何向量 · 题11",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "特征值与相似对角化",
         "秩一结构"
       ],
       "prompt": "设列向量 $\\alpha = (1, 2, 4)^T$，求 $|\\alpha \\alpha^T - E_3|$。",
@@ -6509,8 +6511,8 @@
     },
     {
       "id": "la-les-126",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-1",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -6518,7 +6520,7 @@
       "sourceLabel": "课4几何向量 · 题13",
       "difficulty": 1,
       "tags": [
-        "矩阵",
+        "特征值与相似对角化",
         "秩一矩阵的幂"
       ],
       "prompt": "设 $$A = \\begin{pmatrix} 1 & 2 & 1 & 2 \\\\ -1 & -2 & -1 & -2 \\\\ 1 & 2 & 1 & 2 \\\\ -1 & -2 & -1 & -2 \\end{pmatrix}.$$ 求 $A^{10}$。",
@@ -7234,8 +7236,8 @@
     },
     {
       "id": "la-les-158",
-      "chapterId": 3,
-      "knowledgePointId": "kp-3-4",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -7243,7 +7245,7 @@
       "sourceLabel": "课4几何向量 · 可选思考题",
       "difficulty": 3,
       "tags": [
-        "几何向量与空间解析几何",
+        "线性空间与线性变换",
         "镜面反射矩阵"
       ],
       "prompt": "设 $\\boldsymbol{n}_1, \\boldsymbol{n}_2 \\in \\mathbb{R}^3$ 为单位列向量，过原点的平面 $\\Pi_i$ 以 $\\boldsymbol{n}_i$ 为法向量。记 $R_i = E_3 - 2\\boldsymbol{n}_i \\boldsymbol{n}_i^T\\ (i = 1, 2)$。（1）说明 $R_i \\boldsymbol{x}$ 是 $\\boldsymbol{x}$ 关于平面 $\\Pi_i$ 的镜面反射，并证明 $R_i^2 = E_3, R_i^T R_i = E_3$；（2）求 $R_1 R_2 = R_2 R_1$ 的充要条件；（3）当 $\\boldsymbol{n}_1 \\perp \\boldsymbol{n}_2$ 时，记 $\\boldsymbol{w} = \\boldsymbol{n}_1 \\times \\boldsymbol{n}_2$，证明 $R_1 R_2 = 2\\boldsymbol{w}\\boldsymbol{w}^T - E_3$，并说明它为什么表示绕两平面交线旋转 $180^\\circ$。",
@@ -8098,8 +8100,8 @@
     },
     {
       "id": "la-les-189",
-      "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -8107,7 +8109,7 @@
       "sourceLabel": "课5期中复习 · 题31",
       "difficulty": 1,
       "tags": [
-        "行列式",
+        "特征值与相似对角化",
         "四阶秩一结构行列式"
       ],
       "prompt": "设列矩阵 $\\alpha = (1, 3, 2, 1)^T$，求 $|\\alpha \\alpha^T - E_4|$。",
@@ -8937,7 +8939,7 @@
     {
       "id": "la-les-220",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-2",
+      "knowledgePointId": "kp-4-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -9103,8 +9105,8 @@
     },
     {
       "id": "la-les-227",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-3",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -9112,8 +9114,8 @@
       "sourceLabel": "课6n维向量 · 题24",
       "difficulty": 2,
       "tags": [
-        "矩阵",
-        "矩阵乘积表示"
+        "线性空间与线性变换",
+        "新基下的矩阵表示"
       ],
       "prompt": "设 $A$ 为三阶矩阵，$X$ 为三维列向量，$X, AX, A^2 X$ 线性无关，且 $A^3 X = 3AX - 2A^2 X$。令 $P = (X, AX, A^2 X)$，求 $P^{-1} A P$。",
       "answer": "$\\begin{pmatrix} 0 & 0 & 0 \\\\ 1 & 0 & 3 \\\\ 0 & 1 & -2 \\end{pmatrix}$",
@@ -9961,8 +9963,8 @@
     },
     {
       "id": "la-wk-034",
-      "chapterId": 4,
-      "knowledgePointId": "kp-4-3",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-4",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -9970,8 +9972,8 @@
       "sourceLabel": "第15周习题课 · 题13",
       "difficulty": 3,
       "tags": [
-        "n维向量与线性方程组",
-        "左乘列满秩阵"
+        "矩阵",
+        "满秩矩阵相乘时的秩不变性"
       ],
       "prompt": "若 $G$ 为列满秩矩阵，$H$ 为行满秩矩阵，试证明：$R(A)=R(GA)=R(AH)$。",
       "answer": "证毕（先证 $AX=0$ 与 $GAX=0$ 同解得 $R(A)=R(GA)$，再取转置得 $R(A)=R(AH)$）。",
@@ -10178,7 +10180,8 @@
       "sourceLabel": "第16周习题课 · 例7(1)",
       "difficulty": 2,
       "tags": [
-        "特征值与相似对角化"
+        "特征值与相似对角化",
+        "实对称矩阵的正交对角化"
       ],
       "prompt": "求一个正交相似变换矩阵 $Q$，将实对称矩阵 $A=\\begin{pmatrix} 2 & -2 & 0 \\\\ -2 & 1 & -2 \\\\ 0 & -2 & 0 \\end{pmatrix}$ 化为对角阵。",
       "answer": "$Q=\\frac{1}{3}\\begin{pmatrix} 1 & -2 & 2 \\\\ 2 & -1 & -2 \\\\ 2 & 2 & 1 \\end{pmatrix}$，此时 $Q^TAQ=\\begin{pmatrix} -2 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 4 \\end{pmatrix}$。",
@@ -10196,7 +10199,8 @@
       "sourceLabel": "第16周习题课 · 例7(2)",
       "difficulty": 2,
       "tags": [
-        "特征值与相似对角化"
+        "特征值与相似对角化",
+        "重特征值与正交对角化"
       ],
       "prompt": "求一个正交相似变换矩阵 $Q$，将实对称矩阵 $A=\\begin{pmatrix} 2 & 2 & -2 \\\\ 2 & 5 & -4 \\\\ -2 & -4 & 5 \\end{pmatrix}$ 化为对角阵。",
       "answer": "$Q=\\begin{pmatrix} -\\frac{2}{\\sqrt{5}} & \\frac{2}{3\\sqrt{5}} & \\frac{1}{3} \\\\ \\frac{1}{\\sqrt{5}} & \\frac{4}{3\\sqrt{5}} & \\frac{2}{3} \\\\ 0 & \\frac{5}{3\\sqrt{5}} & -\\frac{2}{3} \\end{pmatrix}$，此时 $Q^TAQ=\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 10 \\end{pmatrix}$。",
@@ -10488,7 +10492,7 @@
       "difficulty": 3,
       "tags": [
         "特征值与相似对角化",
-        "由特征值"
+        "由特征值与特征向量求实对称矩阵及其幂"
       ],
       "prompt": "设四阶实对称矩阵 $A$ 的特征值为 $-1,-1,1,1$，向量 $\\xi_1=(1,1,0,2)^T$，$\\xi_2=(1,-1,2,0)^T$ 是 $A$ 的属于特征值 $-1$ 的特征向量，求 $A$ 及 $A^{2n}$。",
       "answer": "$A=\\frac{1}{3}\\begin{pmatrix} 1 & 0 & -2 & -2 \\\\ 0 & 1 & 2 & -2 \\\\ -2 & 2 & -1 & 0 \\\\ -2 & -2 & 0 & -1 \\end{pmatrix}$，$A^{2n}=E$。",
@@ -10749,7 +10753,8 @@
       "sourceLabel": "线性变换专题 · 习题5",
       "difficulty": 2,
       "tags": [
-        "线性空间与线性变换"
+        "线性空间与线性变换",
+        "基变换与线性变换的矩阵表示"
       ],
       "prompt": "设线性变换 $\\mathscr{A}$ 在基 $\\alpha_1=(1,-1)^T,\\ \\alpha_2=(1,1)^T$ 下的矩阵为 $\\begin{pmatrix} 2 & 3 \\\\ 0 & 1 \\end{pmatrix}$，求 $\\mathscr{A}$ 在基 $\\beta_1=(2,0)^T,\\ \\beta_2=(-1,1)^T$ 下的矩阵。",
       "answer": "$B = \\begin{pmatrix} 1 & 0 \\\\ -4 & 2 \\end{pmatrix}$",
@@ -10786,7 +10791,8 @@
       "sourceLabel": "线性变换专题 · 习题7",
       "difficulty": 2,
       "tags": [
-        "线性空间与线性变换"
+        "线性空间与线性变换",
+        "由基向量的像求另一组基下的矩阵"
       ],
       "prompt": "设 $\\mathscr{A}$ 是 2 维线性空间 $V_2$ 中的线性变换，$\\varepsilon_1,\\varepsilon_2$ 和 $\\alpha_1,\\alpha_2$ 是 $V_2$ 的两个基，且满足 $\\alpha_1=\\varepsilon_2,\\ \\alpha_2=\\varepsilon_1+\\varepsilon_2,\\ \\mathscr{A}(\\alpha_1)=2\\alpha_2,\\ \\mathscr{A}(\\alpha_2)=\\alpha_1-\\alpha_2$，求 $\\mathscr{A}$ 在 $\\varepsilon_1,\\varepsilon_2$ 下的矩阵 $A$。",
       "answer": "$A = \\begin{pmatrix} -3 & 2 \\\\ -2 & 2 \\end{pmatrix}$",
@@ -10944,7 +10950,7 @@
       "difficulty": 2,
       "tags": [
         "二次型",
-        "配方法化二次型为标准形"
+        "配方法化标准形与正定性判定"
       ],
       "prompt": "设二次型 $f(x_1, x_2, x_3) = x_1^2 + 2x_2^2 + 3x_3^2 + 2x_1 x_2$。\n(1) 用配方法将其化为标准形，并写出所用可逆线性变换；\n(2) 判定 $f$ 是否为正定二次型。",
       "answer": "(1) 标准形 $f = y_1^2 + y_2^2 + 3y_3^2$，可逆线性变换为 $x_1 = y_1 - y_2,\\ x_2 = y_2,\\ x_3 = y_3$；(2) 是正定二次型。",
