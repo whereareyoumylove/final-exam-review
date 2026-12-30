@@ -1,9 +1,13 @@
 import { mountVisual } from './visuals.js';
-import { storageKey, correct, practiceIds, priority, makePaper, today, freshProgress, readProgress } from './study.js';
+import {
+  storageKey, correct, practiceIds, priority, makePaper, today, freshProgress, readProgress,
+  matchesPractice, questionPreview, questionStatus,
+} from './study.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const view = $('#view'), pager = $('#pager'), dialog = $('dialog'), hero = $('#progress');
 const paths = {
+  star: 'm12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z',
   back: 'M19 12H5m6-6-6 6 6 6', left: 'm15 6-6 6 6 6', right: 'm9 6 6 6-6 6',
   practice: 'm14 5 5 5M4 20l5-1L21 7l-5-5L4 14zM13 20h8',
   exam: 'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4',
@@ -42,13 +46,15 @@ function fill(el, html) {
 const btn = (act,label,value='',cls='',attrs='') =>
   `<button type="button" data-act="${act}" data-value="${esc(value)}" class="${cls}" ${attrs}>${label}</button>`;
 const tabs = { practice: '刷题', exam: '模考', book: '知识点', wrong: '错题本', quick: '速查' };
+const shortTypes = { fill_blank:'填空', single_choice:'单选', multi_choice:'不定项', short_answer:'大题' };
 const sources = { final_2023:'2023 期末原卷', final_2024:'2024 期末原卷', midterm:'历年期中真题',
   week_14_16:'14–16 周习题课', lesson_1_6:'课 1–6 习题', topic_review:'专题讲义' };
 let course, questions, byId, points, pointById, types, sheet, progress = freshProgress();
 let tab = 'practice', chapter = 1, ranked = false, wrongChapter = '', noticeTimer;
 let exam = null, untimed = false;
 const attempts = new Map();
-const filters = { chapter:'', source:'', type:'', newOnly:false, shuffled:false, point:'', wrongOnly:false };
+const defaultFilters = { chapter:'', source:'', type:'', newOnly:false, hardOnly:false, shuffled:false, point:'', wrongOnly:false };
+const filters = { ...defaultFilters };
 let queue = [], index = 0;
 
 function notify(message) {
@@ -107,10 +113,10 @@ function updateProgress() {
   if (!hero.children.length) hero.innerHTML = `${wireframe()}<div class="mastery"></div>
     <div class="today"></div>${btn('tab',icon('wrong')+'<span></span>'+icon('right'),'wrong','wrong-link')}`;
   const count = progress.mastered.length;
-  $('.mastery').innerHTML = `<div>掌握进度 <b>${+(count*100/questions.length).toFixed(1)}%</b>
-    <span>${count} / ${questions.length} 题</span></div>
+  $('.mastery').innerHTML = `<div><span class="mastery-label">掌握<span>进度</span></span> <b>${+(count*100/questions.length).toFixed(1)}%</b>
+    <span class="mastery-count">${count} / ${questions.length} 题</span></div>
     <progress max="${questions.length}" value="${count}" aria-label="掌握进度"></progress>`;
-  $('.today').innerHTML = `${icon('calendar')} 今日刷题 <b>${progress.daily.date === today() ? progress.daily.count : 0}</b> 题`;
+  $('.today').innerHTML = `${icon('calendar')}<span>今日<span>刷题</span></span> <b>${progress.daily.date === today() ? progress.daily.count : 0}</b> 题`;
   $('.wrong-link span').textContent = `错题本 ${Object.keys(progress.wrong).length}`;
 }
 
@@ -171,13 +177,18 @@ function responseField(q, response, reveal, testing) {
     value="${esc(response)}" ${reveal ? 'readonly' : ''}>`;
 }
 
+function difficulty(q) {
+  const label = `难度 ${q.difficulty} 星 · ${['基础','进阶','难题'][q.difficulty-1]}`;
+  return `<span class="difficulty level-${q.difficulty}" role="img" aria-label="${label}" title="${label}">${icon('star').repeat(3)}</span>`;
+}
+
 function exercise(q, a = {}, testing = false) {
   const { response, revealed, ok } = a;
   const graded = ok !== undefined;
   const feedback = graded ? `<strong class="${ok ? 'ok' : 'bad'}" role="status">${icon(ok?'check':'close')}${ok ? '已掌握' : '已记入错题本'}</strong>` : '';
   const evaluate = isBig(q) || q.type === 'fill_blank';
   return `<div class="exercise" data-id="${q.id}">
-    <div class="meta"><span class="badge">${types[q.type]}</span><span>${esc(q.sourceLabel)}</span>
+    <div class="meta"><span class="badge">${types[q.type]}</span>${difficulty(q)}<span class="source">${esc(q.sourceLabel)}</span>
     ${testing ? '' : btn('point',icon('book')+esc(chapterName(q)),q.knowledgePointId,'link')}</div>
     <div class="prompt">${rich(q.prompt)}</div>
     ${isMulti(q) ? '<p class="hint">可选一项或多项，全部选对才得分。</p>' : ''}
@@ -218,7 +229,12 @@ function actOnExercise(el, action, value) {
       a.revealed = true;
       save();
       updateProgress();
-      if (tab === 'book') refreshPriorities();
+      if (tab === 'book') {
+        for (const status of view.querySelectorAll(`[data-question="${q.id}"] .question-state`)) {
+          status.outerHTML = statusLabel(q);
+        }
+        refreshPriorities();
+      }
     }
     if (action === 'reveal') a.revealed = true;
     attempts.set(q.id,a);
@@ -234,13 +250,9 @@ function actOnExercise(el, action, value) {
 }
 
 function rebuild(reset = false, overrides = {}) {
-  if (reset) Object.assign(filters, {chapter:'',source:'',type:'',newOnly:false,shuffled:false,point:'',wrongOnly:false}, overrides);
+  if (reset) Object.assign(filters,defaultFilters,overrides);
   const ids = filters.point && new Set(practiceIds(pointById.get(filters.point)));
-  queue = questions.filter(q =>
-    (!filters.chapter || q.chapterId === +filters.chapter) &&
-    (!filters.source || q.source === filters.source) && (!filters.type || q.type === filters.type) &&
-    (!ids || ids.has(q.id)) &&
-    (!filters.newOnly || !progress.mastered.includes(q.id)) && (!filters.wrongOnly || progress.wrong[q.id]));
+  queue = questions.filter(q => matchesPractice(q,filters,progress,ids));
   if (filters.shuffled) {
     for (let i=queue.length-1; i>0; i--) {
       const j = Math.floor(Math.random()*(i+1));
@@ -267,6 +279,7 @@ function practicePage() {
         ${select('source','全部来源',sourceLabels,filters.source)}
         ${select('type','全部题型',types,filters.type)}
         <label><input type="checkbox" data-filter="newOnly" ${filters.newOnly?'checked':''}>仅未掌握</label>
+        <label title="仅显示难度为三星的题目"><input type="checkbox" data-filter="hardOnly" ${filters.hardOnly?'checked':''}>只刷难题</label>
         ${btn('shuffle',icon('shuffle')+'乱序','','plain',`aria-pressed="${filters.shuffled}"`)}
       </div>
       ${filters.point || filters.wrongOnly ? btn('unlock',
@@ -315,10 +328,21 @@ function drill(point = '', wrongOnly = false) {
   go('practice');
 }
 
+function statusLabel(q) {
+  const state = questionStatus(q.id,progress);
+  const label = { new:'未做', mastered:'已掌握', wrong:'错题' }[state];
+  return `<span class="question-state" data-state="${state}">${label}</span>`;
+}
+
 function related(q, wrong = false) {
   return `<details class="related" data-question="${q.id}" name="exercise-${q.id}">
-    <summary><span>${esc(q.sourceLabel)}${wrong ? ` · 错 ${progress.wrong[q.id]} 次` : ''}</span>
-      <span class="excerpt">${esc(types[q.type])}　${esc(q.tags.at(-1))}</span>${icon('right')}</summary>
+    <summary>
+      <span class="related-meta">${statusLabel(q)}<span class="source">${esc(q.sourceLabel)}</span>
+        ${wrong ? `<span>错 ${progress.wrong[q.id]} 次</span>` : ''}
+        <span class="kind">${shortTypes[q.type]}</span>${difficulty(q)}<span class="topic-tag">${esc(q.tags.at(-1))}</span>
+      </span>
+      <span class="excerpt">${esc(questionPreview(q))}</span>${icon('right')}
+    </summary>
     <div class="inline"></div></details>`;
 }
 
@@ -331,7 +355,6 @@ function pointCard(p) {
   const order = ['final_2023','final_2024','week_14_16'];
   const rank = q => order.includes(q.source) ? order.indexOf(q.source) : order.length;
   const qs = ids.map(id => byId.get(id)).sort((a,b) => rank(a)-rank(b));
-  const { example, table } = p;
   return `<article class="panel point" id="${p.id}">
     <div class="heading"><h3><span>${p.section}</span> ${rich(p.title)}</h3>
       <span class="badge" title="${esc(p.weightReason)}">考频权重 ${p.examWeight.toFixed(1)}%</span></div>
@@ -342,14 +365,22 @@ function pointCard(p) {
        <div data-extra="${qs.slice(6).map(q => q.id).join(',')}"></div></details>` : ''}
     <p class="intuition"><strong>直观理解</strong>　${rich(p.intuition)}</p>
     ${p.visualId ? `<section class="visual" data-visual="${p.visualId}"></section>` : ''}
-    <h4>核心要点</h4>${list(p.summary)}
+    <details class="lesson" data-point="${p.id}">
+      <summary>${icon('book')}<strong>知识详讲</strong><span>要点、名词、公式与例题</span>${icon('right')}</summary>
+      <div class="notes"></div>
+    </details>
+  </article>`;
+}
+
+function pointNotes(p) {
+  const { example, table } = p;
+  return `<h4>核心要点</h4>${list(p.summary)}
     <h4>专有名词解释</h4><dl>${p.glossary.map(g => `<dt>${rich(g.term)}</dt><dd>${rich(g.explain)}</dd>`).join('')}</dl>
     <h4>高频公式</h4><div class="rules">${p.formulas.map(f => `<div>${rich(f)}</div>`).join('')}</div>
     ${table ? `<div class="scroll"><table><thead><tr>${table.headers.map(h => `<th>${rich(h)}</th>`).join('')}</tr></thead>
       <tbody>${table.rows.map(row => `<tr>${row.map(s => `<td>${rich(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
     <h4>手算示范</h4><strong>${rich(example.title)}</strong>${list(example.steps,'ol')}<p>${rich(example.result)}</p>
-    <div class="caution"><strong>避坑提示</strong>${list(p.pitfalls)}</div>
-  </article>`;
+    <div class="caution"><strong>避坑提示</strong>${list(p.pitfalls)}</div>`;
 }
 
 function refreshPriorities() {
@@ -411,6 +442,10 @@ function wrongPage() {
 view.addEventListener('toggle', event => {
   const el = event.target;
   if (!el.open) return;
+  if (el.matches('.lesson')) {
+    const notes = $('.notes',el);
+    if (!notes.children.length) fill(notes,pointNotes(pointById.get(el.dataset.point)));
+  }
   if (el.matches('.related')) {
     const q = byId.get(el.dataset.question);
     const body = $('.inline',el);

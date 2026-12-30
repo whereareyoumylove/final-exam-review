@@ -22,6 +22,41 @@ export function practiceIds(point) {
   return point.relatedQuestionIds.concat(point.supplementaryQuestionIds ?? []);
 }
 
+const symbols = {
+  alpha:'α', beta:'β', gamma:'γ', Gamma:'Γ', lambda:'λ', Lambda:'Λ', theta:'θ', mu:'μ',
+  pi:'π', Pi:'Π', xi:'ξ', eta:'η', varepsilon:'ε', ell:'ℓ', in:'∈', times:'×', cdot:'·',
+  neq:'≠', ne:'≠', ge:'≥', le:'≤', pm:'±', mid:'|', iff:'⇔', to:'→', perp:'⊥', sim:'∼',
+  dots:'…', cdots:'…', vdots:'⋮', ddots:'⋱', sum:'∑', sqrt:'√', quad:' ', qquad:' ',
+  sin:'sin ', cos:'cos ', circ:'°', xrightarrow:'→',
+};
+
+// Condense the source for one line of text. The expanded exercise keeps the original TeX.
+export function questionPreview(q) {
+  const prompt = q.options && q.prompt.length < 20
+    ? q.prompt.replace(/[（(]\s*[）)]。?$/, '') + ' · A. ' + q.options[0].text
+    : q.prompt;
+  return prompt.replace(/\\underline\{\\hspace\{[^}]+\}\}/g,'____')
+    .replace(/\\begin\{(\w+)\}/g,(_,env) => env === 'vmatrix' ? '|' : '[')
+    .replace(/\\end\{(\w+)\}/g,(_,env) => env === 'vmatrix' ? '|' : ']')
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1)/($2)')
+    .replace(/\\\\/g,'；').replace(/\\([a-zA-Z]+)/g,(_,cmd) => symbols[cmd] ?? '')
+    .replace(/\^\{-1\}/g,'⁻¹').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^T/g,'ᵀ')
+    .replace(/_(\d+|\{\d+\})/g,(_,n) => n.replace(/[{}]/g,'').replace(/\d/g,d => '₀₁₂₃₄₅₆₇₈₉'[d]))
+    .replace(/[${}\\]/g,'').replace(/&/g,' ').replace(/\s+/g,' ').trim();
+}
+
+export function questionStatus(id, progress) {
+  if (progress.wrong[id]) return 'wrong';
+  return progress.mastered.includes(id) ? 'mastered' : 'new';
+}
+
+export function matchesPractice(q, filters, progress, ids) {
+  return (!filters.chapter || q.chapterId === +filters.chapter) &&
+    (!filters.source || q.source === filters.source) && (!filters.type || q.type === filters.type) &&
+    (!ids || ids.has(q.id)) && (!filters.hardOnly || q.difficulty === 3) &&
+    (!filters.newOnly || !progress.mastered.includes(q.id)) && (!filters.wrongOnly || !!progress.wrong[q.id]);
+}
+
 export function priority(points, progress) {
   const ranked = points.map(p => {
     const ids = practiceIds(p);

@@ -108,7 +108,7 @@ nav [aria-current=page]::after {
 .mastery { width:30%; }
 .mastery>div { display:flex; align-items:baseline; gap:12px; font-size:16px; }
 .mastery b { font-size:30px; line-height:1.25; }
-.mastery span { margin-left:auto; color:#e0ecff; font-size:14px; }
+.mastery-count { margin-left:auto; color:#e0ecff; font-size:14px; }
 progress { display:block; margin-top:13px; width:100%; height:7px; border-radius:9px; border:0; background:#6587ba; overflow:hidden; }
 progress::-webkit-progress-bar { background:#6587ba; }
 progress::-webkit-progress-value { background:#fff; border-radius:9px; }
@@ -134,13 +134,17 @@ aside h3 .icon { color:var(--accent); }
 .filters { margin-bottom:15px; gap:12px; }
 .filters select { width:clamp(142px,18vw,205px); }
 .filters [data-filter=chapter] { display:none; }
-.filters label { margin-left:auto; white-space:nowrap; }
+.filters label { white-space:nowrap; flex:none; }
+.filters label:first-of-type { margin-left:auto; }
 .filters button { padding:8px; white-space:nowrap; }
 .lock { margin-bottom:14px; text-align:left; }
 #paper { padding:0; overflow:hidden; }
 #paper .exercise { padding:24px 32px 32px; }
 .meta { gap:12px; flex-wrap:wrap; }
 .meta .link { margin-left:auto; font-size:14px; }
+.difficulty { display:inline-flex; align-items:center; gap:2px; color:var(--warn); flex:none; }
+.difficulty .icon { width:15px; height:15px; }
+.difficulty .icon:first-child,.level-2 .icon:nth-child(2),.level-3 .icon { fill:currentColor; }
 .prompt { margin:22px 0 28px; font-size:18px; line-height:2.1; }
 .exercise input[type=text], .exercise textarea { border-color:#bccbe1; padding:13px 16px; }
 .exercise input[type=text]:focus, textarea:focus { outline:2px solid #3978c7; outline-offset:0; }
@@ -199,15 +203,32 @@ th { background:var(--surface-2); }
 .point .heading h4 { margin:0; }
 .point .heading { margin-top:12px; }
 .point .heading:first-child { margin-top:0; }
+.point [data-count] { display:inline-block; }
 .related { border-top:1px solid var(--line); }
-.related summary { gap:15px; min-height:55px; padding:5px 3px; }
-.related summary>span:first-child { color:var(--muted); flex:none; font-size:14px; max-width:44%; }
-.excerpt { color:var(--ink); text-overflow:ellipsis; white-space:nowrap; overflow:hidden; line-height:34px; }
-.related .icon { margin-left:auto; }
-.related[open]>summary .icon { transform:rotate(90deg); }
+.related>summary {
+  display:grid; grid-template-columns:minmax(0,1fr) 20px; gap:4px 12px;
+  padding:10px 4px; line-height:1.5; text-align:left;
+}
+.related>summary>.icon { grid-area:1/2/3/3; }
+.related-meta { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:13px; white-space:nowrap; }
+.related-meta>span { flex:none; }
+.related-meta .source,.related-meta .topic-tag,.excerpt { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.related-meta .source,.related-meta .topic-tag { flex:0 1 auto; }
+.related-meta .topic-tag { margin-left:auto; }
+.question-state { display:inline-flex; align-items:center; gap:6px; font-weight:600; }
+.question-state::before { content:""; width:9px; height:9px; border:1.5px solid currentColor; border-radius:50%; box-sizing:border-box; }
+.question-state[data-state=mastered] { color:var(--ok); }
+.question-state[data-state=wrong] { color:var(--bad); }
+.question-state:not([data-state=new])::before { background:currentColor; }
+.excerpt { color:var(--ink); font-size:16px; }
+.related[open]>summary>.icon,.lesson[open]>summary>.icon:last-child { transform:rotate(90deg); }
 .inline { padding:15px 20px 26px; border-left:3px solid var(--accent); margin:5px 0 20px; }
-.inline .icon { margin-left:0; }
 .more>summary { justify-content:center; margin-top:8px; }
+.lesson { margin-top:18px; border-top:1px solid var(--line); }
+.lesson>summary { margin-top:8px; gap:10px; }
+.lesson>summary span { color:var(--muted); font-size:14px; }
+.lesson>summary>.icon:last-child { margin-left:auto; }
+.notes>h4:first-child { margin-top:10px; }
 dt { font-weight:600; }
 dd { margin:3px 0 12px; color:var(--muted); }
 .rules div+div { margin-top:10px; }
@@ -271,8 +292,8 @@ dialog .heading button { padding:0; }
   .today { padding-left:22px; }
   .workspace { grid-template-columns:220px minmax(0,1fr); }
   .chapter { padding-inline:5px; gap:5px; }
-  .filters { gap:7px; }
-  .filters select { width:150px; }
+  .filters { gap:10px; }
+  .filters select { width:140px; flex-shrink:1; }
   .panel { padding:20px; }
 }
 @media (max-width:860px) {
@@ -309,7 +330,7 @@ dialog .heading button { padding:0; }
   .mastery { width:69%; }
   .mastery>div { font-size:14px; gap:8px; }
   .mastery b { font-size:23px; }
-  .mastery span { font-size:13px; }
+  .mastery-count { font-size:13px; }
   progress { margin-top:8px; height:5px; }
   .wireframe { width:44%; top:-8px; right:-12%; opacity:.8; }
   .today { padding:0; border:0; font-size:14px; width:53%; }
@@ -319,11 +340,13 @@ dialog .heading button { padding:0; }
   .panel,#paper .exercise { padding:16px; border-radius:12px; }
   .filters { flex-wrap:wrap; margin-bottom:6px; gap:3px 7px; }
   .filters select { flex:1 1 29%; padding:8px 4px; font-size:14px; }
-  .filters label { margin-left:4px; }
+  .filters label:first-of-type { margin-left:4px; }
+  .filters label { gap:6px; font-size:14px; }
+  .filters label+label { margin-left:10px; }
   .filters button { margin-left:auto; }
   .meta { gap:5px 9px; font-size:13px; }
   .meta .link { font-size:13px; padding:3px 0; gap:4px; }
-  .meta .icon { width:16px; }
+  .meta .link .icon { width:16px; }
   .badge { font-size:13px; padding:3px 8px; }
   .prompt { font-size:17px; line-height:1.9; margin:12px 0 20px; }
   .option { padding:10px; gap:9px; }
@@ -336,9 +359,16 @@ dialog .heading button { padding:0; }
   .priority .plain { padding:4px; justify-content:flex-start; }
   .priority small { margin-left:26px; font-size:13px; }
   .priority .link { grid-area:1/2/3/3; padding:5px; }
-  .related summary { display:grid; grid-template-columns:minmax(0,1fr) 22px; gap:0; padding:8px 0; }
-  .related summary>span:first-child { max-width:none; font-size:13px; }
-  .related summary .icon { grid-area:1/2/3/3; }
+  .related>summary { padding:10px 0; gap:4px 6px; grid-template-columns:minmax(0,1fr) 18px; }
+  .related-meta { gap:8px; }
+  .related-meta .source { flex:1; }
+  .related-meta .topic-tag { display:none; }
+  .difficulty { gap:1px; }
+  .difficulty .icon { width:14px; height:14px; }
+  .excerpt { font-size:15px; }
+  .lesson>summary { gap:7px; }
+  .lesson>summary span { font-size:13px; }
+  .lesson>summary strong { flex:none; }
   .inline { margin-inline:-6px; padding:10px; }
   .point .heading { gap:5px; }
   .section-nav { flex-wrap:nowrap; overflow:auto; padding:4px; }
@@ -357,11 +387,38 @@ dialog .heading button { padding:0; }
   dialog { padding:16px; }
   dialog .heading { top:-16px; }
 }
+@media (max-width:600px) {
+  /* The title scrolls away with the page, leaving the 50px tab row pinned. */
+  html:has(body.paging) { scroll-padding-top:64px; }
+  .paging header { top:calc(50px - var(--header)); }
+  .paging header:has(#back:focus-visible,.tools :focus-visible) { top:0; }
+  .paging #progress {
+    flex-wrap:nowrap; gap:12px; min-height:52px; padding:4px 10px 4px 14px;
+    margin:10px 0; border-radius:11px; white-space:nowrap;
+  }
+  .paging .mastery { width:auto; flex:1; }
+  .paging .mastery>div { justify-content:space-between; gap:4px; font-size:13px; }
+  .paging .mastery-count { margin:0; }
+  .paging .mastery-label span,.paging .mastery b,.paging .today span span,
+  .paging .today .icon,.paging .wrong-link .icon:first-child,.paging .wireframe { display:none; }
+  .paging progress { height:4px; margin-top:4px; }
+  .paging .today { width:auto; flex:none; gap:4px; font-size:13px; }
+  .paging .today b { font-size:16px; }
+  .paging .wrong-link { flex:none; font-size:13px; padding:0 6px 0 10px; gap:2px; border-radius:9px; }
+  .paging .meta { flex-wrap:nowrap; gap:7px; }
+  .paging .meta :is(.badge,.link) { flex:none; }
+  .paging .meta .source { line-height:1.5; }
+}
 @media (max-width:380px) {
-  nav .icon,.wrong-link .icon:first-child,.meta .icon { display:none; }
+  nav .icon,.wrong-link .icon:first-child,.meta .link .icon { display:none; }
   .mastery { width:83%; }
   .prompt { font-size:16px; }
   .wireframe { right:-22%; }
+  .paging #progress { gap:7px; padding-inline:8px; }
+  .paging .wrong-link { padding:0 7px; }
+  .paging .wrong-link .icon,.related-meta .kind,.lesson>summary>.icon:first-child { display:none; }
+  .paging .meta { flex-wrap:wrap; }
+  .filters label+label { margin-left:2px; }
   #pager button,#pager button:not(.plain) { padding-inline:5px; }
   .mode button { padding-inline:8px; }
 }

@@ -69,6 +69,7 @@ export function validateLinearAlgebra() {
     const p = points.get(q.knowledgePointId);
     check(p && p.chapterId === q.chapterId && p.relatedQuestionIds?.includes(id), `${id} 章节或考点反向关联错误`);
     check(required(q.source) && required(q.sourceFile) && required(q.sourceLabel), `${id} 缺少题目出处`);
+    check([1,2,3].includes(q.difficulty), `${id} 难度应为 1、2 或 3`);
     check(required(q.prompt) && required(q.explanation), `${id} 题干或解析为空`);
     check(Object.hasOwn(format, type), `${id} 未知题型 ${type}`);
     if (type === 'single_choice' || type === 'multi_choice') {

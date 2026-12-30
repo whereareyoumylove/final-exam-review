@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { correct, normalize, practiceIds, priority, makePaper, freshProgress, readProgress } from '../courses/linear-algebra/study.js';
+import {
+  correct, normalize, practiceIds, priority, makePaper, freshProgress, readProgress,
+  matchesPractice, questionPreview, questionStatus,
+} from '../courses/linear-algebra/study.js';
 
 const load = name => JSON.parse(readFileSync(new URL(`../courses/linear-algebra/data/${name}.json`, import.meta.url)));
 const { questions } = load('questions');
@@ -59,6 +62,41 @@ test('全库每题只有一个主考点，综合题可跨考点练习并共享�
     assert.equal(p.score,p.examWeight * (.25 + .75 * (1 - 1/6)));
   }
   assert.equal(state.mastered.length,1);
+});
+
+test('关联题预览为单行纯文本，相同的选择题题干可根据选项区分', () => {
+  for (const q of questions) {
+    const preview = questionPreview(q);
+    assert.ok(preview.trim().length,q.id);
+    assert.doesNotMatch(preview,/[\n\r$\\{}&]/,q.id);
+  }
+  const repeated = questions.filter(q => q.prompt === byId.get('la-mid-005').prompt);
+  assert.equal(repeated.length,4);
+  assert.equal(new Set(repeated.map(questionPreview)).size,repeated.length);
+  assert.match(questionPreview(byId.get('la-top-018')),/x₁²/);
+});
+
+test('三星筛选可叠加来源、题型、章节、考点、掌握和错题状态', () => {
+  const state = freshProgress();
+  const pick = (filters,ids) => questions.filter(q => matchesPractice(q,filters,state,ids));
+  const filter = {hardOnly:true};
+  assert.equal(pick({}).length,432);
+  assert.equal(pick(filter).length,91);
+  assert.ok(pick(filter).every(q => q.difficulty === 3));
+  assert.equal(pick({...filter,type:'fill_blank'}).length,0);
+  const scope = {...filter,source:'final_2023',type:'short_answer',chapter:'6'};
+  assert.deepEqual(pick(scope).map(q => q.id),['la-f23-016']);
+  const ids = new Set(practiceIds(points.find(p => p.id === 'kp-6-2')));
+  const id = 'la-f23-017';
+  assert.equal(questionStatus(id,state),'new');
+  state.wrong[id] = 2;
+  assert.equal(questionStatus(id,state),'wrong');
+  assert.deepEqual(pick({...filter,wrongOnly:true},ids).map(q => q.id),[id]);
+  delete state.wrong[id];
+  state.mastered.push(id);
+  assert.equal(questionStatus(id,state),'mastered');
+  assert.ok(!pick({...filter,newOnly:true},ids).some(q => q.id === id));
+  assert.deepEqual(pick({...filter,wrongOnly:true},ids),[]);
 });
 
 test('两套原卷保持题序，智能卷按 5/5/2/5 无放回抽取并覆盖七章', () => {
