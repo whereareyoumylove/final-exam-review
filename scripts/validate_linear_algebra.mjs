@@ -1,5 +1,6 @@
 import { readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const base = 'courses/linear-algebra/';
@@ -7,10 +8,6 @@ const vendor = base + 'vendor/katex/';
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const required = value => typeof value === 'string' && value.trim().length > 0;
 const unique = list => new Set(list).size === list.length;
-const errors = [];
-function check(condition, message) {
-  if (!condition) errors.push(message);
-}
 function json(path) {
   try { return JSON.parse(read(path)); }
   catch (error) { throw new Error(`${path}: ${error.message}`); }
@@ -22,7 +19,11 @@ const visuals = {
   'kp-5-1': 'eigen-invariance', 'kp-6-1': 'quadratic-conic', 'kp-7-1': 'linear-transform-basis',
 };
 
-function validate() {
+export function validateLinearAlgebra() {
+  const errors = [];
+  function check(condition, message) {
+    if (!condition) errors.push(message);
+  }
   const portal = json('courses.json');
   const knowledge = json(base + 'data/knowledge.json');
   const bank = json(base + 'data/questions.json');
@@ -125,15 +126,18 @@ function validate() {
   }
   audit(knowledge, 'knowledge');
   audit(bank, 'questions');
-  if (!errors.length) {
-    console.log(`通过 · ${chapters.length} 章 / ${points.size} 考点 / 权重 ${weight.toFixed(1)}% / 6 个图解`);
-    console.log(`${questions.length} 题 · 2023、2024 期末各 17 题（5 + 5 + 2 + 5）`);
-    console.log(`KaTeX ${katex.version} · ${formulas} 段公式 / ${fonts.length} 个本地字体`);
-  }
+  if (errors.length) throw new Error(errors.join('\n'));
+  console.log(`代数与几何 · ${chapters.length} 章 / ${points.size} 考点 / 权重 ${weight.toFixed(1)}% / 6 个图解`);
+  console.log(`${questions.length} 题 · 2023、2024 期末各 17 题（5 + 5 + 2 + 5）`);
+  console.log(`KaTeX ${katex.version} · ${formulas} 段公式 / ${fonts.length} 个本地字体`);
 }
 
-try { validate(); } catch (error) { errors.push(error.message); }
-if (errors.length) {
-  console.error(errors.join('\n'));
-  process.exitCode = 1;
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  try {
+    validateLinearAlgebra();
+    console.log('线性代数数据校验通过');
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
