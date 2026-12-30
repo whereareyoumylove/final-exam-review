@@ -52,7 +52,7 @@
     {
       "id": "la-f23-003",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-2",
+      "knowledgePointId": "kp-5-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "final_2023",
@@ -195,7 +195,7 @@
     {
       "id": "la-f23-008",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-3",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "final_2023",
@@ -670,8 +670,8 @@
     },
     {
       "id": "la-f24-008",
-      "chapterId": 5,
-      "knowledgePointId": "kp-5-2",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "final_2024",
@@ -1076,7 +1076,7 @@
     {
       "id": "la-mid-005",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-3",
+      "knowledgePointId": "kp-1-1",
       "type": "multi_choice",
       "examCategory": "multi_choice",
       "source": "midterm",
@@ -1343,7 +1343,7 @@
     {
       "id": "la-mid-015",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-3",
+      "knowledgePointId": "kp-1-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "midterm",
@@ -1421,7 +1421,7 @@
     {
       "id": "la-mid-017",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "multi_choice",
       "examCategory": "multi_choice",
       "source": "midterm",
@@ -1544,7 +1544,7 @@
     {
       "id": "la-mid-022",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -1646,7 +1646,7 @@
     {
       "id": "la-mid-026",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "midterm",
@@ -1723,7 +1723,7 @@
     {
       "id": "la-mid-028",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "multi_choice",
       "examCategory": "multi_choice",
       "source": "midterm",
@@ -1764,7 +1764,7 @@
     {
       "id": "la-mid-029",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "knowledgePointId": "kp-1-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "midterm",
@@ -1783,7 +1783,7 @@
     {
       "id": "la-mid-030",
       "chapterId": 3,
-      "knowledgePointId": "kp-3-2",
+      "knowledgePointId": "kp-3-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "midterm",
@@ -1843,7 +1843,7 @@
     {
       "id": "la-mid-033",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -1984,7 +1984,7 @@
     {
       "id": "la-mid-038",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "multi_choice",
       "examCategory": "multi_choice",
       "source": "midterm",
@@ -2279,7 +2279,7 @@
     {
       "id": "la-mid-048",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "midterm",
@@ -2367,7 +2367,7 @@
     {
       "id": "la-mid-052",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "multi_choice",
       "examCategory": "multi_choice",
       "source": "midterm",
@@ -2485,7 +2485,7 @@
     {
       "id": "la-mid-056",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "midterm",
@@ -2541,7 +2541,7 @@
     {
       "id": "la-mid-059",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-3",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "midterm",
@@ -2761,7 +2761,7 @@
     {
       "id": "la-mid-065",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-3",
+      "knowledgePointId": "kp-1-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -2922,7 +2922,7 @@
     {
       "id": "la-mid-072",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -3013,7 +3013,7 @@
     {
       "id": "la-mid-076",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-3",
+      "knowledgePointId": "kp-1-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -3146,7 +3146,7 @@
     {
       "id": "la-mid-082",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "midterm",
@@ -3352,7 +3352,7 @@
     {
       "id": "la-les-001",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "knowledgePointId": "kp-1-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -3377,7 +3377,7 @@
     {
       "id": "la-les-002",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "knowledgePointId": "kp-1-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -3414,7 +3414,7 @@
     {
       "id": "la-les-003",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "knowledgePointId": "kp-1-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -3433,7 +3433,7 @@
     {
       "id": "la-les-004",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-2",
+      "knowledgePointId": "kp-1-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -4109,7 +4109,7 @@
     {
       "id": "la-les-032",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-3",
+      "knowledgePointId": "kp-2-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -4165,7 +4165,7 @@
     {
       "id": "la-les-034",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -4936,7 +4936,7 @@
     {
       "id": "la-les-069",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-3",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5084,7 +5084,7 @@
     {
       "id": "la-les-075",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -5103,7 +5103,7 @@
     {
       "id": "la-les-076",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5139,7 +5139,7 @@
     {
       "id": "la-les-077",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -5174,8 +5174,8 @@
     },
     {
       "id": "la-les-079",
-      "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -5280,7 +5280,7 @@
     {
       "id": "la-les-084",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5309,7 +5309,7 @@
     {
       "id": "la-les-085",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5338,7 +5338,7 @@
     {
       "id": "la-les-086",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5367,7 +5367,7 @@
     {
       "id": "la-les-087",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5396,7 +5396,7 @@
     {
       "id": "la-les-088",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5512,7 +5512,7 @@
     {
       "id": "la-les-092",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5599,7 +5599,7 @@
     {
       "id": "la-les-095",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5773,7 +5773,7 @@
     {
       "id": "la-les-101",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5802,7 +5802,7 @@
     {
       "id": "la-les-102",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5831,7 +5831,7 @@
     {
       "id": "la-les-103",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5860,7 +5860,7 @@
     {
       "id": "la-les-104",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-3",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -5889,7 +5889,7 @@
     {
       "id": "la-les-105",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-3",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -6092,7 +6092,7 @@
     {
       "id": "la-les-112",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -6120,7 +6120,7 @@
     {
       "id": "la-les-113",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-3",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -6149,7 +6149,7 @@
     {
       "id": "la-les-114",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -6464,7 +6464,7 @@
     {
       "id": "la-les-124",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "knowledgePointId": "kp-1-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -6510,7 +6510,7 @@
     {
       "id": "la-les-126",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -6575,7 +6575,7 @@
     {
       "id": "la-les-129",
       "chapterId": 3,
-      "knowledgePointId": "kp-3-2",
+      "knowledgePointId": "kp-3-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -6675,7 +6675,7 @@
     {
       "id": "la-les-134",
       "chapterId": 3,
-      "knowledgePointId": "kp-3-2",
+      "knowledgePointId": "kp-3-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -7375,7 +7375,7 @@
     {
       "id": "la-les-164",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -7412,7 +7412,7 @@
     {
       "id": "la-les-165",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -7486,7 +7486,7 @@
     {
       "id": "la-les-167",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-3",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -7670,7 +7670,7 @@
     {
       "id": "la-les-172",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "knowledgePointId": "kp-1-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -7730,7 +7730,7 @@
     {
       "id": "la-les-175",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -8099,7 +8099,7 @@
     {
       "id": "la-les-189",
       "chapterId": 1,
-      "knowledgePointId": "kp-1-1",
+      "knowledgePointId": "kp-1-2",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "lesson_1_6",
@@ -8229,7 +8229,7 @@
     {
       "id": "la-les-194",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -8397,7 +8397,7 @@
     {
       "id": "la-les-200",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -8511,7 +8511,7 @@
     {
       "id": "la-les-203",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-2",
+      "knowledgePointId": "kp-2-1",
       "type": "multi_choice",
       "examCategory": "multi_choice",
       "source": "lesson_1_6",
@@ -8881,7 +8881,7 @@
     {
       "id": "la-les-218",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-4",
+      "knowledgePointId": "kp-4-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "lesson_1_6",
@@ -8918,7 +8918,7 @@
     {
       "id": "la-les-219",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-4",
+      "knowledgePointId": "kp-4-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "lesson_1_6",
@@ -9254,7 +9254,7 @@
     {
       "id": "la-wk-005",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-4",
+      "knowledgePointId": "kp-4-3",
       "type": "fill_blank",
       "examCategory": "fill_blank",
       "source": "week_14_16",
@@ -9364,7 +9364,7 @@
     {
       "id": "la-wk-010",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-4",
+      "knowledgePointId": "kp-4-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -9567,7 +9567,7 @@
     {
       "id": "la-wk-016",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-4",
+      "knowledgePointId": "kp-4-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -9642,7 +9642,7 @@
     {
       "id": "la-wk-020",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-2",
+      "knowledgePointId": "kp-4-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -9813,7 +9813,7 @@
     {
       "id": "la-wk-029",
       "chapterId": 4,
-      "knowledgePointId": "kp-4-4",
+      "knowledgePointId": "kp-4-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -9869,7 +9869,7 @@
     {
       "id": "la-wk-031",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-3",
+      "knowledgePointId": "kp-2-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "week_14_16",
@@ -9906,7 +9906,7 @@
     {
       "id": "la-wk-032",
       "chapterId": 2,
-      "knowledgePointId": "kp-2-4",
+      "knowledgePointId": "kp-2-3",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "week_14_16",
@@ -10114,7 +10114,7 @@
     {
       "id": "la-wk-042",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-3",
+      "knowledgePointId": "kp-5-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -10133,7 +10133,7 @@
     {
       "id": "la-wk-043",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-3",
+      "knowledgePointId": "kp-5-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -10152,7 +10152,7 @@
     {
       "id": "la-wk-044",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-3",
+      "knowledgePointId": "kp-5-2",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -10206,7 +10206,7 @@
     {
       "id": "la-wk-047",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-2",
+      "knowledgePointId": "kp-5-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -10225,7 +10225,7 @@
     {
       "id": "la-wk-048",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-2",
+      "knowledgePointId": "kp-5-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -10244,7 +10244,7 @@
     {
       "id": "la-wk-049",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-2",
+      "knowledgePointId": "kp-5-1",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "week_14_16",
@@ -10355,7 +10355,7 @@
     {
       "id": "la-wk-052",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-3",
+      "knowledgePointId": "kp-5-2",
       "type": "single_choice",
       "examCategory": "single_choice",
       "source": "week_14_16",
@@ -10498,7 +10498,7 @@
     {
       "id": "la-wk-057",
       "chapterId": 5,
-      "knowledgePointId": "kp-5-2",
+      "knowledgePointId": "kp-5-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "week_14_16",
@@ -10759,7 +10759,7 @@
     {
       "id": "la-top-009",
       "chapterId": 7,
-      "knowledgePointId": "kp-7-1",
+      "knowledgePointId": "kp-7-3",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "topic_review",
@@ -10935,7 +10935,7 @@
     {
       "id": "la-top-018",
       "chapterId": 6,
-      "knowledgePointId": "kp-6-2",
+      "knowledgePointId": "kp-6-1",
       "type": "short_answer",
       "examCategory": "short_answer",
       "source": "topic_review",
