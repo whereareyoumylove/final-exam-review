@@ -31,7 +31,7 @@ function graph(unit = 38, origin = [180,120]) {
     const [x,y] = point(v);
     parts.push(`<circle cx="${x}" cy="${y}" r="4" fill="${color}"/>`);
   }
-  function arrow([x,y], color, text, dy) {
+  function arrow([x,y], color, text, dy, dx = 6) {
     const len = Math.hypot(x,y);
     if (len < 1e-8) return dot(zero, color);
     const angle = Math.atan2(y,x);
@@ -40,7 +40,7 @@ function graph(unit = 38, origin = [180,120]) {
       const a = angle+offset;
       line([x,y],add([x,y],scale([Math.cos(a),Math.sin(a)],-Math.min(10/unit,len*.6))),color,3);
     }
-    label([x,y],text,color,6,dy);
+    label([x,y],text,color,dx,dy);
   }
   function grid(transform = [1,0,0,1], color = '#dce4f0') {
     for (let n=-12; n<=12; n++) {
@@ -55,7 +55,7 @@ function graph(unit = 38, origin = [180,120]) {
     line([0,-12],[0,12],'#7b8fae',1.3);
     label([168/unit,0],'x');
     label([0,102/unit],'y');
-    label([1,0],'1',blue,-4,17);
+    label([-1,0],'−1',blue,-8,17);
   }
   return { line, shape, label, dot, arrow, grid, axes, html: () => parts.join('') };
 }
@@ -67,8 +67,8 @@ function area(g, values) {
   g.axes();
   g.shape([zero,[1,0],[1,1],[0,1]],teal);
   g.shape([zero,u,add(u,v),v], D < 0 ? orange : blue);
-  g.arrow(u,blue,'Ae₁');
-  g.arrow(v,orange,'Ae₂',16);
+  g.arrow(u,blue,'Ae₁',c > d ? -9 : 18);
+  g.arrow(v,orange,'Ae₂',c > d ? 18 : -9,-27);
   return `A = ${matrix(values)}　det(A) = ad − bc = ${fmt(D)}<br>面积变为 ${fmt(Math.abs(D))} 倍 · ${D === 0 ? '退化' : D < 0 ? '定向翻转' : '定向保持'}`;
 }
 
@@ -178,7 +178,7 @@ const demos = {
     title: '行列式与面积缩放', draw: area, values: [1, .5, 0, 1],
     sliders: ['a','b','c','d'].map((label,i) => [i,label,-2,2,.1]),
     presets: { 旋转: [0,-1,1,0], 剪切: [1,1,0,1], 缩放: [2,0,0,1.5], 镜像: [-1,0,0,1], 奇异压扁: [1,1,1,1] },
-    unit: 27,
+    unit: ([a,b,c,d]) => Math.min(54,155/Math.abs(a+b),100/Math.max(1,Math.abs(c),Math.abs(d),Math.abs(c+d))),
   },
   'vector-cross-plane': {
     title: '向量叉积与垂直投影', draw: cross, values: [70,2],
@@ -232,7 +232,7 @@ export function mountVisual(host, id) {
       input.value = state[i];
       input.nextElementSibling.value = state[i]+suffix;
     });
-    const g = graph(unit,origin);
+    const g = graph(typeof unit === 'function' ? unit(state) : unit,origin);
     host.querySelector('.readout').innerHTML = draw(g,state);
     host.querySelector('svg').innerHTML = g.html();
   }
