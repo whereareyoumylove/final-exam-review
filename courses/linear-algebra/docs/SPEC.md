@@ -11,7 +11,7 @@
 
 ## 1. 视觉与设计系统（结合 `frontend-design` / `ui-ux-pro-max` / `senior-frontend`）
 
-本课程是高度依赖数学公式、矩阵、空间几何的理工科复习台，设计定位为**「清晰严谨的现代数学讲义与互动草稿纸」**，与《计算思维与人工智能》（深青绿）在视觉上形成清晰辨识，同时共享同一套清爽学术家族语言：
+本课程以数学公式、矩阵和空间几何为主。页面采用深蓝色作为课程标识，保持门户的整体风格，为公式推导和交互图解留出足够空间。
 
 ### 1.1 色彩 Token（高对比度 WCAG AA ≥ 4.5:1）
 - `--bg`: `#f5f7fb`（微冷学术纸白背景，衬托纯白卡片与数学公式）
@@ -100,7 +100,7 @@
 
 ### 4.3 视图 C：知识点速览（严格保持关联题在正文上方）
 1. **顶部「优先复习推荐（Top 5）」**：
-   - 使用与《计算思维与人工智能》相同的动态优先度算法：
+   - 根据考点权重、未掌握比例和错题数计算动态优先度。
      - `unmasteredRatio = 未掌握题数 / 本考点总题数`
      - `wrongBoost = 1 + 0.35 * 本考点当前错题数`
      - `priorityScore = examWeight * (0.25 + 0.75 * unmasteredRatio) * wrongBoost`
@@ -164,8 +164,8 @@
 ## 6. PWA 与数据校验脚本规范
 
 ### 6.1 PWA（`manifest.webmanifest`, `assets/icon.svg`, `sw.js`）
-- `sw.js` 缓存前缀 `fer-la-` + `self.registration.scope`，版本号 `v1`，采用 **`skipWaiting()` + 联网优先、离线回退缓存** 策略（与仓库最新 V3 最佳实践一致）。
-- 预缓存列表包含：`./`, `./index.html`, `./styles.css`, `./app.js`, `./visuals.js`, `./manifest.webmanifest`, `./assets/icon.svg`, `./data/knowledge.json`, `./data/questions.json`, `./vendor/katex/katex.min.css`, `./vendor/katex/katex.min.js`, `./vendor/katex/contrib/auto-render.min.js` 及 `./vendor/katex/fonts/` 下的全部 `.woff2` 字体（全部相对路径）。
+- `sw.js` 缓存前缀为 `fer-la-` + `self.registration.scope`，当前版本号为 `v2`，采用 **`skipWaiting()` + 联网优先、离线回退缓存** 策略。
+- 预缓存列表包含：`./`, `./index.html`, `./styles.css`, `./app.js`, `./study.js`, `./visuals.js`, `./manifest.webmanifest`, `./assets/icon.svg`, `./data/knowledge.json`, `./data/questions.json`, `./vendor/katex/katex.min.css`, `./vendor/katex/katex.min.js`, `./vendor/katex/contrib/auto-render.min.js` 及 `./vendor/katex/fonts/` 下的全部 `.woff2` 字体（全部相对路径）。
 
 ### 6.2 校验脚本（`scripts/validate_data.mjs`）
 在 `courses/linear-algebra/` 中运行 `node scripts/validate_data.mjs`。脚本使用 Node.js 内置模块和课程自带的 KaTeX，检查以下内容。

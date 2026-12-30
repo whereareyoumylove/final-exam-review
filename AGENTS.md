@@ -4,8 +4,8 @@
 
 ## 一、项目目标
 - **仓库定位**：`final-exam-review`（期末复习多课程纯静态 GitHub Pages 门户，支持后续不断扩展新的课程复习网站）。
-- **当前首门课程**：《计算思维与人工智能》课程复习网站（目录：`courses/computational-thinking-ai/`）。
-- **内容来源**：用户提供的课程复习资料 PDF（9 章核心重点 + 第 10 章考前速查，40 道原题）+ 重合的 2026 秋深圳校区真题 + 围绕考点的扩展客观题与 Python 教程。
+- **课程目录**：[计算思维与人工智能](./courses/computational-thinking-ai/) 和 [代数与几何（线性代数）](./courses/linear-algebra/)。
+- **内容来源**：各课程的资料来源和题库范围见对应目录下的 `docs/SPEC.md` 和 `HANDOFF.md`。
 - **协作方式**：通过 GitHub 仓库串联 Antigravity（架构/数据/梳理/审查）与 Codex（模块化编码/脚本校验/Bug 修复）。
 
 ---
@@ -25,7 +25,7 @@
 3. 给出最简单的 **MVP（最小可行产品）方案**。
 4. **必须等待用户明确确认许可后，再开始修改文件或编写代码。**
 
-> 注：首门课程《计算思维与人工智能》已完成两步确认，具体设计与验收标准见 `docs/SPEC.md` 与 `HANDOFF.md`。
+> 注：首门课程《计算思维与人工智能》已完成两步确认，具体设计与验收标准见[计思开发规范](./courses/computational-thinking-ai/docs/SPEC.md)与[计思交接记录](./courses/computational-thinking-ai/HANDOFF.md)。
 
 ---
 
@@ -40,7 +40,7 @@
 ### 由 Codex 负责
 - 独立分支/PR 上的模块化编码任务（如门户页面、刷题组件、知识点上方关联题卡片、错题本、SVG 算法图解、PWA 缓存）。
 - 边界条件排查、Bug 修复、代码重构与性能优化。
-- 题库数据校验脚本（`scripts/validate_data.mjs`）、辨析题/陷阱题与 Python 教程代码的逻辑复核。
+- 题库数据校验脚本（`courses/<slug>/scripts/validate_data.mjs`，根目录 `scripts/validate_data.mjs` 负责统一调用）、辨析题/陷阱题与 Python 教程代码的逻辑复核。
 - 与主流程解耦、目标清晰的小颗粒度任务。
 
 ---
@@ -65,5 +65,5 @@
 - **数据与界面分离**：所有课程知识点、题目、解析、Python 教程统一放在独立 JSON 数据文件中（`courses/<slug>/data/*.json`），严禁写死在 UI 组件里。
 - **GitHub Pages 相对路径**：本仓库部署在 `https://<user>.github.io/final-exam-review/` 子路径下，所有页面资源、数据请求与 Service Worker 必须使用相对路径（如 `./data/questions.json`），禁止以根路径 `/` 硬编码。
 - **小步提交**：每次只完成一个确认过的小目标，保持改动清晰易回滚。
-- **随时 Checkpoint**：完成里程碑、交接前或额度不足前，及时更新 `HANDOFF.md` 并推送分支，确保零上下文无缝接力。
+- **随时 Checkpoint**：完成里程碑、交接前或额度不足前，及时更新 `HANDOFF.md` 并推送分支，确保零上下文无缝接力。课程记录写入 `courses/<slug>/HANDOFF.md`，根目录保留共用交接信息和索引。
 - **安全规范**：禁止提交密钥/Token/`.env`；禁止未经用户许可 `git push --force`。

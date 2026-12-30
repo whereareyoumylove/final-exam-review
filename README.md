@@ -1,46 +1,24 @@
-# 期末复习（`final-exam-review`）
+# 期末复习
 
-多课程期末复习与刷题纯静态网站合集，直接通过 GitHub Pages 部署，支持手机端 PWA 添加到桌面、离线访问与浏览器本地保存刷题进度和错题本。
+[打开复习门户](https://whereareyoumylove.github.io/final-exam-review/) · [交接索引](./HANDOFF.md) · [协作规范](./AGENTS.md)
 
-## 已上线 / 规划课程
+| 课程 | GitHub 文件夹 | 在线复习 |
+| --- | --- | --- |
+| 计算思维与人工智能 | [计思课程文件](./courses/computational-thinking-ai/) | [进入计思](https://whereareyoumylove.github.io/final-exam-review/courses/computational-thinking-ai/) |
+| 代数与几何（线性代数） | [线代课程文件](./courses/linear-algebra/) | [进入线代](https://whereareyoumylove.github.io/final-exam-review/courses/linear-algebra/) |
 
-| 课程 | 目录 | 内容概览 |
-| :--- | :--- | :--- |
-| 《计算思维与人工智能》 | `courses/computational-thinking-ai/` | 9 章知识点速览（知识点上方挂多道关联题）+ 考前速查 + 40 道资料原题 + 3 道 2026 深圳重合真题 + 扩展客观题 + 答案内嵌 Python 教程 + 错题本 |
+每个课程文件夹都包含自己的页面、题库、离线资源、开发规范、校验脚本和交接记录。学习进度和错题保存在当前浏览器，按课程区分。
 
-## 目录结构
+## 本地预览与校验
 
-```text
-final-exam-review/
-├── AGENTS.md                        # Antigravity × Codex 协作规范
-├── HANDOFF.md                       # AI 跨会话交接状态单
-├── courses.json                     # 多课程注册表（新增课程在此追加一项）
-├── docs/
-│   └── SPEC.md                      # 前端实现、数据协议与验收规范
-├── index.html / portal.css / portal.js  # 多课程总门户（由 Codex 实现）
-├── scripts/
-│   └── validate_data.mjs            # 数据一致性与题库校验脚本（由 Codex 实现）
-└── courses/
-    └── computational-thinking-ai/
-        ├── index.html / styles.css / app.js / diagrams.js
-        ├── manifest.webmanifest / sw.js
-        └── data/
-            ├── knowledge.json       # 9 章知识点 + 第 10 章考前速查
-            └── questions.json       # 全部题目 + 解析 + Python 教程
-```
+在仓库根目录运行 `python -m http.server 8080`，然后打开 [本地门户](http://localhost:8080/)。
 
-## 新增一门课程
+在仓库根目录运行 `node scripts/validate_data.mjs` 可检查[课程注册表](./courses.json)和全部课程。进入某门课的文件夹后，运行相同命令可单独检查该课程。无需安装 npm 依赖。
 
-1. 在 `courses/<course-slug>/` 下新建课程目录，按 `docs/SPEC.md` 准备 `data/knowledge.json` 与 `data/questions.json`。
-2. 在根目录 `courses.json` 的 `courses` 数组中追加一条配置即可自动出现在总门户首页。
+## 新增课程
 
-## 本地预览
+1. 在 `courses/<slug>/` 下放置页面、`data/`、`docs/SPEC.md`、`scripts/validate_data.mjs` 和 `HANDOFF.md`。
+2. 在根目录的 `courses.json` 中登记课程，使用独立的 `storageKey` 和相对路径 `./courses/<slug>/`。
+3. 在仓库根目录运行统一校验，更新上表和交接索引。
 
-```bash
-python3 -m http.server 8080
-# 打开 http://localhost:8080/
-```
-
-## GitHub Pages 部署
-
-在仓库 Settings → Pages 中选择 `Deploy from a branch` → `main` / `/ (root)`，即可通过 `https://whereareyoumylove.github.io/final-exam-review/` 访问。
+GitHub Pages 从 `main` 分支的根目录发布。门户与课程都使用相对路径，以支持 `/final-exam-review/` 子路径部署。
