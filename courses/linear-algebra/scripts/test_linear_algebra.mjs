@@ -51,15 +51,16 @@ test('全库每题只有一个主考点，综合题可跨考点练习并共享�
   assert.equal(byId.get('la-mid-029').knowledgePointId,'kp-1-2');
   const quadratic = points.filter(p => p.id.startsWith('kp-6-'));
   const [standard,definite] = quadratic.map(practiceIds);
-  assert.deepEqual([standard.length,definite.length],[6,6]);
-  assert.equal(new Set([...standard,...definite]).size,10);
-  assert.ok(standard.includes('la-wk-045') && standard.includes('la-wk-046'));
-  assert.ok(definite.includes('la-f23-017'));
+  assert.deepEqual([standard.length,definite.length],[8,13]);
+  assert.equal(new Set([...standard,...definite]).size,19);
+  assert.ok(standard.includes('la-wk-045') && standard.includes('la-wk-046') && standard.includes('la-f25-016'));
+  assert.ok(definite.includes('la-f23-017') && definite.includes('la-f22-008') && definite.includes('la-f25-003'));
   const state = freshProgress();
   state.mastered.push('la-top-018');
   for (const p of priority(quadratic,state)) {
+    const n = practiceIds(p).length;
     assert.equal(p.mastered,1);
-    assert.equal(p.score,p.examWeight * (.25 + .75 * (1 - 1/6)));
+    assert.equal(p.score,p.examWeight * (.25 + .75 * (1 - 1/n)));
   }
   assert.equal(state.mastered.length,1);
 });
@@ -80,8 +81,8 @@ test('三星筛选可叠加来源、题型、章节、考点、掌握和错题�
   const state = freshProgress();
   const pick = (filters,ids) => questions.filter(q => matchesPractice(q,filters,state,ids));
   const filter = {hardOnly:true};
-  assert.equal(pick({}).length,432);
-  assert.equal(pick(filter).length,91);
+  assert.equal(pick({}).length,473);
+  assert.equal(pick(filter).length,100);
   assert.ok(pick(filter).every(q => q.difficulty === 3));
   assert.equal(pick({...filter,type:'fill_blank'}).length,0);
   const scope = {...filter,source:'final_2023',type:'short_answer',chapter:'6'};
@@ -99,16 +100,20 @@ test('三星筛选可叠加来源、题型、章节、考点、掌握和错题�
   assert.deepEqual(pick({...filter,wrongOnly:true},ids),[]);
 });
 
-test('两套原卷保持题序，智能卷按 5/5/2/5 无放回抽取并覆盖七章', () => {
-  for (const { source } of cheatsheet.examBlueprints) {
+test('四套原卷保持题序且 2022 卷零重复复用，智能卷按 5/5/2/5 无放回抽取并覆盖七章', () => {
+  for (const bp of cheatsheet.examBlueprints) {
+    const { source, questionIds } = bp;
     for (let i=0; i<(source === 'random_17' ? 100 : 1); i++) {
-      const paper = makePaper(source,questions,points,examFormat.breakdown);
+      const paper = makePaper(bp,questions,points,examFormat.breakdown);
       assert.equal(new Set(paper.map(q => q.id)).size,17);
       assert.deepEqual(paper.map(q => q.type),examFormat.breakdown.flatMap(b => Array(b.count).fill(b.type)));
       if (source === 'random_17') assert.equal(new Set(paper.map(q => q.chapterId)).size,7);
+      else if (Array.isArray(questionIds)) assert.deepEqual(paper.map(q => q.id),questionIds);
       else assert.deepEqual(paper,questions.filter(q => q.source === source));
     }
   }
+  const f22 = cheatsheet.examBlueprints.find(b => b.id === 'final_2022');
+  assert.ok(f22.questionIds.includes('la-mid-075') && f22.questionIds.includes('la-wk-007'));
 });
 
 test('优先度随掌握和错题变化，非法备份不得覆盖进度', () => {

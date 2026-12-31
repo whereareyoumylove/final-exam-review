@@ -47,8 +47,11 @@ const btn = (act,label,value='',cls='',attrs='') =>
   `<button type="button" data-act="${act}" data-value="${esc(value)}" class="${cls}" ${attrs}>${label}</button>`;
 const tabs = { practice: '刷题', exam: '模考', book: '知识点', wrong: '错题本', quick: '速查' };
 const shortTypes = { fill_blank:'填空', single_choice:'单选', multi_choice:'不定项', short_answer:'大题' };
-const sources = { final_2023:'2023 期末原卷', final_2024:'2024 期末原卷', midterm:'历年期中真题',
-  week_14_16:'14–16 周习题课', lesson_1_6:'课 1–6 习题', topic_review:'专题讲义' };
+const sources = {
+  final_2025: '2025 期末原卷(X)', final_2024: '2024 期末原卷', final_2023: '2023 期末原卷',
+  final_2022: '2022 期末原卷(X)', final_extra: '期末分卷补充真题', midterm: '历年期中真题',
+  week_14_16: '14–16 周习题课', lesson_1_6: '课 1–6 习题', topic_review: '专题讲义',
+};
 let course, questions, byId, points, pointById, types, sheet, progress = freshProgress();
 let tab = 'practice', chapter = 1, ranked = false, wrongChapter = '', noticeTimer;
 let exam = null, untimed = false;
@@ -477,22 +480,25 @@ function examCards() {
 
 function startExam(id) {
   if (exam && !exam.result && !confirm('开始新试卷会替换当前未交卷的作答，确定继续吗？')) return;
-  const ids = makePaper(blueprint(id).source,questions,points,course.examFormat.breakdown).map(q => q.id);
+  const ids = makePaper(blueprint(id),questions,points,course.examFormat.breakdown).map(q => q.id);
   exam = { id, ids, at:0, answers:{}, start:Date.now(), spent:0, untimed };
   save();
   go('exam');
 }
 
 function restoreExam(data) {
-  if (!data || !blueprint(data.id) || !Array.isArray(data.ids) || data.ids.length !== 17 ||
+  const bp = data && blueprint(data.id);
+  if (!bp || !Array.isArray(data.ids) || data.ids.length !== 17 ||
       new Set(data.ids).size !== 17 || !Number.isInteger(data.at) || !data.ids[data.at] ||
       !Number.isFinite(data.spent) || data.spent < 0 || !(data.start === null || Number.isFinite(data.start)) ||
       !data.answers || typeof data.answers !== 'object') return;
   const types = course.examFormat.breakdown.flatMap(b => Array(b.count).fill(b.type));
-  const source = blueprint(data.id).source;
+  const { source, questionIds } = bp;
   if (!data.ids.every((id,i) => {
     const q = byId.get(id), response = data.answers[id];
-    return q?.type === types[i] && (source === 'random_17' || q.source === source) &&
+    const validSource = Array.isArray(questionIds) ? id === questionIds[i] :
+      (source === 'random_17' || q?.source === source);
+    return q?.type === types[i] && validSource &&
       (response === undefined || (isMulti(q) ?
       Array.isArray(response) && response.every(key => q.options.some(o => o.key === key)) : typeof response === 'string'));
   })) return;

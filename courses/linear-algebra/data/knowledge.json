@@ -2,7 +2,7 @@
   "courseId": "linear-algebra",
   "courseTitle": "代数与几何（线性代数）",
   "shortTitle": "代数与几何",
-  "subtitle": "哈工大（深圳）期末全范围冲刺 · 7 大章 24 核心考点 · 根据 30 份资料整理 432 题 · 正式 17 题模考",
+  "subtitle": "哈工大（深圳）期末全范围冲刺 · 7 大章 24 核心考点 · 根据 33 份资料整理 473 道去重真题 · 2022–2025 四套 17 题全真模考",
   "examFormat": {
     "totalQuestions": 17,
     "durationMinutes": 120,
@@ -70,7 +70,7 @@
         6,
         7
       ],
-      "tip": "进入「模考」依次完成 2023/2024 两套原卷与智能随机 17 题卷（5 填空 + 5 单选 + 2 不定项 + 5 大题），清空错题本。"
+      "tip": "进入「模考」依次完成 2022–2025 四套期末真题原卷与智能随机 17 题卷（5 填空 + 5 单选 + 2 不定项 + 5 大题），清空错题本。"
     }
   ],
   "chapters": [
@@ -85,7 +85,7 @@
           "id": "kp-1-1",
           "section": "1.1",
           "title": "逆序数、行列式定义与基本性质",
-          "examWeight": 3.0,
+          "examWeight": 3,
           "weightReason": "选填高频基础题，常结合数乘、转置、行变换考符号与倍数",
           "intuition": "n 阶行列式衡量线性变换对 n 维体积的有向缩放倍数：倍数为 0 说明空间被压扁（矩阵不可逆），负号说明定向翻转。",
           "summary": [
@@ -307,7 +307,7 @@
           "id": "kp-2-1",
           "section": "2.1",
           "title": "矩阵运算、特殊矩阵与可逆性判定",
-          "examWeight": 3.0,
+          "examWeight": 3,
           "weightReason": "期中期末概念辨析重灾区，不定项选择题常考乘法不交换、零因子与可逆等价条件",
           "intuition": "矩阵乘法本质是线性变换的复合：先做右边的变换、再做左边的变换，因此一般不可交换，且两个非零矩阵相乘也能得零矩阵。",
           "summary": [
@@ -385,14 +385,18 @@
             "la-les-180",
             "la-les-194",
             "la-les-200",
-            "la-les-203"
+            "la-les-203",
+            "la-f25-010",
+            "la-fx-004",
+            "la-fx-007",
+            "la-fx-009"
           ]
         },
         {
           "id": "kp-2-2",
           "section": "2.2",
           "title": "伴随矩阵 $A^*$、逆矩阵与多项式求逆",
-          "examWeight": 3.0,
+          "examWeight": 3,
           "weightReason": "历年真题必考核心恒等式 $AA^*=|A|E$、$|A^*|=|A|^{n-1}$ 与伴随秩三段论",
           "intuition": "伴随矩阵 $A^*$ 是把每个位置的代数余子式填进去再转置，它与 $A$ 相乘正好凑出对角线上全为 $|A|$ 的数乘阵。",
           "summary": [
@@ -475,14 +479,19 @@
             "la-les-177",
             "la-les-187",
             "la-les-188",
-            "la-les-192"
+            "la-les-192",
+            "la-f25-001"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f22-004",
+            "la-f22-009"
           ]
         },
         {
           "id": "kp-2-3",
           "section": "2.3",
           "title": "初等变换、初等矩阵与矩阵方程",
-          "examWeight": 3.0,
+          "examWeight": 3,
           "weightReason": "左行右列法则与增广初等行变换求解 $AX=B$ 是期末计算标配",
           "intuition": "对矩阵做一次初等行变换，等价于在左边乘上把单位阵做同样行变换得到的初等矩阵；列变换则乘在右边。",
           "summary": [
@@ -552,14 +561,15 @@
             "la-les-174",
             "la-les-181",
             "la-les-196",
-            "la-les-202"
+            "la-les-202",
+            "la-f22-014"
           ]
         },
         {
           "id": "kp-2-4",
           "section": "2.4",
           "title": "分块矩阵与矩阵的秩及秩不等式",
-          "examWeight": 3.0,
+          "examWeight": 3,
           "weightReason": "秩是线性代数的灵魂，证明题与不定项选择高频考查保秩定理与秩不等式",
           "intuition": "矩阵的秩就是它化为行阶梯形后真正独立的非零行数，也是这个线性变换输出空间的维度。",
           "summary": [
@@ -644,7 +654,8 @@
             "la-les-193",
             "la-les-195",
             "la-les-197",
-            "la-les-201"
+            "la-les-201",
+            "la-f22-009"
           ],
           "supplementaryQuestionIds": [
             "la-mid-029"
@@ -663,7 +674,7 @@
           "id": "kp-3-1",
           "section": "3.1",
           "title": "空间向量点积、叉积、混合积与共面面积体积",
-          "examWeight": 5.0,
+          "examWeight": 5,
           "weightReason": "期末必考几何基石，垂直/平行/面积/体积/共面判定高频出选填与大题第一步",
           "intuition": "点积测投影与垂直，叉积造公垂法向量并测平行四边形面积，混合积测三向量撑起的平行六面体有向体积。",
           "summary": [
@@ -715,7 +726,8 @@
             "la-les-132",
             "la-les-133",
             "la-les-134",
-            "la-les-170"
+            "la-les-170",
+            "la-f25-014"
           ]
         },
         {
@@ -938,10 +950,15 @@
             "la-les-155",
             "la-les-156",
             "la-les-157",
-            "la-les-199"
+            "la-les-199",
+            "la-f22-003",
+            "la-f22-007",
+            "la-f25-004"
           ],
           "supplementaryQuestionIds": [
-            "la-f23-016"
+            "la-f23-016",
+            "la-f22-016",
+            "la-f25-016"
           ]
         }
       ]
@@ -957,7 +974,7 @@
           "id": "kp-4-1",
           "section": "4.1",
           "title": "向量组的线性相关、线性无关与线性表示",
-          "examWeight": 4.0,
+          "examWeight": 4,
           "weightReason": "期末选择题与证明题常客，替换引理、部分相关推整体相关、增维保无关高频考查",
           "intuition": "线性相关意味着向量组里至少有一个“多余的跟班”能被其他向量线性凑出来；线性无关则是人人不可替代。",
           "summary": [
@@ -1012,7 +1029,11 @@
             "la-les-224",
             "la-les-225",
             "la-les-226",
-            "la-les-228"
+            "la-les-228",
+            "la-f22-001",
+            "la-f22-006",
+            "la-f25-007",
+            "la-f25-015"
           ]
         },
         {
@@ -1061,7 +1082,10 @@
             "la-les-215",
             "la-les-216",
             "la-les-217",
-            "la-les-221"
+            "la-les-221",
+            "la-f22-011",
+            "la-f22-013",
+            "la-f25-012"
           ]
         },
         {
@@ -1126,14 +1150,15 @@
             "la-mid-042",
             "la-les-207",
             "la-les-208",
-            "la-les-229"
+            "la-les-229",
+            "la-f25-002"
           ]
         },
         {
           "id": "kp-4-4",
           "section": "4.4",
           "title": "非齐次线性方程组解的判定、含参讨论与通解",
-          "examWeight": 4.0,
+          "examWeight": 4,
           "weightReason": "期末必考大题之一：含参数线性方程组分类讨论（无解/唯一解/无穷解）与通解构造",
           "intuition": "非齐次方程的通解 = 一个定位点（特解 $\\eta^*$） + 整个平移方向空间（导出组通解 $\\sum k_i\\xi_i$）。",
           "summary": [
@@ -1185,7 +1210,14 @@
             "la-wk-037",
             "la-wk-038",
             "la-top-014",
-            "la-top-015"
+            "la-top-015",
+            "la-f22-015",
+            "la-fx-002",
+            "la-fx-003"
+          ],
+          "supplementaryQuestionIds": [
+            "la-f22-012",
+            "la-f25-015"
           ]
         }
       ]
@@ -1254,12 +1286,14 @@
             "la-wk-060",
             "la-wk-062",
             "la-top-017",
-            "la-les-006"
+            "la-les-006",
+            "la-f22-004"
           ],
           "supplementaryQuestionIds": [
             "la-f23-016",
             "la-f24-016",
-            "la-top-016"
+            "la-top-016",
+            "la-f25-010"
           ]
         },
         {
@@ -1313,17 +1347,20 @@
             "la-wk-052",
             "la-wk-053",
             "la-wk-061",
-            "la-top-016"
+            "la-top-016",
+            "la-f25-011",
+            "la-f25-017"
           ],
           "supplementaryQuestionIds": [
-            "la-f24-008"
+            "la-f24-008",
+            "la-fx-008"
           ]
         },
         {
           "id": "kp-5-3",
           "section": "5.3",
           "title": "实对称矩阵的正交对角化与施密特正交化",
-          "examWeight": 6.0,
+          "examWeight": 6,
           "weightReason": "期末绝对压轴大题！实对称阵求正交阵 $Q$、反求矩阵 $A$ 与施密特正交化连年必考",
           "intuition": "实对称矩阵不仅总能对角化，而且不同特征值的特征方向天然互相垂直，因此总能找到刚体旋转/反射（正交矩阵 $Q$）把它掰成对角阵。",
           "summary": [
@@ -1364,13 +1401,20 @@
             "la-wk-046",
             "la-wk-055",
             "la-wk-056",
-            "la-top-019"
+            "la-top-019",
+            "la-f22-010",
+            "la-f25-009"
           ],
           "supplementaryQuestionIds": [
             "la-f23-016",
             "la-f24-013",
             "la-f24-016",
-            "la-wk-025"
+            "la-wk-025",
+            "la-f22-016",
+            "la-f22-017",
+            "la-f25-011",
+            "la-f25-016",
+            "la-fx-001"
           ]
         },
         {
@@ -1420,7 +1464,8 @@
             "la-les-080",
             "la-les-124",
             "la-les-126",
-            "la-les-189"
+            "la-les-189",
+            "la-f25-005"
           ]
         }
       ]
@@ -1504,7 +1549,9 @@
           "relatedQuestionIds": [
             "la-f23-016",
             "la-f24-016",
-            "la-top-018"
+            "la-top-018",
+            "la-f22-016",
+            "la-f25-016"
           ],
           "supplementaryQuestionIds": [
             "la-f23-011",
@@ -1555,11 +1602,18 @@
             "la-f23-011",
             "la-f24-007",
             "la-f24-008",
-            "la-f24-017"
+            "la-f24-017",
+            "la-f22-008",
+            "la-f22-017",
+            "la-f25-003",
+            "la-fx-001",
+            "la-fx-005"
           ],
           "supplementaryQuestionIds": [
             "la-f23-017",
-            "la-top-018"
+            "la-top-018",
+            "la-f22-010",
+            "la-f25-009"
           ]
         }
       ]
@@ -1615,7 +1669,9 @@
           "relatedQuestionIds": [
             "la-f23-013",
             "la-wk-022",
-            "la-wk-023"
+            "la-wk-023",
+            "la-f22-012",
+            "la-f25-006"
           ],
           "supplementaryQuestionIds": [
             "la-f24-013",
@@ -1670,17 +1726,22 @@
             "la-wk-026",
             "la-wk-027",
             "la-les-051",
-            "la-les-052"
+            "la-les-052",
+            "la-f25-013"
           ],
           "supplementaryQuestionIds": [
-            "la-top-019"
+            "la-top-019",
+            "la-f22-011",
+            "la-f25-012",
+            "la-f25-017",
+            "la-fx-004"
           ]
         },
         {
           "id": "kp-7-3",
           "section": "7.3",
           "title": "线性变换的矩阵表示、核与像及不同基下相似变换",
-          "examWeight": 3.0,
+          "examWeight": 3,
           "weightReason": "期末必考线性变换基础题：二维旋转/投影矩阵、不同基下 $B=P^{-1}AP$ 与维数定理",
           "intuition": "线性变换 $T$ 在基 $\\alpha$ 下的矩阵 $A$，第 $j$ 列就是把第 $j$ 个基向量扔进变换后的结果 $T(\\alpha_j)$ 在原基下的坐标。",
           "summary": [
@@ -1730,7 +1791,10 @@
             "la-top-009",
             "la-top-010",
             "la-les-158",
-            "la-les-227"
+            "la-les-227",
+            "la-f25-008",
+            "la-fx-006",
+            "la-fx-008"
           ]
         }
       ]
@@ -1857,16 +1921,47 @@
     ],
     "examBlueprints": [
       {
-        "id": "final_2023",
-        "title": "2023 秋期末真题原卷（17 题）",
-        "source": "final_2023",
-        "desc": "官方完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5"
+        "id": "final_2025",
+        "title": "2025 秋期末 X 卷真题原卷（17 题）",
+        "source": "final_2025",
+        "desc": "2025–2026 秋官方 X 卷完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5"
       },
       {
         "id": "final_2024",
         "title": "2024 秋期末真题原卷（17 题）",
         "source": "final_2024",
         "desc": "官方完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5"
+      },
+      {
+        "id": "final_2023",
+        "title": "2023 秋期末真题原卷（17 题）",
+        "source": "final_2023",
+        "desc": "官方完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5"
+      },
+      {
+        "id": "final_2022",
+        "title": "2022 秋期末 X 卷真题原卷（17 题）",
+        "source": "final_2022",
+        "questionIds": [
+          "la-f22-001",
+          "la-mid-075",
+          "la-f22-003",
+          "la-f22-004",
+          "la-wk-007",
+          "la-f22-006",
+          "la-f22-007",
+          "la-f22-008",
+          "la-f22-009",
+          "la-f22-010",
+          "la-f22-011",
+          "la-f22-012",
+          "la-f22-013",
+          "la-f22-014",
+          "la-f22-015",
+          "la-f22-016",
+          "la-f22-017"
+        ],
+        "desc": "2022–2023 秋官方 X 卷完整结构：填空 5 + 单选 5 + 不定项 2 + 大题 5（2 题与期中/习题课同题复用）"
       },
       {
         "id": "random_mock",

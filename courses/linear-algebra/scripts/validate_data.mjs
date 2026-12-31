@@ -32,7 +32,7 @@ export function validateLinearAlgebra() {
   check(course?.storageKey === 'fer_v1_linear-algebra' && course.path === './courses/linear-algebra/', '门户路径或进度键错误');
   check(knowledge.courseId === course?.id && bank.courseId === course?.id, 'courseId 不一致');
   check(chapters.length === 7 && unique(chapters.map(c => c.id)), '应有 7 个不同章节');
-  check(questions.length === 432 && bank.totalCount === questions.length, '题库应有 432 题且 totalCount 一致');
+  check(questions.length === 473 && bank.totalCount === questions.length, '题库应有 473 题且 totalCount 一致');
   check(examFormat.totalQuestions === 17 && examFormat.durationMinutes === 120 &&
     examFormat.breakdown.length === 4 && examFormat.breakdown.every(({ type, count }, i) =>
       type === Object.keys(format)[i] && count === format[type]), '模考结构或时长有误');
@@ -93,11 +93,17 @@ export function validateLinearAlgebra() {
       }
     }
   }
-  for (const source of ['final_2023', 'final_2024']) {
-    const paper = questions.filter(q => q.source === source);
-    check(paper.length === 17, `${source} 原卷应有 17 题`);
+  const fixedBlueprints = knowledge.cheatsheet.examBlueprints.filter(b => b.source !== 'random_17');
+  check(fixedBlueprints.length === 4, '应配置 4 套期末全真模考原卷（2022–2025）');
+  const expectedTypes = Object.entries(format).flatMap(([type, count]) => Array(count).fill(type));
+  for (const bp of fixedBlueprints) {
+    const paper = Array.isArray(bp.questionIds)
+      ? bp.questionIds.map(id => byId.get(id)).filter(Boolean)
+      : questions.filter(q => q.source === bp.source);
+    check(paper.length === 17 && unique(paper.map(q => q.id)), `${bp.id} 原卷应有 17 道互异题`);
+    check(paper.every((q, i) => q.type === expectedTypes[i]), `${bp.id} 题型顺序应为 5 填空 + 5 单选 + 2 不定项 + 5 大题`);
     for (const [type, count] of Object.entries(format)) {
-      check(paper.filter(q => q.type === type).length === count, `${source} 应有 ${count} 道 ${type}`);
+      check(paper.filter(q => q.type === type).length === count, `${bp.id} 应有 ${count} 道 ${type}`);
     }
   }
 
@@ -139,7 +145,7 @@ export function validateLinearAlgebra() {
   audit(bank, 'questions');
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`代数与几何 · ${chapters.length} 章 / ${points.size} 考点 / 权重 ${weight.toFixed(1)}% / 6 个图解`);
-  console.log(`${questions.length} 题 · 2023、2024 期末各 17 题（5 + 5 + 2 + 5）`);
+  console.log(`${questions.length} 题 · 2022–2025 四套期末原卷各 17 题（5 + 5 + 2 + 5）`);
   console.log(`KaTeX ${katex.version} · ${formulas} 段公式 / ${fonts.length} 个本地字体`);
 }
 

@@ -70,7 +70,13 @@ export function priority(points, progress) {
     .sort((a,b) => b.score - a.score);
 }
 
-export function makePaper(source, questions, points, breakdown) {
+export function makePaper(spec, questions, points, breakdown) {
+  const blueprint = spec && typeof spec === 'object' ? spec : { source: spec };
+  const source = blueprint.source;
+  if (Array.isArray(blueprint.questionIds)) {
+    const byId = new Map(questions.map(q => [q.id, q]));
+    return blueprint.questionIds.map(id => byId.get(id)).filter(Boolean);
+  }
   const paper = [];
   const covered = new Set();
   for (const { type, count } of breakdown) {

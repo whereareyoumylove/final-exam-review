@@ -4,14 +4,21 @@
 
 ## 当前状态
 
-2026-12-30 · `main` · `done`
+2026-12-31 · `main` · `done`
 
-课程分支 `feat/course-linear-algebra` 的 `8ccef57` 已在 `6a37e34` 合入主分支。共 7 章、24 个考点、432 道题。
-学习进度键为 `fer_v1_linear-algebra`，离线缓存版本为 `v2`。
+在原有 432 题基础上，已完成 3 份新期末试卷 PDF（`22、23期末X(1).pdf`、`1.2024期末-空白试卷-x.pdf`、`2025期末-试卷（综合）无答案版.pdf`）的逐题去重、Python 精确验算与合并入库，当前共 **7 章、24 个考点、473 道去重真题**（含 100 道三星难题）。
+学习进度键保持 `fer_v1_linear-algebra`（完全兼容既有本地进度与备份），离线缓存版本已升级至 `v3`。
+
+### 2026-12-31 新增真题与模考扩展明细
+- **新增 41 道完全不重复真题**（总计 `432 → 473` 题）：
+  - **2022–2023 秋期末 X 卷**（`final_2022`，新增 15 题 `la-f22-001`–`la-f22-017`；填空#2 复用 `la-mid-075`、填空#5 复用 `la-wk-007`，零重复组成完整 17 题原卷）。
+  - **2025–2026 秋期末 X 卷**（`final_2025`，新增完整 17 题 `la-f25-001`–`la-f25-017`，无答案版全部经 Python 精确有理数验算并补全分步解析）。
+  - **期末分卷补充真题**（`final_extra`，新增 9 题 `la-fx-001`–`la-fx-009`：含 2025 CDE 专属 4 题、2024 X 卷专属 3 题、2023 X 卷专属 2 题）。
+- **全真模考扩展至 4 套原卷 + 1 套智能随机卷**：`examBlueprints` 支持 `final_2025`、`final_2024`、`final_2023`、`final_2022`（通过 `questionIds` 精确按原卷题序复用 2 道已有真题）与 `random_mock`。
+- **二次型薄弱考点显著补强**：`kp-6-1` 专刷扩至 8 题，`kp-6-2` 专刷扩至 13 题，全章去重达 19 题（均为官方历年真题）。
+- **全量校验通过**：`node scripts/validate_data.mjs`（473 题 / 9,836 段 KaTeX 公式 0 报错 / 20 个本地字体 / 4 套 17 题原卷）与 `node --test courses/linear-algebra/scripts/test_linear_algebra.mjs`（7/7 通过）。
 
 在 `courses/linear-algebra/` 目录运行 `node scripts/validate_data.mjs` 可单独校验本课程。另可在本目录运行 `node --test scripts/test_linear_algebra.mjs` 执行[专项测试](./scripts/test_linear_algebra.mjs)。
-
-目录调整后已重新校验 432 道题、8,770 段公式和 20 个本地字体，7 项专项测试全部通过。
 
 ## 开发与验收记录
 
