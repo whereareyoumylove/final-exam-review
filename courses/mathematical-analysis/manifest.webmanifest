@@ -1,0 +1,13 @@
+{
+  "name": "数学分析（1） / 微积分（上）期末复习",
+  "short_name": "数学分析（1）",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6fb",
+  "theme_color": "#5b3a8c",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

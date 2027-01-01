@@ -37,6 +37,18 @@
       "tags": ["65条精准背诵", "红笔重点标记", "防串台对比", "259道关联题"],
       "status": "active",
       "storageKey": "fer_v1_xi-thought"
+    },
+    {
+      "id": "mathematical-analysis",
+      "title": "数学分析（1） / 微积分（上）",
+      "shortTitle": "数学分析",
+      "term": "2026 秋",
+      "description": "哈工大（威海 / 一校三区）期末复习，涵盖 6 章 24 个核心考点。整合公式手册与期中考点手册，收录 2023–2025 期中/期末卷、期末测试卷、习题集 3 套模拟及 2019–2021 威海 7 套真题共 15 套原卷 269 道去重真题。支持离线公式、数据驱动模考与 6 个微积分交互图解。",
+      "path": "./courses/mathematical-analysis/",
+      "accent": "#5b3a8c",
+      "tags": ["6大章269题", "15套原卷模考", "LaTeX公式", "6个微积分图解"],
+      "status": "active",
+      "storageKey": "fer_v1_mathematical-analysis"
     }
   ]
 }

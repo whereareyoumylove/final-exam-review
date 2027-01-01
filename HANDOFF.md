@@ -9,6 +9,7 @@
 - [计算思维与人工智能](./courses/computational-thinking-ai/HANDOFF.md)
 - [代数与几何（线性代数）](./courses/linear-algebra/HANDOFF.md)
 - [习思想 65 条 · 划重点背诵台](./courses/xi-thought/HANDOFF.md)
+- [数学分析（1） / 微积分（上）](./courses/mathematical-analysis/HANDOFF.md)
 
 ## 共用门户与部署
 
