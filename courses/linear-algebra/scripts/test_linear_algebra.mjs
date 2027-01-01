@@ -39,6 +39,29 @@ test('原卷的矩阵相等和讲义修订版的秩相等分别判分，回忆�
   assert.ok(correct(recalled,['D']));
 });
 
+test('历年期末与补录 X 卷可按来源筛选，填空和单选独立判分', () => {
+  const state = freshProgress();
+  const from = source => questions.filter(q => matchesPractice(q,{source},state));
+  const past = from('final_2013_2021');
+  assert.equal(past.length,136);
+  assert.ok(past.every(q => /^la-f(1[3-9]|2[01])-/.test(q.id)));
+  assert.deepEqual(from('final_extra').slice(-3).map(q => q.id),['la-fx-010','la-fx-011','la-fx-012']);
+  for (const [duplicate,original] of [
+    ['la-f13-006','la-les-218'], ['la-f13-011','la-les-070'], ['la-f18-013','la-wk-028'],
+  ]) {
+    assert.ok(!byId.has(duplicate) && byId.has(original),duplicate);
+  }
+  for (const [id,right,wrong] of [
+    ['la-f13-003','27/2','27'], ['la-f13-007','A','B'],
+    ['la-f17-001','4(a+b)','4a+b'], ['la-f17-006','C','A'],
+    ['la-f21-003','−5','5'], ['la-f21-010','D','C'],
+    ['la-fx-010','＄１２＄','9'], ['la-fx-011','B','C'], ['la-fx-012','A','B'],
+  ]) {
+    assert.ok(correct(byId.get(id),right),id);
+    assert.ok(!correct(byId.get(id),wrong),id);
+  }
+});
+
 test('全库每题只有一个主考点，综合题可跨考点练习并共享进度', () => {
   const primary = points.flatMap(p => p.relatedQuestionIds);
   assert.deepEqual(primary.sort(), [...byId.keys()].sort());
@@ -51,8 +74,10 @@ test('全库每题只有一个主考点，综合题可跨考点练习并共享�
   assert.equal(byId.get('la-mid-029').knowledgePointId,'kp-1-2');
   const quadratic = points.filter(p => p.id.startsWith('kp-6-'));
   const [standard,definite] = quadratic.map(practiceIds);
-  assert.deepEqual([standard.length,definite.length],[8,13]);
-  assert.equal(new Set([...standard,...definite]).size,19);
+  assert.deepEqual([standard.length,definite.length],[18,30]);
+  assert.equal(new Set([...standard,...definite]).size,46);
+  assert.ok(['la-f16-015','la-f17-014','la-f18-014'].every(id => standard.includes(id)));
+  assert.ok(['la-f15-014','la-f16-014'].every(id => definite.includes(id)));
   assert.ok(standard.includes('la-wk-045') && standard.includes('la-wk-046') && standard.includes('la-f25-016'));
   assert.ok(definite.includes('la-f23-017') && definite.includes('la-f22-008') && definite.includes('la-f25-003'));
   const state = freshProgress();
@@ -75,16 +100,20 @@ test('关联题预览为单行纯文本，相同的选择题题干可根据选�
   assert.equal(repeated.length,4);
   assert.equal(new Set(repeated.map(questionPreview)).size,repeated.length);
   assert.match(questionPreview(byId.get('la-top-018')),/x₁²/);
+  assert.match(questionPreview(byId.get('la-f13-016')),/α₂,…,α_m/);
+  assert.match(questionPreview(byId.get('la-f16-016')),/∀λ∈/);
+  const fractions = questionPreview(byId.get('la-f21-003'));
+  assert.ok(fractions.includes('4/(√18)') && fractions.includes('-2/3,-1/3,2/3'));
 });
 
 test('三星筛选可叠加来源、题型、章节、考点、掌握和错题状态', () => {
   const state = freshProgress();
   const pick = (filters,ids) => questions.filter(q => matchesPractice(q,filters,state,ids));
   const filter = {hardOnly:true};
-  assert.equal(pick({}).length,473);
-  assert.equal(pick(filter).length,100);
+  assert.equal(pick({}).length,612);
+  assert.equal(pick(filter).length,124);
   assert.ok(pick(filter).every(q => q.difficulty === 3));
-  assert.equal(pick({...filter,type:'fill_blank'}).length,0);
+  assert.deepEqual(pick({...filter,type:'fill_blank'}).map(q => q.id),['la-f18-002']);
   const scope = {...filter,source:'final_2023',type:'short_answer',chapter:'6'};
   assert.deepEqual(pick(scope).map(q => q.id),['la-f23-016']);
   const ids = new Set(practiceIds(points.find(p => p.id === 'kp-6-2')));

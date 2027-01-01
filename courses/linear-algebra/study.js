@@ -26,7 +26,7 @@ const symbols = {
   alpha:'α', beta:'β', gamma:'γ', Gamma:'Γ', lambda:'λ', Lambda:'Λ', theta:'θ', mu:'μ',
   pi:'π', Pi:'Π', xi:'ξ', eta:'η', varepsilon:'ε', ell:'ℓ', in:'∈', times:'×', cdot:'·',
   neq:'≠', ne:'≠', ge:'≥', le:'≤', pm:'±', mid:'|', iff:'⇔', to:'→', perp:'⊥', sim:'∼',
-  dots:'…', cdots:'…', vdots:'⋮', ddots:'⋱', sum:'∑', sqrt:'√', quad:' ', qquad:' ',
+  dots:'…', ldots:'…', cdots:'…', vdots:'⋮', ddots:'⋱', sum:'∑', sqrt:'√', forall:'∀', quad:' ', qquad:' ',
   sin:'sin ', cos:'cos ', circ:'°', xrightarrow:'→',
 };
 
@@ -38,7 +38,11 @@ export function questionPreview(q) {
   return prompt.replace(/\\underline\{\\hspace\{[^}]+\}\}/g,'____')
     .replace(/\\begin\{(\w+)\}/g,(_,env) => env === 'vmatrix' ? '|' : '[')
     .replace(/\\end\{(\w+)\}/g,(_,env) => env === 'vmatrix' ? '|' : ']')
-    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1)/($2)')
+    .replace(/\\sqrt\{(\d+)\}/g,'√$1')
+    .replace(/\\d?frac(\d)(\d)/g,'$1/$2')
+    .replace(/\\d?frac(\d)\{([^{}]+)\}/g,'$1/($2)')
+    .replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1)/($2)')
+    .replace(/\^\{\\mathrm\{T\}\}/g,'ᵀ')
     .replace(/\\\\/g,'；').replace(/\\([a-zA-Z]+)/g,(_,cmd) => symbols[cmd] ?? '')
     .replace(/\^\{-1\}/g,'⁻¹').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^T/g,'ᵀ')
     .replace(/_(\d+|\{\d+\})/g,(_,n) => n.replace(/[{}]/g,'').replace(/\d/g,d => '₀₁₂₃₄₅₆₇₈₉'[d]))

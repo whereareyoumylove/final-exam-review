@@ -32,7 +32,10 @@ export function validateLinearAlgebra() {
   check(course?.storageKey === 'fer_v1_linear-algebra' && course.path === './courses/linear-algebra/', '门户路径或进度键错误');
   check(knowledge.courseId === course?.id && bank.courseId === course?.id, 'courseId 不一致');
   check(chapters.length === 7 && unique(chapters.map(c => c.id)), '应有 7 个不同章节');
-  check(questions.length === 473 && bank.totalCount === questions.length, '题库应有 473 题且 totalCount 一致');
+  check(questions.length === 612 && bank.totalCount === questions.length, '题库应有 612 题且 totalCount 一致');
+  const pastFinals = questions.filter(q => q.source === 'final_2013_2021').length;
+  const extraFinals = questions.filter(q => q.source === 'final_extra').length;
+  check(pastFinals === 136 && extraFinals === 12, '2013–2021 历年期末真题应有 136 题，分卷补充应有 12 题');
   check(examFormat.totalQuestions === 17 && examFormat.durationMinutes === 120 &&
     examFormat.breakdown.length === 4 && examFormat.breakdown.every(({ type, count }, i) =>
       type === Object.keys(format)[i] && count === format[type]), '模考结构或时长有误');
@@ -145,7 +148,8 @@ export function validateLinearAlgebra() {
   audit(bank, 'questions');
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`代数与几何 · ${chapters.length} 章 / ${points.size} 考点 / 权重 ${weight.toFixed(1)}% / 6 个图解`);
-  console.log(`${questions.length} 题 · 2022–2025 四套期末原卷各 17 题（5 + 5 + 2 + 5）`);
+  console.log(`${questions.length} 题 · 2013–2021 历年期末真题 ${pastFinals} 题 / 分卷补充 ${extraFinals} 题`);
+  console.log('2022–2025 四套期末原卷各 17 题（5 + 5 + 2 + 5）');
   console.log(`KaTeX ${katex.version} · ${formulas} 段公式 / ${fonts.length} 个本地字体`);
 }
 

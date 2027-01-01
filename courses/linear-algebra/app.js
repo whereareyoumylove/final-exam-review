@@ -49,7 +49,8 @@ const tabs = { practice: '刷题', exam: '模考', book: '知识点', wrong: '�
 const shortTypes = { fill_blank:'填空', single_choice:'单选', multi_choice:'不定项', short_answer:'大题' };
 const sources = {
   final_2025: '2025 期末原卷(X)', final_2024: '2024 期末原卷', final_2023: '2023 期末原卷',
-  final_2022: '2022 期末原卷(X)', final_extra: '期末分卷补充真题', midterm: '历年期中真题',
+  final_2022: '2022 期末原卷(X)', final_2013_2021: '2013–2021 历年期末真题',
+  final_extra: '期末分卷补充真题', midterm: '历年期中真题',
   week_14_16: '14–16 周习题课', lesson_1_6: '课 1–6 习题', topic_review: '专题讲义',
 };
 let course, questions, byId, points, pointById, types, sheet, progress = freshProgress();
@@ -355,7 +356,7 @@ function list(items,tag='ul') {
 
 function pointCard(p) {
   const ids = practiceIds(p);
-  const order = ['final_2023','final_2024','week_14_16'];
+  const order = ['final_2023','final_2024','week_14_16','final_2025','final_2022','final_extra','final_2013_2021'];
   const rank = q => order.includes(q.source) ? order.indexOf(q.source) : order.length;
   const qs = ids.map(id => byId.get(id)).sort((a,b) => rank(a)-rank(b));
   return `<article class="panel point" id="${p.id}">
