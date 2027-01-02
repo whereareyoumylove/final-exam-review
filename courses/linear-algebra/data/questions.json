@@ -1,7 +1,7 @@
 {
   "courseId": "linear-algebra",
   "version": "1.0.0",
-  "totalCount": 612,
+  "totalCount": 650,
   "questions": [
     {
       "id": "la-f23-001",
@@ -16176,6 +16176,1076 @@
       "answer": "A",
       "explanation": "把 $B$ 按列写成 $(b_1,\\ldots,b_p)$，则 $AB=0$ 意味着每列都满足 $Ab_j=0$。若 $R(A)=n$，则 $AX=0$ 的解空间维数为 $n-R(A)=0$，所以各列均为零，选 A。\n其余三项可用同一个反例排除。取 $A=\\operatorname{diag}(1,0,0)$，$B=\\begin{pmatrix}0&0&0\\\\1&0&0\\\\0&0&0\\end{pmatrix}$。此时 $AB=0$，但两个矩阵均非零，排除 B。将 $B$ 的第二行转置得到 $(1,0,0)^{\\mathrm{T}}$，左乘 $A$ 后仍为该非零向量，排除 C。又有 $R(A)+R(B)=1+1=2<3$，排除 D。",
       "pitfall": "$AB=0$ 约束的是 $B$ 的列向量。$A$ 列满秩时即使不是方阵，齐次方程组也只有零解，不能直接假设 $A^{-1}$ 存在。"
+    },
+    {
+      "id": "la-gw-001",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-2",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 填空#多项式求逆（第39页）",
+      "difficulty": 1,
+      "tags": [
+        "多项式求逆",
+        "逆矩阵",
+        "2010"
+      ],
+      "prompt": "若方阵 $A$ 满足 $A^2-4A+3E=0$，则 $A^{-1}=\\underline{\\hspace{2em}}$。",
+      "answer": "$\\frac{4E-A}{3}$",
+      "acceptedAnswers": [
+        "$\\frac{4E-A}{3}$",
+        "\\frac{4E-A}{3}",
+        "(4E-A)/3",
+        "(4I-A)/3",
+        "\\frac{1}{3}(4E-A)",
+        "\\frac{4I-A}{3}"
+      ],
+      "explanation": "将常数项移到右边并变号，得 $4A-A^2=3E$。提取公因式可得 $A(4E-A)=(4E-A)A=3E$。\n两边同除以 $3$，得到 $A\\cdot\\frac{4E-A}{3}=\\frac{4E-A}{3}\\cdot A=E$。由逆矩阵的定义，$A$ 可逆且 $A^{-1}=\\frac{4E-A}{3}$。",
+      "pitfall": "移项后要同时处理两个含 $A$ 的项。写成 $\\frac{A-4E}{3}$ 会使乘积等于 $-E$。"
+    },
+    {
+      "id": "la-gw-002",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-3",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 解答#矩阵方程（第52页）",
+      "difficulty": 2,
+      "tags": [
+        "矩阵方程",
+        "伴随矩阵",
+        "逆矩阵",
+        "2011"
+      ],
+      "prompt": "设 $A=\\begin{pmatrix}2&1&0\\\\1&1&0\\\\0&0&1\\end{pmatrix}$，矩阵 $B$ 满足 $A^{-1}=A^*B+B$，求 $B$。",
+      "answer": "$B=\\begin{pmatrix}\\frac25&-\\frac15&0\\\\-\\frac15&\\frac35&0\\\\0&0&\\frac12\\end{pmatrix}$",
+      "explanation": "按第三行展开得 $|A|=2\\cdot1-1\\cdot1=1$，因而 $AA^*=|A|E=E$。\n在原等式两边左乘 $A$，得 $E=AA^*B+AB=(E+A)B$，其中\n$$E+A=\\begin{pmatrix}3&1&0\\\\1&2&0\\\\0&0&2\\end{pmatrix}.$$\n左上角二阶块的行列式为 $3\\cdot2-1=5$，其逆为 $\\frac15\\begin{pmatrix}2&-1\\\\-1&3\\end{pmatrix}$。右下角的标量块取倒数，故\n$$B=(E+A)^{-1}=\\begin{pmatrix}\\frac25&-\\frac15&0\\\\-\\frac15&\\frac35&0\\\\0&0&\\frac12\\end{pmatrix}.$$",
+      "pitfall": "要左乘 $A$ 才能把 $AA^*$ 合并。一般不能把 $A^*BA$ 改写成 $A^*AB$。"
+    },
+    {
+      "id": "la-gw-003",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-2",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 填空#线面交点（第58页）",
+      "difficulty": 1,
+      "tags": [
+        "线面交点",
+        "直线参数方程",
+        "2011"
+      ],
+      "prompt": "直线 $l:\\frac{x-5}{2}=\\frac{y+3}{-2}=\\frac{z-1}{3}$ 与平面 $\\pi:x+2y-5z-11=0$ 的交点为 $\\underline{\\hspace{2em}}$。",
+      "answer": "$(3,-1,-2)$",
+      "acceptedAnswers": [
+        "$(3,-1,-2)$",
+        "(3,-1,-2)",
+        "3,-1,-2",
+        "（3，-1，-2）"
+      ],
+      "explanation": "令三个比值都等于 $t$，得到 $x=5+2t,\\ y=-3-2t,\\ z=1+3t$。\n将它们代入平面方程，得 $(5+2t)+2(-3-2t)-5(1+3t)-11=-17-17t=0$，所以 $t=-1$。\n代回直线参数方程，交点为 $(5-2,-3+2,1-3)=(3,-1,-2)$。",
+      "pitfall": "第二个比值中分母为 $-2$，解出的是 $y=-3-2t$。"
+    },
+    {
+      "id": "la-gw-004",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2021期末 · 填空#两向量线性相关（第75页）",
+      "difficulty": 1,
+      "tags": [
+        "两向量线性相关",
+        "比例系数",
+        "2021"
+      ],
+      "prompt": "已知向量 $(1,-1,3)^T$ 与 $(2,-2,t)^T$ 线性相关，则 $t=\\underline{\\hspace{2em}}$。",
+      "answer": "6",
+      "acceptedAnswers": [
+        "6",
+        "$6$",
+        "t=6"
+      ],
+      "explanation": "第一个向量非零，两向量线性相关说明存在数 $k$ 使 $(2,-2,t)^T=k(1,-1,3)^T$。\n由第一分量知 $k=2$，第二分量也满足 $-2=2(-1)$。比较第三分量，得 $t=2\\cdot3=6$。",
+      "pitfall": "两个向量的所有对应分量必须满足同一个倍数关系。"
+    },
+    {
+      "id": "la-gw-005",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "管炜速通 · 单选#线性无关（第75页）",
+      "difficulty": 2,
+      "tags": [
+        "线性无关",
+        "向量组的秩",
+        "行列式",
+        "管炜速通"
+      ],
+      "prompt": "下列向量组中线性无关的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(2,1,3)^T,\\ (0,4,5)^T,\\ (0,0,0)^T$"
+        },
+        {
+          "key": "B",
+          "text": "$(1,0,-2)^T,\\ (2,4,0)^T,\\ (-1,6,7)^T$"
+        },
+        {
+          "key": "C",
+          "text": "$(2,3)^T,\\ (4,1)^T,\\ (5,2)^T$"
+        },
+        {
+          "key": "D",
+          "text": "$(1,1,1)^T,\\ (2,2,2)^T,\\ (1,2,1)^T$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A 含零向量，因此线性相关。C 中三个向量都在 $\\mathbb R^2$ 中，秩至多为 $2$，也线性相关。D 中第二个向量是第一个向量的 $2$ 倍。\n将 B 中三个向量按列排成方阵，按第一行展开得\n$$\\begin{vmatrix}1&2&-1\\\\0&4&6\\\\-2&0&7\\end{vmatrix}=28-2\\cdot12-8=-4\\ne0.$$\n因此 B 的三个列向量线性无关。",
+      "pitfall": "先数分量和向量个数。C 中即使任意两向量不成比例，三个二维向量仍然线性相关。"
+    },
+    {
+      "id": "la-gw-006",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 填空#线性表示（第76页）",
+      "difficulty": 3,
+      "tags": [
+        "线性表示",
+        "参数讨论",
+        "增广矩阵",
+        "2011"
+      ],
+      "prompt": "已知 $\\alpha_1=(1,0,-1,2)^T,\\ \\alpha_2=(2,-1,-2,6)^T,\\ \\alpha_3=(3,1,t,4)^T,\\ \\beta=(4,-1,-5,10)^T$，且 $\\beta$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，则 $t=\\underline{\\hspace{2em}}$。",
+      "answer": "-3",
+      "acceptedAnswers": [
+        "-3",
+        "$-3$",
+        "t=-3"
+      ],
+      "explanation": "令 $e_3=(0,0,1,0)^T$。利用第一、二分量消元，得\n$$\\alpha_3-(5\\alpha_1-\\alpha_2)=(t+3)e_3,\\qquad \\beta-(2\\alpha_1+\\alpha_2)=-e_3.$$\n当 $t\\ne-3$ 时，$e_3=\\frac{\\alpha_3-5\\alpha_1+\\alpha_2}{t+3}$，因而 $\\beta=2\\alpha_1+\\alpha_2-e_3$ 能被表示。\n当 $t=-3$ 时，$\\alpha_3=5\\alpha_1-\\alpha_2$。此时三个向量的第三分量均为第一分量的相反数，任何线性组合也满足这一关系，但 $\\beta$ 的第三分量为 $-5\\ne-4$，故不能被表示。因此 $t=-3$。",
+      "pitfall": "四个向量相关并不能单独说明 $\\beta$ 能否由前三个表示，还要检查前三个向量本身的秩。"
+    },
+    {
+      "id": "la-gw-007",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 单选#线性表示（第77页）",
+      "difficulty": 2,
+      "tags": [
+        "线性表示",
+        "向量组的秩",
+        "线性相关",
+        "2010"
+      ],
+      "prompt": "设向量组 $\\mathrm I:\\alpha_1,\\alpha_2,\\ldots,\\alpha_r$ 可由向量组 $\\mathrm{II}:\\beta_1,\\beta_2,\\ldots,\\beta_s$ 线性表示，则下列命题正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "当 $r>s$ 时，向量组 $\\mathrm I$ 线性相关"
+        },
+        {
+          "key": "B",
+          "text": "当 $r<s$ 时，向量组 $\\mathrm I$ 线性相关"
+        },
+        {
+          "key": "C",
+          "text": "当 $r>s$ 时，向量组 $\\mathrm{II}$ 线性相关"
+        },
+        {
+          "key": "D",
+          "text": "当 $r<s$ 时，向量组 $\\mathrm{II}$ 线性相关"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由线性表示关系，组 $\\mathrm I$ 张成的空间包含在组 $\\mathrm{II}$ 张成的空间中，所以 $r(\\mathrm I)\\le r(\\mathrm{II})\\le s$。若 $r>s$，则 $r(\\mathrm I)<r$，组 $\\mathrm I$ 线性相关，A 正确。\n取标准基向量 $e_1,e_2$。若组 $\\mathrm I$ 为 $(e_1)$，组 $\\mathrm{II}$ 为 $(e_1,e_2)$，则 $r<s$ 且两组都线性无关，排除 B、D。\n若组 $\\mathrm I$ 为 $(e_1,2e_1)$，组 $\\mathrm{II}$ 为 $(e_1)$，则 $r>s$ 但组 $\\mathrm{II}$ 线性无关，排除 C。",
+      "pitfall": "可由另一组线性表示只能保证秩不超过另一组的秩，向量个数可以更多。"
+    },
+    {
+      "id": "la-gw-008",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-1",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 单选#零矩阵乘积（第77页）",
+      "difficulty": 2,
+      "tags": [
+        "零矩阵乘积",
+        "列向量线性相关",
+        "齐次方程组",
+        "2011"
+      ],
+      "prompt": "设 $A,B$ 均为非零矩阵，且 $AB=0$，则必有（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$B$ 的列向量组线性相关"
+        },
+        {
+          "key": "B",
+          "text": "$B$ 的列向量组线性无关"
+        },
+        {
+          "key": "C",
+          "text": "$A$ 的列向量组线性相关"
+        },
+        {
+          "key": "D",
+          "text": "$A$ 的列向量组线性无关"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由于 $B\\ne0$，可从 $B$ 中取出一个非零列向量 $b$。由 $AB=0$ 得 $Ab=0$。设 $A=(a_1,\\ldots,a_n)$，则 $b_1a_1+\\cdots+b_na_n=0$，且系数不全为零。因此 $A$ 的列向量组线性相关，C 成立，D 不成立。\n取 $A=\\begin{pmatrix}1&0\\end{pmatrix}$。若 $B=(0,1)^T$，则 $AB=0$ 且 $B$ 的列向量组线性无关，排除 A。若 $B=\\begin{pmatrix}0&0\\\\1&1\\end{pmatrix}$，则 $AB=0$ 且 $B$ 的两列相同，排除 B。",
+      "pitfall": "条件只要求矩阵乘法有意义。若擅自假设 $B$ 为方阵，就会误选 A。"
+    },
+    {
+      "id": "la-gw-009",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-2",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 单选#向量组等价（第80页）",
+      "difficulty": 3,
+      "tags": [
+        "向量组等价",
+        "系数矩阵",
+        "行列式",
+        "2011"
+      ],
+      "prompt": "已知向量组 $\\mathrm I:\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性无关，则与 $\\mathrm I$ 等价的向量组是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\alpha_1+\\alpha_2,\\ \\alpha_2+\\alpha_3,\\ \\alpha_3+\\alpha_4,\\ \\alpha_4+\\alpha_1$"
+        },
+        {
+          "key": "B",
+          "text": "$\\alpha_1-\\alpha_2,\\ \\alpha_2-\\alpha_3,\\ \\alpha_3-\\alpha_4,\\ \\alpha_4-\\alpha_1$"
+        },
+        {
+          "key": "C",
+          "text": "$\\alpha_1+\\alpha_2,\\ \\alpha_2-\\alpha_3,\\ \\alpha_3+\\alpha_4,\\ \\alpha_4-\\alpha_1$"
+        },
+        {
+          "key": "D",
+          "text": "$\\alpha_1+\\alpha_2,\\ \\alpha_2-\\alpha_3,\\ \\alpha_3-\\alpha_4,\\ \\alpha_4-\\alpha_1$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "四个新向量都由原组线性表示。原组的秩为 $4$，故新组与原组等价当且仅当新组的系数矩阵可逆。\n写 $\\alpha_5=\\alpha_1$，将第 $j$ 个新向量记为 $\\alpha_j+s_j\\alpha_{j+1}$，其中 $s_j=\\pm1$。按列写出系数矩阵，按第一行展开得\n$$\\det\\begin{pmatrix}1&0&0&s_4\\\\s_1&1&0&0\\\\0&s_2&1&0\\\\0&0&s_3&1\\end{pmatrix}=1-s_1s_2s_3s_4.$$\nA、B、C 分别有 $0,4,2$ 个负号，行列式均为 $0$。D 有 $3$ 个负号，行列式为 $2$，故选 D。",
+      "pitfall": "幻灯片旁注标为 C，但 C 的四个向量满足 $v_1-v_2-v_3+v_4=0$。应以题面中的加减号逐项验算。"
+    },
+    {
+      "id": "la-gw-010",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-2",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "管炜速通 · 填空#正交矩阵（第83页）",
+      "difficulty": 3,
+      "tags": [
+        "正交矩阵",
+        "伴随矩阵",
+        "实特征值",
+        "行列式",
+        "管炜速通"
+      ],
+      "prompt": "已知 $n$ 阶矩阵 $A$ 是正交矩阵，即 $AA^T=A^TA=E$。按课件仅讨论实特征值的约定，下列结论中正确的个数是 $\\underline{\\hspace{2em}}$。\n（1）$|A|=1$ 或 $-1$。\n（2）$A^*=A^T$ 或 $A^*=-A^T$。\n（3）$A$ 的列向量组和行向量组都是正交向量组。\n（4）$A$ 的列向量和行向量都是单位向量。\n（5）$A$ 的特征值只能是 $1$ 或 $-1$。\n（6）$A^2$ 也是正交矩阵。\n（7）设 $n$ 阶矩阵 $A,B$ 都是正交矩阵且 $|A|=-|B|$，则 $A+B$ 不可逆。",
+      "answer": "7",
+      "acceptedAnswers": [
+        "7",
+        "$7$",
+        "7个"
+      ],
+      "explanation": "（1）由 $|A|^2=|A^TA|=1$ 得 $|A|=\\pm1$。（2）由 $A^{-1}=A^T$ 得 $A^*=|A|A^T=\\pm A^T$。\n（3）（4）$A^TA$ 与 $AA^T$ 分别记录列、行向量的两两内积。单位矩阵的非对角元为 $0$，对角元为 $1$，所以各组向量两两正交且长度为 $1$。\n（5）若 $Ax=\\lambda x$，其中 $\\lambda$ 为实数，$x$ 是非零实向量，则 $x^Tx=x^TA^TAx=\\lambda^2x^Tx$。因此 $\\lambda^2=1$。\n（6）$(A^2)^TA^2=A^T(A^TA)A=E$。\n（7）由 $A(A^T+B^T)B=B+A$，两边取行列式得 $|A+B|=|A||A+B||B|$。由（1）及 $|A|=-|B|$ 知 $|A||B|=-1$，于是 $|A+B|=0$。故七条均成立。",
+      "pitfall": "若把复特征值也计入，第（5）条只保证模为 $1$。例如 $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ 的特征值为 $\\pm i$，此时只有六条成立。"
+    },
+    {
+      "id": "la-gw-011",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-4",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 解答#矩阵的秩（第89页）",
+      "difficulty": 2,
+      "tags": [
+        "矩阵的秩",
+        "参数求解",
+        "初等行变换",
+        "2010"
+      ],
+      "prompt": "设矩阵 $A=\\begin{pmatrix}1&-1&1&2\\\\3&a&-1&2\\\\5&3&b&6\\end{pmatrix}$，且 $R(A)=2$，求 $a,b$ 的值。",
+      "answer": "$a=5,\\ b=1$",
+      "explanation": "对第 $2,3$ 行分别减去第一行的 $3,5$ 倍，再将第三行减去第二行，得到\n$$\\begin{pmatrix}1&-1&1&2\\\\0&a+3&-4&-4\\\\0&8&b-5&-4\\end{pmatrix}\n\\longrightarrow\\begin{pmatrix}1&-1&1&2\\\\0&a+3&-4&-4\\\\0&5-a&b-1&0\\end{pmatrix}.$$\n前两行由第一列和第四列可知必线性无关。第三行若为它们的线性组合，由第一列知第一行的系数为零，再由第四列知第二行的系数也为零。\n故秩为 $2$ 当且仅当第三行为零，即 $5-a=0,\\ b-1=0$。解得 $a=5,\\ b=1$。",
+      "pitfall": "只令某一个三阶子式等于零，往往漏掉另一个参数的约束。还要确认秩不会降到 $1$。"
+    },
+    {
+      "id": "la-gw-012",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 解答#基与过渡矩阵（第96页）",
+      "difficulty": 2,
+      "tags": [
+        "基与过渡矩阵",
+        "坐标变换",
+        "线性无关",
+        "2010"
+      ],
+      "prompt": "已知 $\\alpha_1=(1,1,1)^T,\\ \\alpha_2=(1,0,-1)^T,\\ \\alpha_3=(1,0,1)^T$ 是 $\\mathbb R^3$ 的一组基。证明 $\\beta_1=(1,2,1)^T,\\ \\beta_2=(2,3,4)^T,\\ \\beta_3=(3,4,3)^T$ 也是 $\\mathbb R^3$ 的一组基，并求由基 $\\alpha_1,\\alpha_2,\\alpha_3$ 到基 $\\beta_1,\\beta_2,\\beta_3$ 的过渡矩阵。",
+      "answer": "$\\beta_1,\\beta_2,\\beta_3$ 构成一组基，过渡矩阵为 $P=\\begin{pmatrix}2&3&4\\\\0&-1&0\\\\-1&0&-1\\end{pmatrix}$。",
+      "explanation": "记 $A=(\\alpha_1,\\alpha_2,\\alpha_3)$，$B=(\\beta_1,\\beta_2,\\beta_3)$。按第一行展开，$|B|=\\begin{vmatrix}1&2&3\\\\2&3&4\\\\1&4&3\\end{vmatrix}=-7-2\\cdot2+3\\cdot5=4\\ne0$，故三个 $\\beta$ 向量线性无关，构成 $\\mathbb R^3$ 的基。\n由 $AP=B$，第 $j$ 列是 $\\beta_j$ 在原基下的坐标。对任意 $(x,y,z)^T$，设它等于 $u\\alpha_1+v\\alpha_2+w\\alpha_3$，得 $u+v+w=x,\\ u=y,\\ u-v+w=z$，所以 $u=y,\\ v=(x-z)/2,\\ w=(x+z)/2-y$。\n依次代入三个 $\\beta$ 向量，所得坐标为 $(2,0,-1)^T,(3,-1,0)^T,(4,0,-1)^T$，故 $P=\\begin{pmatrix}2&3&4\\\\0&-1&0\\\\-1&0&-1\\end{pmatrix}$。",
+      "pitfall": "由原基到新基的过渡矩阵满足 $AP=B$。用 $B^{-1}A$ 会得到反方向的矩阵。"
+    },
+    {
+      "id": "la-gw-013",
+      "chapterId": 7,
+      "knowledgePointId": "kp-7-1",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2019期末 · 解答#生成空间的维数（第99页）",
+      "difficulty": 2,
+      "tags": [
+        "生成空间的维数",
+        "基",
+        "极大无关组",
+        "2019"
+      ],
+      "prompt": "设向量空间 $V$ 由下面的四个向量生成，求 $V$ 的维数及一组基。\n$$\\alpha_1=(1,0,2)^T,\\quad \\alpha_2=(3,1,1)^T,\\quad \\alpha_3=(9,4,-2)^T,\\quad \\alpha_4=(-7,-3,1)^T.$$",
+      "answer": "$\\dim V=2$，一组基为 $(1,0,2)^T,\\ (3,1,1)^T$。",
+      "explanation": "把四个向量作为列排成矩阵。依次作 $R_3\\gets R_3-2R_1$ 和 $R_3\\gets R_3+5R_2$，得\n$$\\begin{pmatrix}1&3&9&-7\\\\0&1&4&-3\\\\2&1&-2&1\\end{pmatrix}\\longrightarrow\n\\begin{pmatrix}1&3&9&-7\\\\0&1&4&-3\\\\0&-5&-20&15\\end{pmatrix}\\longrightarrow\n\\begin{pmatrix}1&3&9&-7\\\\0&1&4&-3\\\\0&0&0&0\\end{pmatrix}.$$\n只有两列含主元，故 $\\dim V=2$。原矩阵前两列线性无关，且 $\\alpha_3=-3\\alpha_1+4\\alpha_2,\\ \\alpha_4=2\\alpha_1-3\\alpha_2$，因此 $\\alpha_1,\\alpha_2$ 是 $V$ 的一组基。",
+      "pitfall": "行变换保留列之间的线性关系，但会改变列向量。确定主元位置后应回到原矩阵取列。"
+    },
+    {
+      "id": "la-gw-014",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 填空#逆矩阵的特征向量（第104页）",
+      "difficulty": 2,
+      "tags": [
+        "逆矩阵的特征向量",
+        "特征值",
+        "参数求解",
+        "2011"
+      ],
+      "prompt": "设向量 $X_0=(1,1,k)^T$ 为矩阵 $A=\\begin{pmatrix}1&2&2\\\\2&1&2\\\\2&2&1\\end{pmatrix}$ 的逆矩阵的特征向量，则 $k=\\underline{\\hspace{2em}}$。",
+      "answer": "$1$ 或 $-2$",
+      "acceptedAnswers": [
+        "$1$ 或 $-2$",
+        "1 或 -2",
+        "1,-2",
+        "-2,1",
+        "1，-2",
+        "-2，1",
+        "-2或1",
+        "1或-2",
+        "1;-2",
+        "-2;1"
+      ],
+      "explanation": "计算得 $|A|=5\\ne0$。若 $A^{-1}X_0=\\mu X_0$，则 $\\mu\\ne0$，两边左乘 $A$ 得 $AX_0=\\mu^{-1}X_0$。反之，$A$ 的特征向量也是 $A^{-1}$ 的特征向量。\n令 $AX_0=\\lambda X_0$，则 $(3+2k,3+2k,4+k)^T=(\\lambda,\\lambda,\\lambda k)^T$。消去 $\\lambda$ 得 $4+k=k(3+2k)$，即 $2(k-1)(k+2)=0$。\n当 $k=1$ 时 $\\lambda=5$，当 $k=-2$ 时 $\\lambda=-1$，二者都非零，故两解均成立。",
+      "pitfall": "只看每行之和会找到 $k=1$，还要检查与 $(1,1,1)^T$ 垂直的特征向量。"
+    },
+    {
+      "id": "la-gw-015",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-3",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 填空#解空间维数（第107页）",
+      "difficulty": 2,
+      "tags": [
+        "解空间维数",
+        "同解方程组",
+        "行满秩",
+        "2010"
+      ],
+      "prompt": "若 $n\\times m$ 矩阵 $A$ 的行向量线性无关，则 $(A^TA)X=0$ 的解向量空间 $N(A^TA)$ 的维数是 $\\underline{\\hspace{2em}}$。",
+      "answer": "$m-n$",
+      "acceptedAnswers": [
+        "$m-n$",
+        "m-n",
+        "m - n",
+        "m−n"
+      ],
+      "explanation": "$A$ 有 $n$ 个线性无关的行向量，因此 $R(A)=n$，且 $n\\le m$。\n若 $AX=0$，左乘 $A^T$ 得 $A^TAX=0$。反过来，若 $A^TAX=0$，则 $0=X^TA^TAX=(AX)^T(AX)=\\|AX\\|^2$，所以 $AX=0$。\n两方程组的解空间相同。由秩与零空间维数的关系，$\\dim N(A^TA)=\\dim N(A)=m-R(A)=m-n$。",
+      "pitfall": "未知量个数等于 $A$ 的列数 $m$。行向量线性无关仅保证行满秩，不能直接断定 $A^TA$ 可逆。"
+    },
+    {
+      "id": "la-gw-016",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-2",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 单选#三平面的位置关系（第113页）",
+      "difficulty": 1,
+      "tags": [
+        "三平面的位置关系",
+        "增广矩阵",
+        "方程组的解",
+        "2011"
+      ],
+      "prompt": "设有三个平面 $\\pi_i:a_ix+b_iy+c_iz=d_i\\ (i=1,2,3)$。若\n$$R\\begin{pmatrix}a_1&b_1&c_1\\\\a_2&b_2&c_2\\\\a_3&b_3&c_3\\end{pmatrix}=R\\begin{pmatrix}a_1&b_1&c_1&d_1\\\\a_2&b_2&c_2&d_2\\\\a_3&b_3&c_3&d_3\\end{pmatrix}=2,$$\n则三个平面的位置关系为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "相交于一点"
+        },
+        {
+          "key": "B",
+          "text": "相交于一条直线"
+        },
+        {
+          "key": "C",
+          "text": "重合"
+        },
+        {
+          "key": "D",
+          "text": "无公共点"
+        }
+      ],
+      "answer": "B",
+      "explanation": "将三个方程写成 $AX=d$。由于 $R(A)=R(A\\mid d)$，方程组有解，排除 D。又 $R(A)=2<3$，解不唯一，排除 A。若三个平面重合，三个法向量必成比例，系数矩阵的秩只能为 $1$，排除 C。\n齐次方程组 $AX=0$ 的解空间维数为 $3-2=1$。取非零解 $v$ 和原方程组的一个特解 $X_0$，公共点恰为 $X=X_0+tv,\\ t\\in\\mathbb R$，即一条直线，选 B。",
+      "pitfall": "仅凭系数矩阵的秩为 $2$ 还无法判断有无公共点，必须同时核对增广矩阵的秩。"
+    },
+    {
+      "id": "la-gw-017",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-4",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 解答#五·通解（第119页）",
+      "difficulty": 2,
+      "tags": [
+        "非齐次方程组",
+        "自由变量",
+        "2010"
+      ],
+      "prompt": "求线性方程组 $\\begin{cases}x_1-x_2+2x_3+x_4=1,\\\\2x_1-x_2+x_3+2x_4=3,\\\\x_1-x_3+x_4=2,\\\\3x_1-x_2+3x_4=5\\end{cases}$ 的通解。",
+      "answer": "$X=(2,1,0,0)^T+s(1,3,1,0)^T+t(-1,0,0,1)^T$，其中 $s,t\\in\\mathbb R$。",
+      "explanation": "第二式是第一式与第三式的和，第四式是第二式与第三式的和。因此只需保留第一、三式。\n由第三式得 $x_1=2+x_3-x_4$。代入第一式，得 $2+3x_3-x_2=1$，即 $x_2=1+3x_3$。\n令 $x_3=s,x_4=t$，则 $X=(2+s-t,1+3s,s,t)^T$。两个参数可独立取值，分离常数项和参数项即得通解。",
+      "pitfall": "判断方程是否多余时，右端常数也要满足相同的线性关系。"
+    },
+    {
+      "id": "la-gw-018",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-4",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 解答#五·含参通解（第119页）",
+      "difficulty": 2,
+      "tags": [
+        "含参方程组",
+        "相容性",
+        "2011"
+      ],
+      "prompt": "当 $k$ 为何值时，方程组 $\\begin{cases}x_1+2x_2-x_3-2x_4=0,\\\\2x_1-x_2-x_3+x_4=1,\\\\3x_1+x_2-2x_3-x_4=k\\end{cases}$ 无解或有解？有无穷多解时求出通解。",
+      "answer": "$k\\ne1$ 时无解。$k=1$ 时有无穷多解，$X=(\\frac{2+3s}{5},\\frac{s-1}{5}+t,s,t)^T$，其中 $s,t\\in\\mathbb R$。",
+      "explanation": "第三式减去前两式得到 $0=k-1$，所以 $k\\ne1$ 时矛盾。\n当 $k=1$ 时第三式多余。前两式中 $x_1,x_2$ 的系数行列式为 $-5$，故有两个自由变量。令 $x_3=s,x_4=t$，得 $x_1+2x_2=s+2t$ 及 $2x_1-x_2=1+s-t$。\n第一式加上第二式的两倍，得 $5x_1=2+3s$。回代得 $x_2=(s-1)/5+t$。故相容时解有两个自由参数。",
+      "pitfall": "第三式与前两式相关只给出相容条件，解的自由度还要看系数矩阵的秩。"
+    },
+    {
+      "id": "la-gw-019",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 单选#4·伴随矩阵（第129–130页）",
+      "difficulty": 2,
+      "tags": [
+        "伴随矩阵",
+        "特征值",
+        "相似",
+        "2010"
+      ],
+      "prompt": "已知三阶实对称矩阵 $A$ 的特征值为 $1,-1,2$，则与 $A^*-E$ 相似的矩阵为（　）。",
+      "answer": "B",
+      "explanation": "三个特征值的乘积为 $|A|=-2$，故 $A^*=|A|A^{-1}=-2A^{-1}$。\n对 $A$ 的特征向量 $v$，若 $Av=\\lambda v$，则 $(A^*-E)v=(-2/\\lambda-1)v$。代入 $1,-1,2$，依次得到 $-3,1,-2$。\n实对称矩阵有一组特征向量基。按 $1,-2,-3$ 的顺序排列新特征值即可得到 B。A、C 含正特征值 $2$，D 缺少 $1$。",
+      "pitfall": "伴随矩阵的特征值为 $|A|/\\lambda$，还需逐个减去 $1$。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\operatorname{diag}(1,2,3)$"
+        },
+        {
+          "key": "B",
+          "text": "$\\operatorname{diag}(1,-2,-3)$"
+        },
+        {
+          "key": "C",
+          "text": "$\\operatorname{diag}(-1,2,3)$"
+        },
+        {
+          "key": "D",
+          "text": "$\\operatorname{diag}(-1,-2,-3)$"
+        }
+      ]
+    },
+    {
+      "id": "la-gw-020",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 填空#1·奇异性（第130页）",
+      "difficulty": 1,
+      "tags": [
+        "特征值",
+        "行列式",
+        "2011"
+      ],
+      "prompt": "若三阶矩阵 $A,A-E,A+2E$ 均不可逆，则 $|3A-E|=\\underline{\\hspace{3em}}$。",
+      "answer": "14",
+      "explanation": "由 $|A|=|A-E|=|A+2E|=0$ 知，$0,1,-2$ 都是 $A$ 的特征值。三阶矩阵已有三个不同特征值，故没有遗漏。\n于是 $3A-E$ 的特征值依次为 $-1,2,-7$，相乘得 $(-1)\\cdot2\\cdot(-7)=14$。",
+      "pitfall": "$A+2E$ 不可逆给出的特征值是 $-2$。",
+      "acceptedAnswers": [
+        "14",
+        "$14$"
+      ]
+    },
+    {
+      "id": "la-gw-021",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 单选#4·错误命题（第131页）",
+      "difficulty": 2,
+      "tags": [
+        "特征值",
+        "矩阵多项式",
+        "2011"
+      ],
+      "prompt": "设 $A$ 为 $n$ 阶实方阵，则下列命题错误的是（　）。",
+      "answer": "D",
+      "explanation": "A 中 $|A|=0$ 等价于 $Ax=0$ 有非零解，故 $0$ 是特征值。\n设 $Av=\\lambda v,v\\ne0$。B 中 $A^2=A$ 推出 $\\lambda(\\lambda-1)=0$。C 中 $\\lambda^2+\\lambda+1=0$，判别式为 $-3$，无实根。两项均正确。\nD 中 $|A(E-A)|=|A||E-A|$。取 $A=O$，乘积为零但 $|E-A|=1$，所以 $1$ 并非特征值。选 D。",
+      "pitfall": "乘积为零只要求至少一个因子为零，不能指定是第二个因子。",
+      "options": [
+        {
+          "key": "A",
+          "text": "若 $|A|=0$，则 $0$ 是 $A$ 的一个特征值"
+        },
+        {
+          "key": "B",
+          "text": "若 $A^2=A$，则 $A$ 的特征值只能是 $1$ 或 $0$"
+        },
+        {
+          "key": "C",
+          "text": "若 $A^2+A+E=O$，则 $A$ 没有实特征值"
+        },
+        {
+          "key": "D",
+          "text": "若 $|A(E-A)|=0$，则 $1$ 是 $A$ 的一个特征值"
+        }
+      ]
+    },
+    {
+      "id": "la-gw-022",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-1",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 填空#5·已知特征向量（第136页）",
+      "difficulty": 1,
+      "tags": [
+        "特征向量",
+        "行和",
+        "2010"
+      ],
+      "prompt": "设 $A=\\begin{pmatrix}4&-1\\\\-1&a\\end{pmatrix}$，向量 $\\xi=(1,1)^T$ 是 $A$ 属于特征值 $\\lambda_0$ 的特征向量。依次填写 $a,\\lambda_0$ 的值$\\underline{\\hspace{3em}}$。",
+      "answer": "4,3",
+      "explanation": "按定义有 $A\\xi=(3,a-1)^T=\\lambda_0(1,1)^T$。\n比较第一分量得 $\\lambda_0=3$，比较第二分量得 $a-1=3$，即 $a=4$。按题目顺序填写 $4,3$。",
+      "pitfall": "先算出的是特征值，填空时应先写参数 $a$。",
+      "acceptedAnswers": [
+        "4,3",
+        "4，3",
+        "$4,3$",
+        "a=4,λ₀=3",
+        "(4,3)"
+      ]
+    },
+    {
+      "id": "la-gw-023",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-2",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 解答#四·相似求参（第150页）",
+      "difficulty": 2,
+      "tags": [
+        "相似矩阵",
+        "特征多项式",
+        "2011"
+      ],
+      "prompt": "设方阵 $A=\\begin{pmatrix}-2&0&0\\\\2&x&2\\\\3&1&1\\end{pmatrix}$ 与 $B=\\operatorname{diag}(-1,2,y)$ 相似，求 $x,y$。",
+      "answer": "$x=0,\\ y=-2$。",
+      "explanation": "按第一行展开得 $|\\lambda E-A|=(\\lambda+2)[(\\lambda-x)(\\lambda-1)-2]$，故 $-2$ 一定是 $A$ 的特征值。\n由相似性，$B$ 的三个对角元中必须有 $-2$，所以 $y=-2$。再由迹相等得 $x-1=1+y=-1$，故 $x=0$。\n代回得 $|\\lambda E-A|=(\\lambda+2)(\\lambda+1)(\\lambda-2)$。三个根互异，$A$ 可对角化，按 $B$ 的次序排列即可，故这组参数确实满足条件。",
+      "pitfall": "本题迹相等和行列式相等都给出 $x-y=2$，还需利用特征值 $-2$。"
+    },
+    {
+      "id": "la-gw-024",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 单选#5·正定范围（第156页）",
+      "difficulty": 2,
+      "tags": [
+        "正定二次型",
+        "顺序主子式",
+        "2011"
+      ],
+      "prompt": "已知实二次型 $f(x_1,x_2,x_3)=x_1^2+4x_2^2+2x_3^2+2ax_1x_2+2x_2x_3$ 正定，则常数 $a$ 的取值范围是（　）。",
+      "answer": "A",
+      "explanation": "将每项交叉项的系数平分到两个对称位置，得 $M=\\begin{pmatrix}1&a&0\\\\a&4&1\\\\0&1&2\\end{pmatrix}$。\n顺序主子式为 $\\Delta_1=1,\\ \\Delta_2=4-a^2,\\ \\Delta_3=1\\cdot(8-1)-a\\cdot2a=7-2a^2$。\n由正定判据三者须同时为正，即 $a^2<4$ 且 $a^2<7/2$。交集为 $|a|<\\sqrt{7/2}$，故选 A。B、C 遗漏了 $a=3/2$，D 多含了 $a=19/10$。",
+      "pitfall": "只检查二阶顺序主子式会误选 D。三阶行列式等于零的端点也要排除。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\sqrt{7/2}<a<\\sqrt{7/2}$"
+        },
+        {
+          "key": "B",
+          "text": "$-1/\\sqrt2<a<1/\\sqrt2$"
+        },
+        {
+          "key": "C",
+          "text": "$-1<a<1$"
+        },
+        {
+          "key": "D",
+          "text": "$-2<a<2$"
+        }
+      ]
+    },
+    {
+      "id": "la-gw-025",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 单选#5·正定矩阵乘积（第159页）",
+      "difficulty": 2,
+      "tags": [
+        "正定矩阵",
+        "可逆矩阵",
+        "反例",
+        "2010"
+      ],
+      "prompt": "若 $n$ 阶矩阵 $A,B$ 都是正定的，则 $AB$ 一定是（　）。",
+      "answer": "D",
+      "explanation": "正定矩阵的全部特征值均为正，故 $|AB|=|A||B|>0$，选 D。\n检验其余三项。取 $A=\\operatorname{diag}(1,10)$，$B=\\begin{pmatrix}1&2\\\\2&5\\end{pmatrix}$。两者都是实对称矩阵，顺序主子式分别为 $1,10$ 与 $1,1$，均正定。\n此时 $AB=\\begin{pmatrix}1&2\\\\20&50\\end{pmatrix}$ 不对称，且第一列的长度平方为 $401$，故 A、B 均不成立。取 $v=(-10,1)^T$，有 $v^TABv=-70<0$，所以 C 也不成立。",
+      "pitfall": "两个实对称矩阵的乘积要保持对称，还需 $AB=BA$。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对称矩阵"
+        },
+        {
+          "key": "B",
+          "text": "正交矩阵"
+        },
+        {
+          "key": "C",
+          "text": "正定矩阵"
+        },
+        {
+          "key": "D",
+          "text": "可逆矩阵"
+        }
+      ]
+    },
+    {
+      "id": "la-gw-026",
+      "chapterId": 3,
+      "knowledgePointId": "kp-3-4",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 填空#3·曲面类型（第165–166页）",
+      "difficulty": 1,
+      "tags": [
+        "二次曲面",
+        "单叶双曲面",
+        "2010"
+      ],
+      "prompt": "方程 $3x^2-2y^2+z^2-6=0$ 表示的空间曲面是$\\underline{\\hspace{3em}}$。",
+      "answer": "单叶双曲面",
+      "explanation": "移项并除以 $6$ 得 $\\frac{x^2}{2}+\\frac{z^2}{6}-\\frac{y^2}{3}=1$。\n固定 $y=c$，截线为 $\\frac{x^2}{2}+\\frac{z^2}{6}=1+\\frac{c^2}{3}$。右端始终为正，截线是椭圆，在 $c=0$ 时最小。故为以 $y$ 轴为轴的单叶双曲面。",
+      "pitfall": "先将右端化成正数 $1$，再根据平方项的符号判断单叶或双叶。",
+      "acceptedAnswers": [
+        "单叶双曲面",
+        "单叶双曲面（轴为y轴）",
+        "单叶双曲面（以y轴为轴）"
+      ]
+    },
+    {
+      "id": "la-gw-027",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-3",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 解答#六·重构对称矩阵（第189页）",
+      "difficulty": 3,
+      "tags": [
+        "正交对角化",
+        "行和",
+        "零空间",
+        "2010"
+      ],
+      "prompt": "设三阶实对称矩阵 $A$ 的各行元素之和都为 $3$，$\\xi_1=(1,-2,1)^T,\\ \\xi_2=(0,1,-1)^T$ 是 $AX=0$ 的两个解。\n（1）求 $A$ 的特征值与全部特征向量。\n（2）求正交矩阵 $P$ 和对角矩阵 $\\Lambda$，使 $P^TAP=\\Lambda$。\n（3）求 $A$。",
+      "answer": "令 $u=(1,1,1)^T,v=(1,-1,0)^T,w=(1,1,-2)^T$。特征值 $3$ 对应 $ku$（$k\\ne0$），二重特征值 $0$ 对应 $sv+tw$（$(s,t)\\ne(0,0)$）。可取 $P=(u/\\sqrt3,v/\\sqrt2,w/\\sqrt6)$，$\\Lambda=\\operatorname{diag}(3,0,0)$，$A=uu^T$ 为全一矩阵。",
+      "explanation": "（1）每行和为 $3$，故 $Au=3u$。由第一分量可知 $\\xi_1,\\xi_2$ 线性无关，且都垂直于 $u$。因此零特征空间恰为二维平面 $u^\\perp$，另一个特征空间由 $u$ 张成。\n（2）取 $v=\\xi_1+\\xi_2$ 和 $w=\\xi_1+3\\xi_2$，得 $v=(1,-1,0)^T,w=(1,1,-2)^T$。由 $v^Tw=0$，它们构成零特征空间的一组正交基。三向量的长度依次为 $\\sqrt3,\\sqrt2,\\sqrt6$，单位化后按列组成 $P$，故 $P^TAP=\\operatorname{diag}(3,0,0)$。\n（3）由 $A=P\\Lambda P^T$，仅第一列有贡献，故 $A=3(u/\\sqrt3)(u/\\sqrt3)^T=\\begin{pmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{pmatrix}$。",
+      "pitfall": "题给两向量内积为 $-3$，直接分别单位化无法得到正交矩阵。"
+    },
+    {
+      "id": "la-gw-028",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 解答#六·秩一扰动（第189页）",
+      "difficulty": 2,
+      "tags": [
+        "秩一矩阵",
+        "相似对角化",
+        "2011"
+      ],
+      "prompt": "设四维行向量 $\\alpha=(1,1,1,1)$，矩阵 $A=E-\\alpha^T\\alpha$。\n（1）求 $A$ 的特征值和特征向量。\n（2）问 $A$ 能否相似对角化？若能，求可逆矩阵 $T$ 和对角矩阵 $\\Lambda$ 使 $T^{-1}AT=\\Lambda$。",
+      "answer": "记 $u=\\alpha^T$。特征值 $-3$ 对应 $ku$（$k\\ne0$），三重特征值 $1$ 对应所有分量和为零的非零列向量。可对角化，取 $T=\\begin{pmatrix}1&1&1&1\\\\1&-1&0&0\\\\1&0&-1&0\\\\1&0&0&-1\\end{pmatrix}$，$\\Lambda=\\operatorname{diag}(-3,1,1,1)$。",
+      "explanation": "（1）对任意列向量 $x$，$Ax=x-u(u^Tx)$。因 $u^Tu=4$，得 $Au=-3u$。若 $u^Tx=0$，则 $Ax=x$。\n方程 $x_1+x_2+x_3+x_4=0$ 的一组基础解系为 $v_1=(1,-1,0,0)^T,v_2=(1,0,-1,0)^T,v_3=(1,0,0,-1)^T$。它们的非零线性组合给出特征值 $1$ 的全部特征向量。\n（2）$u$ 不在该平面内，故 $T=(u,v_1,v_2,v_3)$ 有四个线性无关的列。由 $AT=T\\operatorname{diag}(-3,1,1,1)$，左乘 $T^{-1}$ 即得所求。",
+      "pitfall": "$\\alpha^T\\alpha$ 是四阶矩阵，$\\alpha\\alpha^T$ 才是标量 $4$。相似对角化只要求 $T$ 可逆。"
+    },
+    {
+      "id": "la-gw-029",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
+      "type": "short_answer",
+      "examCategory": "证明题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "管炜速通 · 证明#3·秩一矩阵综合（第208页）",
+      "difficulty": 3,
+      "tags": [
+        "秩一矩阵",
+        "特征值",
+        "相似对角化",
+        "管炜速通"
+      ],
+      "prompt": "已知 $n$ 阶矩阵 $A=\\alpha\\beta^T$，其中 $\\alpha,\\beta$ 为 $n$ 维非零列向量。证明下列结论。\n（1）$r(A)=1$。\n（2）$\\operatorname{tr}(A)=\\alpha^T\\beta=\\beta^T\\alpha$。\n（3）$A^n=[\\operatorname{tr}(A)]^{n-1}A$。\n（4）$A$ 的特征值为 $\\lambda_1=\\operatorname{tr}(A),\\lambda_2=\\cdots=\\lambda_n=0$，且 $\\alpha$ 是属于 $\\lambda_1$ 的特征向量。\n（5）若 $\\operatorname{tr}(A)\\ne0$，则 $A$ 可相似对角化。\n（6）若两个 $n$ 阶矩阵 $A,B$ 都为秩一矩阵且迹相等、非零，证明 $A$ 与 $B$ 相似。",
+      "answer": "令 $c=\\beta^T\\alpha$，则 $r(A)=1$，$\\operatorname{tr}(A)=c$，$A^n=c^{n-1}A$，$A\\alpha=c\\alpha$，特征多项式为 $(\\lambda-c)\\lambda^{n-1}$。当 $c\\ne0$ 时，同阶且同迹的秩一矩阵都相似于 $\\operatorname{diag}(c,0,\\ldots,0)$。",
+      "explanation": "（1）$A$ 的第 $j$ 列为 $\\beta_j\\alpha$。至少一列非零，列空间由 $\\alpha$ 张成，故秩为 $1$。\n（2）对角元求和得 $\\operatorname{tr}(A)=\\sum_i\\alpha_i\\beta_i=\\alpha^T\\beta=\\beta^T\\alpha=c$。\n（3）$A^2=\\alpha(\\beta^T\\alpha)\\beta^T=cA$。从 $A^1=A$ 开始逐次右乘 $A$，即得 $A^n=c^{n-1}A$，其中 $n=1$ 时直接取 $A$。\n（4）$A\\alpha=c\\alpha$。把 $\\alpha$ 扩充为一组基。因每个向量的像都在 $\\alpha$ 张成的直线上，变换在此基下的矩阵只有第一行可能非零，对角元为 $c,0,\\ldots,0$，即使 $c=0$ 也成立。\n（5）$\\ker A=\\{x:\\beta^Tx=0\\}$ 维数为 $n-1$。若 $c\\ne0$，$\\alpha$ 不在核内，与核的一组基合成特征向量基，给出对角阵 $\\operatorname{diag}(c,0,\\ldots,0)$。\n（6）任取秩一矩阵的一列非零列作为首因子，其余各列的比例系数连同该列的系数 $1$ 组成行因子，故上述分解适用于任意秩一矩阵。由（5）两矩阵相似于同一对角阵，故彼此相似。",
+      "pitfall": "两个非零向量的内积可以为零。此时 $A^2=O$ 而 $A\\ne O$，不能把 $\\alpha$ 加到核的基中凑成特征向量基。"
+    },
+    {
+      "id": "la-gw-030",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 填空#2·正交外积（第209页）",
+      "difficulty": 1,
+      "tags": [
+        "秩一矩阵",
+        "幂零矩阵",
+        "2010"
+      ],
+      "prompt": "设 $\\alpha,\\beta$ 是 $n$ 维列向量，且 $\\alpha^T\\beta=0$，则 $\\alpha\\beta^T$ 的特征值为$\\underline{\\hspace{3em}}$。",
+      "answer": "0",
+      "explanation": "记 $A=\\alpha\\beta^T$。由 $\\beta^T\\alpha=\\alpha^T\\beta=0$ 得 $A^2=\\alpha(\\beta^T\\alpha)\\beta^T=O$。\n若 $Av=\\lambda v,v\\ne0$，则 $0=A^2v=\\lambda^2v$，故 $\\lambda=0$。因此全部 $n$ 个特征值按重数计均为零。",
+      "pitfall": "外积可以非零。只要平方为零，就能确定全部特征值。",
+      "acceptedAnswers": [
+        "0",
+        "$0$",
+        "全为0",
+        "全为零",
+        "0（n重）",
+        "n个0"
+      ]
+    },
+    {
+      "id": "la-gw-031",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 填空#4·正交外积的行列式（第209页）",
+      "difficulty": 2,
+      "tags": [
+        "特征多项式",
+        "秩一矩阵",
+        "2011"
+      ],
+      "prompt": "设两个非零向量 $\\alpha=(a_1,\\ldots,a_n)^T$ 与 $\\beta=(b_1,\\ldots,b_n)^T$ 正交，且 $A=\\alpha\\beta^T$，则 $|kE-A|=\\underline{\\hspace{3em}}$。",
+      "answer": "$k^n$",
+      "explanation": "正交给出 $\\beta^T\\alpha=0$，所以 $A^2=\\alpha(\\beta^T\\alpha)\\beta^T=O$。\n由 $Av=\\lambda v,v\\ne0$ 得 $\\lambda^2v=0$，故 $A$ 的全部特征值为零。于是 $|kE-A|=\\prod_{i=1}^n(k-\\lambda_i)=k^n$。该式对 $k=0$ 同样成立。",
+      "pitfall": "$A$ 的秩为 $1$ 并不保证存在非零特征值。推导时也无需除以 $k$。",
+      "acceptedAnswers": [
+        "$k^n$",
+        "k^n",
+        "k^{n}",
+        "$k^{n}$"
+      ]
+    },
+    {
+      "id": "la-gw-032",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-4",
+      "type": "fill_blank",
+      "examCategory": "填空题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2014期末 · 填空#3·全部特征向量（第209页）",
+      "difficulty": 2,
+      "tags": [
+        "秩一矩阵",
+        "特征向量",
+        "零空间",
+        "2014"
+      ],
+      "prompt": "已知 $\\alpha=(1,-1)^T,\\ \\beta=(1,1)^T$，则矩阵 $A=\\alpha\\beta^T$ 的所有特征向量为$\\underline{\\hspace{3em}}$。",
+      "answer": "$t(1,-1)^T,\\ t\\ne0$",
+      "explanation": "计算得 $A=\\begin{pmatrix}1&1\\\\-1&-1\\end{pmatrix}$。因 $\\beta^T\\alpha=0$，故 $A^2=O$，唯一特征值为 $0$。\n解 $Ax=0$，只剩 $x_1+x_2=0$。令 $x_1=t$，则 $x_2=-t$。去掉零向量即得 $t(1,-1)^T,\\ t\\ne0$。",
+      "pitfall": "零特征值有二重，但它的特征空间只有一维。只写一个向量也没有给出全部解。",
+      "acceptedAnswers": [
+        "$t(1,-1)^T,\\ t\\ne0$",
+        "t(1,-1)^T,t≠0",
+        "k(1,-1)^T,k≠0",
+        "$k(1,-1)^T,k\\ne0$",
+        "$(t,-t)^T,t\\ne0$",
+        "$k\\alpha,k\\ne0$",
+        "$(x,-x)^T,x\\ne0$"
+      ]
+    },
+    {
+      "id": "la-gw-033",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-2",
+      "type": "short_answer",
+      "examCategory": "计算解答题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "管炜速通 · 解答#习题六第16题·阅读习惯（第213–215页）",
+      "difficulty": 3,
+      "tags": [
+        "矩阵应用",
+        "转移矩阵",
+        "矩阵幂",
+        "管炜速通"
+      ],
+      "prompt": "某地区有 $81000$ 人有阅读习惯，每人只能选取一种主要阅读方式，即以阅读电子书为主或以阅读纸质书为主。每年有 $40\\%$ 的电子书读者转为以纸质书为主，同时有 $20\\%$ 的纸质书读者转为以电子书为主。问同一人群中，十年后有多少人以阅读电子书为主？",
+      "answer": "约 $27000$ 人。若初始电子书读者为 $x_0$ 人，则模型给出的精确值为 $x_{10}=27000+(2/5)^{10}(x_0-27000)$。初始人数未给定，无法唯一确定精确人数。",
+      "explanation": "设第 $k$ 年电子书、纸质书读者人数分别为 $x_k,y_k$，且 $x_k+y_k=81000$。按转入和留存比例可得 $\\binom{x_{k+1}}{y_{k+1}}=\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}\\binom{x_k}{y_k}$。\n由第一行消去 $y_k$ 得 $x_{k+1}=(2/5)x_k+16200$。解平衡方程 $x=(2/5)x+16200$ 得 $x=27000$。\n两侧减去平衡值，得 $x_{k+1}-27000=(2/5)(x_k-27000)$。迭代十次得到 $x_{10}=27000+(2/5)^{10}(x_0-27000)$。\n因为 $0\\le x_0\\le81000$，所以 $|x_{10}-27000|\\le54000(2/5)^{10}<6$。故可以估计为约 $27000$ 人。",
+      "pitfall": "十年后的偏差虽小，通常仍不为零。只有初始分布已平衡时，十年后的模型值才恰为 $27000$。"
+    },
+    {
+      "id": "la-gw-034",
+      "chapterId": 2,
+      "knowledgePointId": "kp-2-1",
+      "type": "single_choice",
+      "examCategory": "单选题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2022期末 · 单选#5·矩阵左乘（第216页）",
+      "difficulty": 1,
+      "tags": [
+        "矩阵应用",
+        "矩阵乘法",
+        "2022"
+      ],
+      "prompt": "用可逆矩阵 $A$ 在左边乘明文矩阵 $B$ 得到密文矩阵。已知 $B=\\begin{pmatrix}2&1\\\\1&1\\\\1&3\\end{pmatrix}$，$A=\\begin{pmatrix}1&1&1\\\\1&1&0\\\\1&2&-5\\end{pmatrix}$，则发送出去的密文矩阵为（　）。",
+      "answer": "D",
+      "explanation": "题意要求计算 $AB$，结果是 $3\\times2$ 矩阵。设 $B$ 的三行为 $r_1,r_2,r_3$，则 $AB$ 的各行由 $A$ 的各行系数给出。\n第一行为 $r_1+r_2+r_3=(4,5)$，排除 A、B、C。第二行为 $r_1+r_2=(3,2)$，第三行为 $r_1+2r_2-5r_3=(-1,-12)$。故 $AB=\\begin{pmatrix}4&5\\\\3&2\\\\-1&-12\\end{pmatrix}$，选 D。",
+      "pitfall": "左乘时用左矩阵的行与右矩阵的列相乘，第三行的系数 $-5$ 要作用于整行。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\begin{pmatrix}4&3\\\\3&5\\\\-1&-15\\end{pmatrix}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{pmatrix}2&3\\\\3&5\\\\-1&-12\\end{pmatrix}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{pmatrix}2&3\\\\2&1\\\\2&1\\end{pmatrix}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\begin{pmatrix}4&5\\\\3&2\\\\-1&-12\\end{pmatrix}$"
+        }
+      ]
+    },
+    {
+      "id": "la-gw-035",
+      "chapterId": 5,
+      "knowledgePointId": "kp-5-2",
+      "type": "multi_choice",
+      "examCategory": "不定项选择",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2022期末 · 不定项#2·对角化条件（第220页）",
+      "difficulty": 2,
+      "tags": [
+        "相似对角化",
+        "正交对角化",
+        "矩阵多项式",
+        "2022"
+      ],
+      "prompt": "下列叙述正确的有（　）。",
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "A 正确。实对称矩阵由谱定理可正交对角化。反过来，若 $A=QDQ^T$，其中 $Q$ 正交且 $D$ 为实对角矩阵，则 $A^T=QD^TQ^T=A$。\nB 错误。互异特征值足以保证可对角化，但 $E_2$ 已是对角矩阵，只有一个不同的特征值 $1$。\nC 正确。若 $P^{-1}AP=D$ 为对角阵，则 $AP=PD$，逐列看出 $P$ 的列都是特征向量，且 $P$ 可逆保证各列线性无关。\nD 正确。由 $B=P^{-1}AP$ 得 $B^2=P^{-1}A^2P$，从而 $2B^2+5E=P^{-1}(2A^2+5E)P$。故选 A、C、D。",
+      "pitfall": "需要的是 $n$ 个线性无关的特征向量。重特征值也可能提供多个线性无关的特征向量。",
+      "options": [
+        {
+          "key": "A",
+          "text": "设 $A$ 为 $n$ 阶实方阵，则 $A$ 可正交相似对角化的充要条件是 $A$ 为实对称矩阵"
+        },
+        {
+          "key": "B",
+          "text": "$n$ 阶方阵 $A$ 可相似对角化的充要条件为 $A$ 有 $n$ 个互不相等的特征值"
+        },
+        {
+          "key": "C",
+          "text": "若 $n$ 阶方阵 $A$ 可相似对角化，则 $A$ 有 $n$ 个线性无关的特征向量"
+        },
+        {
+          "key": "D",
+          "text": "设 $A,B$ 均为 $n$ 阶方阵，若 $A$ 与 $B$ 相似，则 $2A^2+5E$ 与 $2B^2+5E$ 相似"
+        }
+      ]
+    },
+    {
+      "id": "la-gw-036",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-1",
+      "type": "short_answer",
+      "examCategory": "证明题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2010期末 · 证明#八·非零零点（第224页）",
+      "difficulty": 3,
+      "tags": [
+        "不定二次型",
+        "介值定理",
+        "2010"
+      ],
+      "prompt": "设 $f=X^TAX$ 是 $n$ 元实二次型，有 $n$ 维实列向量 $\\xi,\\eta$ 使 $\\xi^TA\\xi>0,\\ \\eta^TA\\eta<0$。证明存在 $n$ 维实列向量 $\\gamma\\ne0$ 使 $\\gamma^TA\\gamma=0$。",
+      "answer": "在 $\\xi$ 与 $\\eta$ 的连线上存在非零向量 $\\gamma=(1-t_0)\\xi+t_0\\eta$，其中 $0<t_0<1$ 且 $f(\\gamma)=0$。",
+      "explanation": "由 $f(\\xi)>0>f(\\eta)$ 知两向量都非零。若它们线性相关，则 $\\eta=c\\xi$，有 $f(\\eta)=c^2f(\\xi)\\ge0$，矛盾。因此 $\\xi,\\eta$ 线性无关。\n令 $g(t)=f((1-t)\\xi+t\\eta)$。展开得 $g(t)=(1-t)^2f(\\xi)+t(1-t)(\\xi^TA\\eta+\\eta^TA\\xi)+t^2f(\\eta)$，故 $g$ 在 $[0,1]$ 上连续。\n由 $g(0)>0$、$g(1)<0$ 及介值定理，存在 $t_0\\in(0,1)$ 使 $g(t_0)=0$。此时两个系数均非零，由线性无关知 $\\gamma=(1-t_0)\\xi+t_0\\eta\\ne0$，命题得证。",
+      "pitfall": "介值定理给出函数零点，还要证明对应的向量非零。不能直接假定交叉项消失。"
+    },
+    {
+      "id": "la-gw-037",
+      "chapterId": 4,
+      "knowledgePointId": "kp-4-2",
+      "type": "short_answer",
+      "examCategory": "证明题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 证明#七·两组向量等价（第224页）",
+      "difficulty": 2,
+      "tags": [
+        "向量组等价",
+        "线性表示",
+        "秩",
+        "2011"
+      ],
+      "prompt": "设向量组（Ⅰ）$\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性无关，且可由向量组（Ⅱ）$\\beta_1,\\beta_2,\\beta_3,\\beta_4$ 线性表示。证明（1）向量组（Ⅱ）线性无关。（2）两向量组等价。",
+      "answer": "两组的秩均为 $4$，故（Ⅱ）线性无关。两组张成的空间相同，故两组等价。",
+      "explanation": "记 $U=\\operatorname{span}\\{\\alpha_1,\\ldots,\\alpha_4\\}$，$W=\\operatorname{span}\\{\\beta_1,\\ldots,\\beta_4\\}$。由题设每个 $\\alpha_i$ 都属于 $W$，故 $U\\subseteq W$。\n（1）由（Ⅰ）线性无关知 $\\dim U=4$。而 $W$ 由四个向量张成，故 $4=\\dim U\\le\\dim W\\le4$。因此 $\\dim W=4$，（Ⅱ）线性无关。\n（2）由 $U\\subseteq W$ 且维数相同知 $U=W$，故每个 $\\beta_j$ 也可以由（Ⅰ）线性表示。两组可相互表示，即为等价。",
+      "pitfall": "只知道两组的秩相同还不足以推出等价，必须结合已知的包含关系。"
+    },
+    {
+      "id": "la-gw-038",
+      "chapterId": 6,
+      "knowledgePointId": "kp-6-2",
+      "type": "short_answer",
+      "examCategory": "证明题",
+      "source": "guanwei_express",
+      "sourceFile": "管炜 速通哈工大线代期末.pptx",
+      "sourceLabel": "2011期末 · 证明#八·分块合同（第224页）",
+      "difficulty": 2,
+      "tags": [
+        "合同矩阵",
+        "分块矩阵",
+        "2011"
+      ],
+      "prompt": "已知矩阵 $A$ 与 $B$ 合同，$C$ 与 $D$ 合同，证明 $\\begin{pmatrix}A&O\\\\O&C\\end{pmatrix}$ 与 $\\begin{pmatrix}B&O\\\\O&D\\end{pmatrix}$ 合同。",
+      "answer": "取可逆矩阵 $P,Q$ 满足 $P^TAP=B,\\ Q^TCQ=D$，则 $S=\\operatorname{diag}(P,Q)$ 是所求合同变换矩阵。",
+      "explanation": "根据合同的定义，分别取可逆矩阵 $P,Q$，使 $P^TAP=B$、$Q^TCQ=D$。\n令 $S=\\begin{pmatrix}P&O\\\\O&Q\\end{pmatrix}$，则 $|S|=|P||Q|\\ne0$。\n按块相乘得 $S^T\\begin{pmatrix}A&O\\\\O&C\\end{pmatrix}S=\\begin{pmatrix}P^TAP&O\\\\O&Q^TCQ\\end{pmatrix}=\\begin{pmatrix}B&O\\\\O&D\\end{pmatrix}$。由 $S$ 可逆，所求合同关系成立。",
+      "pitfall": "合同变换左边用 $S^T$。两块可以有不同阶数，零块的尺寸要与相邻块匹配。"
     }
   ]
 }

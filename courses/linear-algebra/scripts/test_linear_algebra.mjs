@@ -8,7 +8,7 @@ import {
 
 const load = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url)));
 const { questions } = load('questions');
-const { chapters, examFormat, cheatsheet } = load('knowledge');
+const { chapters, examFormat, cheatsheet, roadmap } = load('knowledge');
 const points = chapters.flatMap(c => c.points);
 const byId = new Map(questions.map(q => [q.id,q]));
 
@@ -62,6 +62,40 @@ test('历年期末与补录 X 卷可按来源筛选，填空和单选独立判�
   }
 });
 
+test('管炜速通按原顺序追加 38 题，来源筛选与三类客观题判分正确', () => {
+  const state = freshProgress();
+  const express = questions.filter(q => matchesPractice(q,{source:'guanwei_express'},state));
+  assert.equal(express.length,38);
+  assert.deepEqual(express,questions.slice(612));
+  assert.deepEqual(express.map(q => q.id),Array.from({length:38},(_,i) => 'la-gw-'+String(i+1).padStart(3,'0')));
+  assert.match(byId.get('la-gw-016').prompt,/三个平面/);
+  for (const [id,right,wrong] of [
+    ['la-gw-001','(4I-A)/3','(4I+A)/3'], ['la-gw-016','B','D'],
+    ['la-gw-022','４，３','3,4'], ['la-gw-025','D','C'], ['la-gw-026','单叶双曲面','双叶双曲面'],
+    ['la-gw-035',['D','A','C'],['A','D']],
+  ]) {
+    assert.ok(correct(byId.get(id),right),id);
+    assert.ok(!correct(byId.get(id),wrong),id);
+  }
+});
+
+test('速通套路能定位到对应章节的考点并发起专刷，旧避坑勾选仍可导入', () => {
+  const chapterByPoint = new Map(chapters.flatMap(c => c.points.map(p => [p.id,c.id])));
+  assert.equal(chapterByPoint.size,24);
+  assert.equal(cheatsheet.expressPlaybook.length,11);
+  for (const play of cheatsheet.expressPlaybook) {
+    assert.equal(chapterByPoint.get(play.pointId),play.chapterId,play.id);
+    const ids = practiceIds(points.find(p => p.id === play.pointId));
+    assert.ok(ids.length && ids.every(id => byId.has(id)),play.id);
+  }
+  assert.equal(cheatsheet.formulas.length,21);
+  assert.deepEqual(roadmap.map(r => r.step),[1,2,3,4]);
+  assert.deepEqual(cheatsheet.pitfalls.map(p => p.id),Array.from({length:15},(_,i) => 'la-pit-'+(i+1)));
+  const state = freshProgress();
+  state.pitfallsChecked = ['la-pit-1','la-pit-9'];
+  assert.deepEqual(readProgress(state,byId,cheatsheet),state);
+});
+
 test('全库每题只有一个主考点，综合题可跨考点练习并共享进度', () => {
   const primary = points.flatMap(p => p.relatedQuestionIds);
   assert.deepEqual(primary.sort(), [...byId.keys()].sort());
@@ -74,8 +108,10 @@ test('全库每题只有一个主考点，综合题可跨考点练习并共享�
   assert.equal(byId.get('la-mid-029').knowledgePointId,'kp-1-2');
   const quadratic = points.filter(p => p.id.startsWith('kp-6-'));
   const [standard,definite] = quadratic.map(practiceIds);
-  assert.deepEqual([standard.length,definite.length],[18,30]);
-  assert.equal(new Set([...standard,...definite]).size,46);
+  assert.deepEqual([standard.length,definite.length],[21,34]);
+  assert.equal(new Set([...standard,...definite]).size,52);
+  assert.ok(['la-gw-026','la-gw-027','la-gw-036'].every(id => standard.includes(id)));
+  assert.ok(['la-gw-024','la-gw-025','la-gw-036','la-gw-038'].every(id => definite.includes(id)));
   assert.ok(['la-f16-015','la-f17-014','la-f18-014'].every(id => standard.includes(id)));
   assert.ok(['la-f15-014','la-f16-014'].every(id => definite.includes(id)));
   assert.ok(standard.includes('la-wk-045') && standard.includes('la-wk-046') && standard.includes('la-f25-016'));
@@ -110,10 +146,10 @@ test('三星筛选可叠加来源、题型、章节、考点、掌握和错题�
   const state = freshProgress();
   const pick = (filters,ids) => questions.filter(q => matchesPractice(q,filters,state,ids));
   const filter = {hardOnly:true};
-  assert.equal(pick({}).length,612);
-  assert.equal(pick(filter).length,124);
+  assert.equal(pick({}).length,650);
+  assert.equal(pick(filter).length,131);
   assert.ok(pick(filter).every(q => q.difficulty === 3));
-  assert.deepEqual(pick({...filter,type:'fill_blank'}).map(q => q.id),['la-f18-002']);
+  assert.deepEqual(pick({...filter,type:'fill_blank'}).map(q => q.id),['la-f18-002','la-gw-006','la-gw-010']);
   const scope = {...filter,source:'final_2023',type:'short_answer',chapter:'6'};
   assert.deepEqual(pick(scope).map(q => q.id),['la-f23-016']);
   const ids = new Set(practiceIds(points.find(p => p.id === 'kp-6-2')));

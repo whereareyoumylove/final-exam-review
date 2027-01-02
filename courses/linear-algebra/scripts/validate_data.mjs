@@ -32,8 +32,11 @@ export function validateLinearAlgebra() {
   check(course?.storageKey === 'fer_v1_linear-algebra' && course.path === './courses/linear-algebra/', '门户路径或进度键错误');
   check(knowledge.courseId === course?.id && bank.courseId === course?.id, 'courseId 不一致');
   check(chapters.length === 7 && unique(chapters.map(c => c.id)), '应有 7 个不同章节');
-  check(questions.length === 612 && bank.totalCount === questions.length, '题库应有 612 题且 totalCount 一致');
+  check(questions.length === 650 && bank.totalCount === questions.length, '题库应有 650 题且 totalCount 一致');
   const pastFinals = questions.filter(q => q.source === 'final_2013_2021').length;
+  const express = questions.filter(q => q.source === 'guanwei_express');
+  check(express.length === 38 && express.every(q => q.sourceFile === '管炜 速通哈工大线代期末.pptx'),
+    '管炜速通与早年真题应有 38 题，且来源文件应与课件一致');
   const extraFinals = questions.filter(q => q.source === 'final_extra').length;
   check(pastFinals === 136 && extraFinals === 12, '2013–2021 历年期末真题应有 136 题，分卷补充应有 12 题');
   check(examFormat.totalQuestions === 17 && examFormat.durationMinutes === 120 &&
@@ -96,7 +99,19 @@ export function validateLinearAlgebra() {
       }
     }
   }
-  const fixedBlueprints = knowledge.cheatsheet.examBlueprints.filter(b => b.source !== 'random_17');
+  const { expressPlaybook, examBlueprints } = knowledge.cheatsheet;
+  const priorities = ['必考满分','高频核心','稳拿基础','按需抢分'];
+  check(Array.isArray(expressPlaybook) && expressPlaybook.length, '速通题型套路应为非空数组');
+  const playIds = new Set();
+  for (const play of Array.isArray(expressPlaybook) ? expressPlaybook : []) {
+    const { id, title, priority, pointId, chapterId, moves, tip } = play ?? {};
+    check(required(id) && !playIds.has(id), `空或重复速通套路 ID ${id}`);
+    playIds.add(id);
+    check(required(title) && priorities.includes(priority), `${id} 速通标题或优先级无效`);
+    check(points.has(pointId) && points.get(pointId).chapterId === chapterId, `${id} 速通考点或章节错误`);
+    check(Array.isArray(moves) && moves.length && moves.every(required) && required(tip), `${id} 速通步骤或提示缺失`);
+  }
+  const fixedBlueprints = examBlueprints.filter(b => b.source !== 'random_17');
   check(fixedBlueprints.length === 4, '应配置 4 套期末全真模考原卷（2022–2025）');
   const expectedTypes = Object.entries(format).flatMap(([type, count]) => Array(count).fill(type));
   for (const bp of fixedBlueprints) {
@@ -148,7 +163,8 @@ export function validateLinearAlgebra() {
   audit(bank, 'questions');
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`代数与几何 · ${chapters.length} 章 / ${points.size} 考点 / 权重 ${weight.toFixed(1)}% / 6 个图解`);
-  console.log(`${questions.length} 题 · 2013–2021 历年期末真题 ${pastFinals} 题 / 分卷补充 ${extraFinals} 题`);
+  console.log(`${questions.length} 题 · 2013–2021 历年期末真题 ${pastFinals} 题 / 管炜速通与早年真题 ${express.length} 题 / 分卷补充 ${extraFinals} 题`);
+  console.log(`速查 · ${playIds.size} 条速通套路 / ${knowledge.cheatsheet.formulas.length} 条公式 / ${knowledge.cheatsheet.pitfalls.length} 条避坑提示`);
   console.log('2022–2025 四套期末原卷各 17 题（5 + 5 + 2 + 5）');
   console.log(`KaTeX ${katex.version} · ${formulas} 段公式 / ${fonts.length} 个本地字体`);
 }

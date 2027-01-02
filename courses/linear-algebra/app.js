@@ -50,6 +50,7 @@ const shortTypes = { fill_blank:'填空', single_choice:'单选', multi_choice:'
 const sources = {
   final_2025: '2025 期末原卷(X)', final_2024: '2024 期末原卷', final_2023: '2023 期末原卷',
   final_2022: '2022 期末原卷(X)', final_2013_2021: '2013–2021 历年期末真题',
+  guanwei_express: '管炜速通与早年真题',
   final_extra: '期末分卷补充真题', midterm: '历年期中真题',
   week_14_16: '14–16 周习题课', lesson_1_6: '课 1–6 习题', topic_review: '专题讲义',
 };
@@ -356,7 +357,7 @@ function list(items,tag='ul') {
 
 function pointCard(p) {
   const ids = practiceIds(p);
-  const order = ['final_2023','final_2024','week_14_16','final_2025','final_2022','final_extra','final_2013_2021'];
+  const order = ['final_2023','final_2024','week_14_16','final_2025','final_2022','final_extra','final_2013_2021','guanwei_express'];
   const rank = q => order.includes(q.source) ? order.indexOf(q.source) : order.length;
   const qs = ids.map(id => byId.get(id)).sort((a,b) => rank(a)-rank(b));
   return `<article class="panel point" id="${p.id}">
@@ -630,6 +631,15 @@ function formulas(query='') {
 }
 function quickPage() {
   fill(view,`<h2>考前速查</h2>${examCards()}
+    <article class="panel"><h3>速通题型套路与考频取舍</h3>
+      ${sheet.expressPlaybook.map(({title,priority,moves,tip,pointId}) => `
+        <details class="playbook">
+          <summary><strong>${rich(title)}</strong>
+            <span class="badge" data-priority="${esc(priority)}">${esc(priority)}</span>${icon('right')}</summary>
+          ${list(moves,'ol')}
+          <p class="caution">${rich(tip)}</p>
+          <div class="actions">${btn('point','查看考点',pointId)}${btn('drill','专刷本考点',pointId,'primary')}</div>
+        </details>`).join('')}</article>
     <article class="panel"><div class="heading"><h3>核心公式</h3>
       <input type="search" id="formula-search" placeholder="搜索公式或章节" aria-label="搜索公式"></div><div id="rules"></div></article>
     <article class="panel"><h3>考前避坑自查</h3>${sheet.pitfalls.map(p =>
@@ -648,13 +658,15 @@ function matches(fields, query) {
 function search(query, limit = 20) {
   const results = $('#results');
   if (!query.trim()) {
-    results.textContent = '输入关键词查找考点、专有名词、题目或解析。';
+    results.textContent = '输入关键词查找考点、专有名词、速通套路、题目或解析。';
     return;
   }
   const hits = points.filter(p => matches([p.title,p.intuition,...p.summary,...p.glossary.flatMap(g => [g.term,g.explain])],query));
+  const plays = sheet.expressPlaybook.filter(p => matches([p.title,p.priority,...p.moves,p.tip],query));
   const qs = questions.filter(q => matches([q.prompt,q.sourceLabel,q.explanation,q.sourceFile,...q.tags],query));
-  fill(results,`<p class="hint">${hits.length} 个考点，${qs.length} 道题</p>` +
+  fill(results,`<p class="hint">${hits.length} 个考点，${plays.length} 条速通套路，${qs.length} 道题</p>` +
     hits.map(p => btn('point',rich(p.section+' '+p.title),p.id,'result')).join('') +
+    plays.map(p => btn('point',`<small>速通 · ${esc(p.priority)}</small>${rich(p.title)}`,p.pointId,'result')).join('') +
     qs.slice(0,limit).map(q => btn('find',`<small>${esc(q.sourceLabel)}</small>${rich(q.prompt)}`,q.id,'result')).join('') +
     (qs.length > limit ? btn('more-results','显示更多结果',limit+20,'link') : ''));
 }
@@ -698,7 +710,7 @@ document.addEventListener('click',event => {
       if (value === 'practice' && tab !== 'practice' && (filters.newOnly || filters.wrongOnly)) rebuild();
       return go(value);
     case 'search':
-      pop('搜索课程','<input type="search" id="query" placeholder="搜索知识点、题目或解析" aria-label="搜索课程"><div id="results"></div>');
+      pop('搜索课程','<input type="search" id="query" placeholder="搜索考点、速通套路、题目或解析" aria-label="搜索课程"><div id="results"></div>');
       $('#query').focus();
       return search('');
     case 'more-results': return search($('#query').value,+value);

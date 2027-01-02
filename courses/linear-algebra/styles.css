@@ -263,6 +263,19 @@ dd { margin:3px 0 12px; color:var(--muted); }
 .history span { margin-left:auto; }
 #big,#objective { margin-top:16px; }
 .literal { white-space:pre-wrap; overflow-wrap:anywhere; }
+.playbook { border-bottom:1px solid var(--line); }
+.playbook:first-of-type { margin-top:10px; }
+.playbook[open] { padding-bottom:18px; }
+.playbook>summary { padding:11px 0; }
+.playbook>summary strong { flex:1; text-wrap:balance; }
+.playbook[open]>summary>.icon { transform:rotate(90deg); }
+.playbook .badge { flex:none; }
+.playbook [data-priority="必考满分"] { color:var(--surface); background:var(--accent); }
+.playbook [data-priority="高频核心"] { color:var(--accent); background:var(--accent-soft); }
+.playbook [data-priority="稳拿基础"] { color:var(--ok); background:var(--ok-soft); }
+.playbook [data-priority="按需抢分"] { color:var(--muted); background:var(--surface-2); }
+.playbook ol { max-width:42em; }
+.playbook .caution { margin-top:12px; }
 #formula-search { width:280px; }
 .formula { padding:14px 0; }
 .formula button { flex:0 0 240px; justify-content:space-between; text-align:left; }
